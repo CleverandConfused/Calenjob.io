@@ -34,13 +34,13 @@
 <div class="card">
 <a class="brand" href="/">CalenJob</a>
 <h1>Privacy Policy</h1>
-<p class="updated">Last updated November 20, 2026</p>
+<p class="updated">Last updated November 30, 2026</p>
 
 <div class="summary">
 <p><b>The short version.</b> CalenJob keeps your schedule, customers, quotes and invoices in your account so they're on every device you sign in on. We use your information to run the app, never to advertise. We don't sell it, we don't track you across other apps or websites, and the app has no advertising tools. To improve the app, it counts how features are used, anonymously, and you can turn that off.</p>
 </div>
 
-<p>This policy covers the CalenJob iPhone app, the quote signing pages at calenjob.com, and the calenjob.com website, all run by CalenJob LLC ("CalenJob", "we", "us"). If you use CalenJob for your business, you also enter information about your own customers. That section is below too.</p>
+<p>This policy covers the CalenJob iPhone app, the quote signing pages and the referral page at calenjob.com, and the calenjob.com website, all run by CalenJob LLC ("CalenJob", "we", "us"). If you use CalenJob for your business, you also enter information about your own customers. That section is below too.</p>
 
 <h2>What we collect</h2>
 
@@ -69,21 +69,30 @@
 <ul>
 <li>When you tap <b>Use Current Location</b>, to fill in the address where you are.</li>
 <li>To show address search results near you.</li>
+<li>When you pick <b>Current Location</b> as where a day's route starts or ends, to plan that route.</li>
 </ul>
-<p>The app does not track your location in the background and does not keep a history of where you've been. An address only becomes part of your account if you save it to a job, task or location.</p>
+<p>The app does not track your location in the background and does not keep a history of where you've been. A place only becomes part of your account if you save it: to a job, a task or a saved location, or as a route's start or end.</p>
 
 <h3>Notifications</h3>
 <p>Job and reminder alerts are scheduled on your iPhone. If you send quotes for signing, we store a notification token for your iPhone so we can tell you when a customer signs. It's removed when you sign out.</p>
 
 <h3>Subscriptions</h3>
-<p>Apple handles subscription payments. We don't receive your card or bank details, only whether your subscription is active.</p>
+<p>Apple handles subscription payments. We never receive your card or bank details.</p>
+<p>We use a service called RevenueCat to keep track of subscriptions. Through it we receive which plan you have, whether you're in a free trial, when your plan renews or ends, purchases and refunds, and the country of your App Store account. The app gives RevenueCat your CalenJob account ID and your account email, so we can find your subscription when you ask for help or when we give you free access.</p>
 
 <h3>Feedback when you delete your account</h3>
 <p>If you answer "Why are you leaving?" when deleting your account, those answers are saved without your name or account, to help us improve CalenJob.</p>
 
 <h3>Anonymous usage numbers</h3>
-<p>To see which features get used and what goes wrong, the app counts things like how many jobs, tasks and reminders are added, how many quotes are sent, how many route optimizations run, which screens are opened, when a usage limit is reached, and problems such as a backup that failed or time without a connection. With those counts it sends your trade, whether you're in your free trial, whether Drive Time Scheduling is on, which permissions (notifications, location, camera, photos) are on, and the app and iOS version.</p>
+<p>To see which features get used and what goes wrong, the app counts things like how many jobs, tasks and reminders are added, how many quotes are sent, how many route optimizations run, how many jobs are imported, which screens are opened, how long the app was open that day (one total, not when or where), when a usage limit is reached, and problems such as a backup that failed or time without a connection. With those counts it sends your trade, whether you're in your free trial, whether Drive Time Scheduling is on, which permissions (notifications, location, camera, photos) are on, and the app and iOS version.</p>
 <p>These numbers are sent once a day under a random ID made by your iPhone. They are not linked to your name, email or account, and they never include customer details, addresses, notes, quote contents or amounts, or anything you type. We keep them for about 13 months. To turn this off, go to Settings, tap the account icon at the top, and turn off Share anonymous usage stats under Terms &amp; Policies.</p>
+
+<h3>The waitlist on our website</h3>
+<p>If you join the waitlist at calenjob.com, we keep the email address you give us to tell you when CalenJob is ready and about beta access. We don't share it. Email us to be taken off the list.</p>
+
+<h3>Referrals</h3>
+<p>Every CalenJob account has its own referral link. The link carries a code that stands for that account, so we know who shared it. If you open someone's link and ask for the offer, the page asks for your email address and sends a code to it to confirm it's yours. We don't keep that address from the page. We keep a scrambled fingerprint of it that can't be turned back into the address, the part after the @ (such as gmail.com), a scrambled fingerprint of your internet address, and whether an offer code was given. This is how we give the offer once per person and stop abuse.</p>
+<p>If you then create a CalenJob account with that email, we link it to the account that referred you, and we note when your first payment goes through and whether it was refunded, so that person can be sent their reward. We don't tell them your email address or anything in your account.</p>
 
 <h2>Your customers' information</h2>
 <p>When you use CalenJob for your business, you decide what information about your customers to enter. We store and process it only to provide the app to you, and we don't use it for anything else or contact your customers ourselves. You're responsible for having your customers' permission to keep their details and to send them quotes and invoices.</p>
@@ -117,11 +126,12 @@
 <thead><tr><th>Service</th><th>What it does</th><th>What it receives</th></tr></thead>
 <tbody>
 <tr><td>Supabase</td><td>Stores your account and data, signs you in, hosts quote files for signing, passes address and map requests to Google, and stores the anonymous usage numbers</td><td>Your account and everything you save to it, the address and map requests on their way to Google (not stored), and the anonymous usage numbers</td></tr>
-<tr><td>Google Maps Platform</td><td>Address search, drive times, routes, and the maps in the app</td><td>Addresses and search text you type, stop locations, and your location or Home Base to rank nearby search results. Address and drive-time requests pass through our server, so Google doesn't see your iPhone's internet address for those. The maps in the app come straight from Google's map software, which also collects device and usage information (such as crash reports, performance data and a device identifier) to run and improve its service.</td></tr>
+<tr><td>Google Maps Platform</td><td>Address search, drive times, routes, and the maps in the app</td><td>Addresses and search text you type, stop locations, and your location or Home Base to rank nearby search results, and your location when you pick it as a route's start or end. Address and drive-time requests pass through our server, so Google doesn't see your iPhone's internet address for those. The maps in the app come straight from Google's map software, which also collects device and usage information (such as crash reports, performance data and a device identifier) to run and improve its service.</td></tr>
 <tr><td>Apple</td><td>Sign in with Apple, push notification delivery, subscription payments, and finding addresses and time zones for locations</td><td>Your Apple sign-in, notification content, purchase details, and locations being looked up</td></tr>
-<tr><td>Expo</td><td>Delivers the "Quote signed" notification to your iPhone</td><td>Your notification token and the notification text (customer name and quote number)</td></tr>
+<tr><td>RevenueCat</td><td>Keeps track of subscriptions bought through Apple</td><td>Your CalenJob account ID and account email, your purchases through Apple (plan, trial, renewals, refunds), and device details such as app version, iOS version and country</td></tr>
+<tr><td>Expo</td><td>Delivers the "Quote signed" notification to your iPhone, and delivers app updates</td><td>Your notification token and the notification text (customer name and quote number). For updates: standard request details, such as IP address, and the app version</td></tr>
 <tr><td>Apple Weather (WeatherKit)</td><td>Weather on your Dashboard</td><td>Your Home Base location, rounded to about half a mile, through our server, with no name or account</td></tr>
-<tr><td>Email delivery provider</td><td>Sends sign-in and password reset codes</td><td>Your email address</td></tr>
+<tr><td>Resend</td><td>Sends sign-in and password reset codes, and referral confirmation and reward emails</td><td>Your email address and the email's text</td></tr>
 <tr><td>calenjob.com web host</td><td>Serves this website and the quote signing pages</td><td>Standard web request details, such as IP address and browser type</td></tr>
 </tbody>
 </table>
@@ -131,7 +141,10 @@
 <h2>How long we keep it</h2>
 <ul>
 <li><b>Your account data:</b> while your account is open.</li>
-<li><b>After you delete your account:</b> your data is kept for 30 days in case you change your mind (sign back in to restore it), then permanently deleted. Quote signing pages are taken off the web right away.</li>
+<li><b>After you delete your account:</b> your data is kept for 30 days in case you change your mind (sign back in to restore it), then permanently deleted. Quote signing pages are taken off the web right away. Two things stay: the scrambled fingerprint of your email described under Referrals (not the address), so a new-customer offer can't be claimed twice, and the purchase records described below.</li>
+<li><b>Purchase records:</b> Apple and RevenueCat keep a history of your purchases under their own policies. Email us and we'll have your email address removed from the RevenueCat record.</li>
+<li><b>Referral records:</b> kept while the referral program runs.</li>
+<li><b>Waitlist emails:</b> until you ask to be removed, or until the waitlist is closed after launch.</li>
 <li><b>Quote signing pages:</b> a link expires 60 days after it's sent. If it wasn't signed, the page is deleted 30 days after that. Signed quotes stay with your account. Photos on quote pages older than 6 months are stored at a smaller size.</li>
 <li><b>Map locations from Google</b> (the map points found for addresses, and saved route lines): 30 days at most, then looked up again when they're needed or deleted. The addresses themselves stay with your data.</li>
 <li><b>Backed-up photos and files:</b> while the job, customer or quote they belong to exists, then removed within about a week.</li>
@@ -149,11 +162,14 @@
 <p>Depending on where you live, you may have other rights under local law, such as asking what we hold about you or asking us to delete it. Email us and we'll help.</p>
 <p>If you're a customer of a business that uses CalenJob, contact that business about your information first. If you can't reach them, email us.</p>
 
+<h2>Do Not Track</h2>
+<p>Some browsers can send a "Do Not Track" signal. Our website and app don't track you across other sites or apps, so they don't act differently when they get that signal.</p>
+
 <h2>Security</h2>
 <p>Information is encrypted when it travels between the app, our servers and your customers' browsers. Each account can reach only its own data. No system is perfectly secure, but we work to protect your information and fix problems quickly.</p>
 
 <h2>Children</h2>
-<p>CalenJob is a business tool and isn't meant for children. We don't knowingly collect information from anyone under 13. If you believe a child has given us information, email us and we'll delete it.</p>
+<p>CalenJob is a business tool for adults, and accounts are for people 18 or older. We don't knowingly collect information from anyone under 13. If you believe a child has given us information, email us and we'll delete it.</p>
 
 <h2>Changes to this policy</h2>
 <p>If we change this policy, we'll update the date at the top. If a change affects how we use information you've already given us, we'll tell you in the app before it takes effect.</p>
