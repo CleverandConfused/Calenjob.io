@@ -3,881 +3,356 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog — CalenJob</title>
+    <title>Blog | CalenJob</title>
     <meta name="description" content="Practical writing for plumbers, electricians, HVAC technicians, and anyone else who drives between jobs. Scheduling, mileage, and the realities of the trades.">
     <link rel="canonical" href="https://calenjob.com/blog.html">
-
-    <!-- Favicon -->
-    <link rel="icon" href="/favicon.ico?v=7" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="/calenjob-icon.svg?v=7">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=7">
+    <meta name="theme-color" content="#15803D">
+    <link rel="icon" href="/favicon.ico?v=8" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=8">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=8">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=8">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=7">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#16A34A">
-
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://calenjob.com/blog.html">
-    <meta property="og:title" content="Blog — CalenJob">
-    <meta property="og:description" content="Scheduling, mileage, and the realities of the trades. Written for contractors who drive between jobs.">
+    <meta property="og:title" content="Blog | CalenJob">
+    <meta property="og:description" content="Practical writing for plumbers, electricians, HVAC technicians, and anyone else who drives between jobs. Scheduling, mileage, and the realities of the trades.">
     <meta property="og:site_name" content="CalenJob">
-    <style>
-        :root {
-            /* ---- CalenJob app palette ---- */
-            /* Green is the only accent used for interactive elements */
-            --cta: #16A34A;
-            --cta-dark: #15803D;
-            --accent: #16A34A;
-            --accent-dark: #15803D;
-            --accent-light: #DCFCE7;
-            --accent-glow: #FAFAF9;
-            --success: #16A34A;
-            --success-light: #DCFCE7;
-
-            /* Calendar block tokens, lifted from the app */
-            --job-border: #1F3A5C;
-            --job-fill: #BFCCE0;
-            --job-title: #0F1E33;
-            --job-meta: #2D3D52;
-            --drive-border: #A84A1C;
-            --drive-fill: #F5DCC8;
-            --drive-label: #7A3514;
-            --drive-meta: #5C4F44;
-
-            /* Surfaces: white app background, warm near-white alt */
-            --surface: #FFFFFF;
-            --surface-warm: #FFFFFF;
-            --surface-cool: #FAFAF9;
-            --surface-alt: #FAFAF9;
-            --border: #E7E5E4;
-            --border-light: #F5F5F4;
-
-            /* Warm Stone greys, no cool greys anywhere */
-            --ink: #1C1917;
-            --ink-light: #44403C;
-            --ink-muted: #78716C;
-            --ink-placeholder: #A8A29E;
-
-            /* Dark mode surfaces, used for the signup band */
-            --dark-bg: #1A1A2E;
-            --dark-card: #222240;
-            --dark-header: #16162B;
-            --dark-input: #2A2A44;
-            --dark-text: #E0E0F0;
-            --dark-text-sub: #8080A0;
-            --dark-green: #4ADE80;
-
-            /* Status */
-            --copper: #D97706;
-            --copper-light: #F5DCC8;
-            --warning: #D97706;
-            --error: #DC2626;
-
-            --radius: 10px;
-            --radius-lg: 16px;
-
-            /* Cards are flat with light borders, no drop shadows */
-            --shadow-sm: none;
-            --shadow-md: none;
-            --shadow-lg: none;
-
-            /* System font stack, matching the app's use of San Francisco */
-            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
-        }
-
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-        html {
-            scroll-behavior: smooth;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        body {
-            font-family: var(--font);
-            color: var(--ink);
-            background: var(--surface-warm);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* NAV — copied from homepage */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 100;
-            background: rgba(255,255,255,0.92);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-light);
-            transition: box-shadow 0.3s;
-        }
-        nav.scrolled { box-shadow: var(--shadow-sm); }
-        .nav-inner {
-            max-width: 1140px;
-            margin: 0 auto;
-            padding: 0 24px;
-            height: 64px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            color: var(--ink);
-        }
-        .logo-icon {
-            width: 32px;
-            height: 32px;
-            border-radius: 22.37%;
-            background-image: url('/calenjob-icon.svg?v=7');
-            background-size: cover;
-            background-position: center;
-            flex-shrink: 0;
-        }
-        .logo-text {
-            font-family: var(--font);
-            font-weight: 700;
-            font-size: 20px;
-            letter-spacing: -0.02em;
-        }
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-        }
-        .nav-link {
-            font-size: 14px;
-            color: var(--ink-light);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-        .nav-link:hover { color: var(--ink); }
-        .nav-link.current { color: var(--ink); font-weight: 600; }
-        .nav-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 20px;
-            background: var(--cta);
-            color: white;
-            border: none;
-            border-radius: var(--radius);
-            font-family: var(--font);
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            text-decoration: none;
-            transition: background 0.2s, transform 0.15s;
-        }
-        .nav-cta:hover {
-            background: var(--cta-dark);
-            transform: translateY(-1px);
-        }
-
-        /* PAGE HEADER */
-        .page-header {
-            padding: 120px 24px 48px;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-        .page-header h1 {
-            font-family: var(--font);
-            font-size: clamp(36px, 5vw, 52px);
-            font-weight: 700;
-            line-height: 1.1;
-            letter-spacing: -0.03em;
-            color: var(--ink);
-            margin-bottom: 10px;
-        }
-        .page-header p {
-            font-size: 18px;
-            color: var(--ink-muted);
-            line-height: 1.55;
-            max-width: 620px;
-        }
-
-        /* ARTICLE CARDS */
-        .posts {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 0 24px 80px;
-        }
-        .post-card {
-            display: block;
-            text-decoration: none;
-            color: inherit;
-            padding: 28px 32px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            margin-bottom: 16px;
-            transition: box-shadow 0.2s, border-color 0.2s;
-        }
-        .post-card:hover {
-            box-shadow: var(--shadow-md);
-            border-color: var(--border-light);
-        }
-        .post-card:hover .post-title {
-            color: var(--accent);
-        }
-        .post-meta {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 10px;
-            font-size: 14px;
-            color: var(--ink-muted);
-        }
-        .post-category {
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--copper);
-        }
-        .post-dot {
-            width: 3px;
-            height: 3px;
-            border-radius: 50%;
-            background: var(--ink-muted);
-            opacity: 0.4;
-        }
-        .post-title {
-            font-family: var(--font);
-            font-size: clamp(22px, 3vw, 28px);
-            font-weight: 700;
-            line-height: 1.25;
-            letter-spacing: -0.02em;
-            color: var(--ink);
-            margin-bottom: 10px;
-            transition: color 0.15s;
-        }
-        .post-excerpt {
-            font-size: 16px;
-            color: var(--ink-light);
-            line-height: 1.6;
-            max-width: 680px;
-            margin-bottom: 14px;
-        }
-        .post-read {
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--accent);
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .post-card:hover .post-read svg {
-            transform: translateX(3px);
-        }
-        .post-read svg {
-            transition: transform 0.15s;
-        }
-
-        /* CTA / SIGNUP — copied from homepage */
-        .cta-section {
-            background: var(--dark-bg); color: var(--dark-text);
-            text-align: center;
-            padding: 80px 24px;
-        }
-        .cta-inner {
-            max-width: 560px;
-            margin: 0 auto;
-        }
-        .cta-label {
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--dark-green);
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            margin-bottom: 14px;
-        }
-        .cta-heading {
-            font-family: var(--font);
-            font-size: clamp(26px, 3.5vw, 36px);
-            font-weight: 700;
-            line-height: 1.15;
-            letter-spacing: -0.02em;
-            color: white;
-            margin-bottom: 14px;
-        }
-        .cta-sub {
-            font-size: 16px;
-            color: var(--dark-text-sub);
-            margin-bottom: 32px;
-            line-height: 1.6;
-        }
-        .signup-form {
-            max-width: 480px;
-            margin: 0 auto;
-            display: flex;
-            gap: 10px;
-        }
-        .signup-form input {
-            flex: 1;
-            padding: 14px 18px;
-            border: 1px solid #3A3A5C;
-            border-radius: var(--radius);
-            background: var(--dark-input);
-            color: white;
-            font-family: var(--font);
-            font-size: 15px;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-        .signup-form input::placeholder { color: var(--dark-text-sub); }
-        .signup-form input:focus { border-color: var(--dark-green); }
-        .signup-form button {
-            padding: 14px 28px;
-            background: var(--cta);
-            color: white;
-            border: none;
-            border-radius: var(--radius);
-            font-family: var(--font);
-            font-size: 15px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: background 0.2s;
-            white-space: nowrap;
-        }
-        .signup-form button:hover { background: var(--cta-dark); }
-        .signup-form button:disabled { opacity: 0.6; cursor: not-allowed; }
-        .signup-note {
-            margin-top: 16px;
-            font-size: 13px;
-            color: var(--dark-text-sub);
-        }
-        .signup-success {
-            display: none;
-            padding: 20px;
-            background: var(--dark-card);
-            border: 1px solid var(--dark-green);
-            border-radius: var(--radius);
-            color: var(--dark-green);
-            font-size: 15px;
-            max-width: 480px;
-            margin: 0 auto;
-        }
-        .signup-success.show { display: block; }
-
-        /* FOOTER — copied from homepage */
-        footer {
-            padding: 48px 24px;
-            border-top: 1px solid var(--border-light);
-            text-align: center;
-            background: var(--surface-warm);
-        }
-        .footer-inner {
-            max-width: 1080px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .footer-copy {
-            font-size: 14px;
-            color: var(--ink-muted);
-        }
-        .footer-links {
-            display: flex;
-            gap: 24px;
-        }
-        .footer-links a {
-            font-size: 14px;
-            color: var(--ink-muted);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-        .footer-links a:hover { color: var(--ink); }
-
-
-        /* HAMBURGER MENU */
-        .hamburger {
-            display: none;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 4px;
-            flex-direction: column;
-            gap: 5px;
-        }
-        .hamburger span {
-            display: block;
-            width: 22px;
-            height: 2px;
-            background: var(--ink);
-            border-radius: 1px;
-            transition: transform 0.2s, opacity 0.2s;
-        }
-        .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-        .hamburger.open span:nth-child(2) { opacity: 0; }
-        .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-        .mobile-menu {
-            display: none;
-            position: fixed;
-            top: 64px;
-            left: 0;
-            right: 0;
-            background: rgba(255,255,255,0.98);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-            padding: 24px;
-            flex-direction: column;
-            gap: 20px;
-            z-index: 99;
-            box-shadow: var(--shadow-md);
-        }
-        .mobile-menu.open { display: flex; }
-        .mobile-menu a {
-            font-size: 16px;
-            color: var(--ink-light);
-            text-decoration: none;
-            padding: 8px 0;
-            border-bottom: 1px solid var(--border-light);
-            transition: color 0.15s;
-        }
-        .mobile-menu a:last-child { border-bottom: none; }
-        .mobile-menu a:hover { color: var(--ink); }
-        .mobile-menu .mobile-cta {
-            display: inline-block;
-            text-align: center;
-            padding: 12px 24px;
-            background: var(--cta);
-            color: white;
-            border: none;
-            border-radius: var(--radius);
-            font-size: 15px;
-            font-weight: 500;
-            text-decoration: none;
-            margin-top: 4px;
-        }
-
-        @media (max-width: 768px) {
-            .nav-links { display: none !important; } .hamburger { display: flex; }
-            
-            .signup-form { flex-direction: column; }
-            .footer-inner { flex-direction: column; gap: 16px; }
-            .page-header { padding: 100px 24px 36px; }
-        }
-        .mobile-menu { max-height: calc(100vh - 64px); overflow-y: auto; -webkit-overflow-scrolling: touch; gap: 0; padding: 16px 24px 28px; }
-        .mobile-menu .mm-label { font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-muted); padding: 16px 0 6px; border-bottom: none; }
-        .mobile-menu a { font-size: 15px; padding: 9px 0; }
-        .mobile-menu a.mm-sub { font-size: 14px; color: var(--ink-muted); padding: 7px 0 7px 12px; }
-        .mobile-menu .mobile-cta { margin-top: 16px; }
-            .footer-links { flex-wrap: wrap; justify-content: center; row-gap: 10px; }
-    </style>
+    <meta property="og:image" content="https://calenjob.com/calenjob-icon-1024.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Blog | CalenJob">
+    <meta name="twitter:description" content="Practical writing for plumbers, electricians, HVAC technicians, and anyone else who drives between jobs. Scheduling, mileage, and the realities of the trades.">
+    <link rel="stylesheet" href="/site.css?v=1">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": "CalenJob Blog",
+  "url": "https://calenjob.com/blog.html",
+  "publisher": {
+    "@type": "Organization",
+    "name": "CalenJob LLC"
+  },
+  "blogPost": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Calendar App With Maps and Directions: See the Drive Between Every Job",
+      "url": "https://calenjob.com/calendar-app-with-maps-and-directions.html",
+      "datePublished": "2026-12-02",
+      "author": {
+        "@type": "Person",
+        "name": "Sam"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Mapsly vs CalenJob: Which Travel-Aware Calendar Fits a Solo Contractor?",
+      "url": "https://calenjob.com/mapsly-vs-calenjob.html",
+      "datePublished": "2026-12-01",
+      "author": {
+        "@type": "Person",
+        "name": "Sam"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Calenek vs CalenJob: Which One Fits a Contractor Who Works Alone?",
+      "url": "https://calenjob.com/calenek-vs-calenjob.html",
+      "datePublished": "2026-12-01",
+      "author": {
+        "@type": "Person",
+        "name": "Sam"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "QuoteIQ vs CalenJob: The Cheaper Way to Get Quotes and Route Optimization",
+      "url": "https://calenjob.com/quoteiq-vs-calenjob.html",
+      "datePublished": "2026-11-19",
+      "author": {
+        "@type": "Person",
+        "name": "Sam"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Who Should Use CalenJob, and Who Should Pick Jobber or Housecall Pro Instead",
+      "url": "https://calenjob.com/who-should-use-calenjob.html",
+      "datePublished": "2026-11-11",
+      "author": {
+        "@type": "Person",
+        "name": "Sam"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Jobber vs ServiceTitan vs CalenJob: 12 Features Compared for Solo Contractors",
+      "url": "https://calenjob.com/jobber-vs-servicetitan-vs-calenjob.html",
+      "datePublished": "2026-11-10",
+      "author": {
+        "@type": "Person",
+        "name": "Sam"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "The Hourly Rate Mistake That Costs Contractors $30,000 a Year",
+      "url": "https://calenjob.com/contractor-hourly-rate-drive-time.html",
+      "datePublished": "2026-07-24",
+      "author": {
+        "@type": "Person",
+        "name": "Sam"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "How to Start a Roofing Business in 2026: Costs, Licensing, and Profit Numbers",
+      "url": "https://calenjob.com/how-to-start-roofing-business-2026.html",
+      "datePublished": "2026-06-22",
+      "author": {
+        "@type": "Person",
+        "name": "Sam"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "The 5 Apps Every Solo Contractor Should Have on Their Phone (And Nothing Else)",
+      "url": "https://calenjob.com/5-apps-every-solo-contractor-needs.html",
+      "datePublished": "2026-06-18",
+      "author": {
+        "@type": "Person",
+        "name": "Sam"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "How to Start an HVAC Business in 2026 as a Solo Technician",
+      "url": "https://calenjob.com/how-to-start-hvac-business-2026.html",
+      "datePublished": "2026-06-15",
+      "author": {
+        "@type": "Person",
+        "name": "Sam"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Best Apps for Running a Solo Pest Control Business in 2026",
+      "url": "https://calenjob.com/best-apps-pest-control-business-2026.html",
+      "datePublished": "2026-06-10",
+      "author": {
+        "@type": "Person",
+        "name": "Sam"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "How to Group Service Calls by Area to Save Hours Every Week",
+      "url": "https://calenjob.com/group-service-calls-by-area.html",
+      "datePublished": "2026-05-22",
+      "author": {
+        "@type": "Person",
+        "name": "Sam"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "How to Start a Plumbing Business in 2026: The Solo Operator's Guide",
+      "url": "https://calenjob.com/how-to-start-a-plumbing-business-2026.html",
+      "datePublished": "2026-05-20",
+      "author": {
+        "@type": "Person",
+        "name": "Sam"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Kickserv vs Service Fusion vs FieldEdge vs Workiz: How They Compare to CalenJob",
+      "url": "https://calenjob.com/kickserv-service-fusion-fieldedge-workiz-vs-calenjob.html",
+      "datePublished": "2026-05-18",
+      "author": {
+        "@type": "Person",
+        "name": "Sam"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Jobber vs GorillaDesk vs CalenJob: Which One Fits a Growing Contractor?",
+      "url": "https://calenjob.com/jobber-vs-gorilladesk-vs-calenjob.html",
+      "datePublished": "2026-05-15",
+      "author": {
+        "@type": "Person",
+        "name": "Sam"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "How Independent Contractors Track Mileage Without a Separate App",
+      "url": "https://calenjob.com/track-mileage-without-separate-app.html",
+      "datePublished": "2026-05-12",
+      "author": {
+        "@type": "Person",
+        "name": "Sam"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "What Is Drive Time Scheduling (And Why Most Calendars Don't Do It)",
+      "url": "https://calenjob.com/what-is-drive-time-scheduling.html",
+      "datePublished": "2026-05-08",
+      "author": {
+        "@type": "Person",
+        "name": "Sam"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "How Much Does Jobber Cost in 2026? (Full Pricing Breakdown)",
+      "url": "https://calenjob.com/jobber-pricing-2026.html",
+      "datePublished": "2026-05-05",
+      "author": {
+        "@type": "Person",
+        "name": "Sam"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Best Apps for Contractors Who Drive Between Jobs",
+      "url": "https://calenjob.com/best-apps-contractors-drive-between-jobs.html",
+      "datePublished": "2026-05-03",
+      "author": {
+        "@type": "Person",
+        "name": "Sam"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Jobber vs Housecall Pro vs Google Calendar: What Works in the Field",
+      "url": "https://calenjob.com/jobber-vs-housecall-pro-vs-google-calendar.html",
+      "datePublished": "2026-04-30",
+      "author": {
+        "@type": "Person",
+        "name": "Sam"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Why Google Calendar Doesn't Work for Service Calls (And What to Do About It)",
+      "url": "https://calenjob.com/google-calendar-service-calls.html",
+      "datePublished": "2026-04-28",
+      "author": {
+        "@type": "Person",
+        "name": "Sam"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Your Calendar Doesn't Know Where Your Jobs Are. That's the Whole Problem.",
+      "url": "https://calenjob.com/why-contractors-run-late.html",
+      "datePublished": "2026-04-19",
+      "author": {
+        "@type": "Person",
+        "name": "Sam"
+      }
+    }
+  ]
+}
+    </script>
 </head>
 <body>
-
-    <nav id="nav">
-        <div class="nav-inner">
-            <a href="/" class="logo">
-                <div class="logo-icon" aria-label="CalenJob icon"></div>
-                <span class="logo-text">CalenJob</span>
-            </a>
-            <div class="nav-links">
-                <a href="/#features" class="nav-link desktop-only">Features</a>
-                <a href="/industries.html" class="nav-link">Industries</a>
-                <a href="/about.html" class="nav-link">About</a>
-                <a href="/blog.html" class="nav-link current">Blog</a>
-                <a href="/#signup" class="nav-cta">Join the Waitlist</a>
-            </div>
-            <button class="hamburger" id="hamburger" aria-label="Menu">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
-
-    <div class="mobile-menu" id="mobileMenu">
-        <a href="/">Home</a>
-        <a href="/#features">Features</a>
-        <a href="/#pricing">Pricing</a>
-        <a href="/about.html">About</a>
-        <div class="mm-label">Industries</div>
-        <a href="/industries.html" class="mm-sub">All industries</a>
-        <a href="/plumbing-scheduling-software.html" class="mm-sub">Plumbing</a>
-        <a href="/hvac-scheduling-software.html" class="mm-sub">HVAC</a>
-        <a href="/electrician-scheduling-software.html" class="mm-sub">Electrical</a>
-        <a href="/pest-control-scheduling-software.html" class="mm-sub">Pest Control</a>
-        <a href="/mobile-grooming-scheduling-software.html" class="mm-sub">Mobile Grooming</a>
-        <a href="/window-cleaning-scheduling-software.html" class="mm-sub">Window Cleaning</a>
-        <div class="mm-label">Articles</div>
-        <a href="/blog.html" class="mm-sub">All articles</a>
-        <a href="/quoteiq-vs-calenjob.html" class="mm-sub">QuoteIQ vs CalenJob: The Cheaper Way to Get Quotes and Route Optimization</a>
-        <a href="/who-should-use-calenjob.html" class="mm-sub">Who Should Use CalenJob, and Who Should Pick Jobber or Housecall Pro Instead</a>
-        <a href="/jobber-vs-servicetitan-vs-calenjob.html" class="mm-sub">Jobber vs ServiceTitan vs CalenJob: 12 Features Compared for Solo Contractors</a>
-        <a href="/contractor-hourly-rate-drive-time.html" class="mm-sub">The Hourly Rate Mistake That Costs Contractors $30,000 a Year</a>
-        <a href="/how-to-start-roofing-business-2026.html" class="mm-sub">How to Start a Roofing Business in 2026: Costs, Licensing, and Real Profit Numbers</a>
-        <a href="/5-apps-every-solo-contractor-needs.html" class="mm-sub">The 5 Apps Every Solo Contractor Should Have on Their Phone (And Nothing Else)</a>
-        <a href="/how-to-start-hvac-business-2026.html" class="mm-sub">How to Start an HVAC Business in 2026 as a Solo Technician</a>
-        <a href="/best-apps-pest-control-business-2026.html" class="mm-sub">Best Apps for Running a Solo Pest Control Business in 2026</a>
-        <a href="/group-service-calls-by-area.html" class="mm-sub">How to Group Service Calls by Area to Save Hours Every Week</a>
-        <a href="/how-to-start-a-plumbing-business-2026.html" class="mm-sub">How to Start a Plumbing Business in 2026: The Solo Operator's Guide</a>
-        <a href="/kickserv-service-fusion-fieldedge-workiz-vs-calenjob.html" class="mm-sub">Kickserv vs Service Fusion vs FieldEdge vs Workiz: How They Compare to CalenJob</a>
-        <a href="/jobber-vs-gorilladesk-vs-calenjob.html" class="mm-sub">Jobber vs GorillaDesk vs CalenJob: Which One Fits a Growing Contractor?</a>
-        <a href="/track-mileage-without-separate-app.html" class="mm-sub">How Independent Contractors Track Mileage Without a Separate App</a>
-        <a href="/what-is-drive-time-scheduling.html" class="mm-sub">What Is Drive Time Scheduling (And Why Most Calendars Don't Do It)</a>
-        <a href="/jobber-pricing-2026.html" class="mm-sub">How Much Does Jobber Cost in 2026? (Full Pricing Breakdown)</a>
-        <a href="/best-apps-contractors-drive-between-jobs.html" class="mm-sub">Best Apps for Contractors Who Drive Between Jobs</a>
-        <a href="/jobber-vs-housecall-pro-vs-google-calendar.html" class="mm-sub">Jobber vs Housecall Pro vs Google Calendar: What Actually Works in the Field</a>
-        <a href="/google-calendar-service-calls.html" class="mm-sub">Why Google Calendar Doesn't Work for Service Calls (And What to Do About It)</a>
-        <a href="/why-contractors-run-late.html" class="mm-sub">Your Calendar Doesn't Know Where Your Jobs Are. That's the Whole Problem.</a>
-        <a href="/#signup" class="mobile-cta">Join the Waitlist</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/" aria-label="CalenJob home"><img src="/logo-mark-64.png" width="32" height="32" alt="">CalenJob</a>
+        <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><i></i></button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+            <a class="nav-link" href="/#features">Features</a>
+            <a class="nav-link" href="/industries.html">Industries</a>
+            <a class="nav-link" href="/#pricing">Pricing</a>
+            <a class="nav-link" href="/blog.html" aria-current="page">Blog</a>
+            <a class="nav-link" href="/about.html">About</a>
+            <a class="btn" href="#signup">Join the Waitlist</a>
+        </nav>
     </div>
+</header>
+<main id="main">
 
-    <div class="page-header">
-        <h1>Blog</h1>
-        <p>Scheduling that accounts for the drive, not just the destination.</p>
+<section class="page-head">
+    <div class="narrow">
+        <p class="kicker">Blog</p>
+        <h1>Notes for People Who Drive to Work</h1>
+        <p class="lead">Scheduling, mileage, pricing and software comparisons for plumbers, electricians, HVAC techs and anyone else who drives between jobs.</p>
     </div>
+</section>
+<div class="article">
+    <div class="chips filter-chips" role="group" aria-label="Filter posts by category"><button class="chip on" type="button" data-cat="all" aria-pressed="true">All</button><button class="chip" type="button" data-cat="Comparisons" aria-pressed="false">Comparisons</button><button class="chip" type="button" data-cat="Choosing Software" aria-pressed="false">Choosing Software</button><button class="chip" type="button" data-cat="Starting a Business" aria-pressed="false">Starting a Business</button><button class="chip" type="button" data-cat="Money and Mileage" aria-pressed="false">Money and Mileage</button><button class="chip" type="button" data-cat="Running the Day" aria-pressed="false">Running the Day</button></div>
+    <div class="card post-list"><a class="row" href="/calendar-app-with-maps-and-directions.html" data-cat="Choosing Software"><div class="txt"><b>Calendar App With Maps and Directions: See the Drive Between Every Job</b><p class="meta"><span>Choosing Software</span><span>December 2, 2026</span><span>7 min read</span></p><p>Apple Calendar, Google Calendar, route planners and field service apps each do part of the job. What a calendar with maps should do, and how to get drive times, a route map and route optimization in one app.</p></div><span class="chev" aria-hidden="true"></span></a><a class="row" href="/mapsly-vs-calenjob.html" data-cat="Comparisons"><div class="txt"><b>Mapsly vs CalenJob: Which Travel-Aware Calendar Fits a Solo Contractor?</b><p class="meta"><span>Comparisons</span><span>December 1, 2026</span><span>6 min read</span></p><p>Both put drive time on the calendar. Mapsly is a routing layer for teams that live in a CRM. CalenJob is the whole app, on your phone, for one contractor.</p></div><span class="chev" aria-hidden="true"></span></a><a class="row" href="/calenek-vs-calenjob.html" data-cat="Comparisons"><div class="txt"><b>Calenek vs CalenJob: Which One Fits a Contractor Who Works Alone?</b><p class="meta"><span>Comparisons</span><span>December 1, 2026</span><span>6 min read</span></p><p>Calenek is built to manage a crew: GPS clock-ins, time cards and team chat. CalenJob is built for one contractor driving between jobs, for $18.99 a month.</p></div><span class="chev" aria-hidden="true"></span></a><a class="row" href="/quoteiq-vs-calenjob.html" data-cat="Comparisons"><div class="txt"><b>QuoteIQ vs CalenJob: The Cheaper Way to Get Quotes and Route Optimization</b><p class="meta"><span>Comparisons</span><span>November 19, 2026</span><span>7 min read</span></p><p>QuoteIQ saves route optimization for its $299.99 Elite plan. CalenJob includes quotes, invoices and route optimization for $18.99 a month. When each one is worth it.</p></div><span class="chev" aria-hidden="true"></span></a><a class="row" href="/who-should-use-calenjob.html" data-cat="Choosing Software"><div class="txt"><b>Who Should Use CalenJob, and Who Should Pick Jobber or Housecall Pro Instead</b><p class="meta"><span>Choosing Software</span><span>November 11, 2026</span><span>11 min read</span></p><p>Which contractors CalenJob fits, and which ones should buy Jobber, Housecall Pro, Service Fusion, FieldEdge, Simpro, ServiceTitan, GorillaDesk or Docket instead.</p></div><span class="chev" aria-hidden="true"></span></a><a class="row" href="/jobber-vs-servicetitan-vs-calenjob.html" data-cat="Comparisons"><div class="txt"><b>Jobber vs ServiceTitan vs CalenJob: 12 Features Compared for Solo Contractors</b><p class="meta"><span>Comparisons</span><span>November 10, 2026</span><span>10 min read</span></p><p>Jobber runs the small shop, ServiceTitan runs the fleet, and neither one puts the drive between jobs on the calendar. Twelve scheduling and routing features compared.</p></div><span class="chev" aria-hidden="true"></span></a><a class="row" href="/contractor-hourly-rate-drive-time.html" data-cat="Money and Mileage"><div class="txt"><b>The Hourly Rate Mistake That Costs Contractors $30,000 a Year</b><p class="meta"><span>Money and Mileage</span><span>July 24, 2026</span><span>8 min read</span></p><p>Setting your rate against an 8-hour day when you bill 5 costs the example contractor $30,400 a year. The math step by step, and a formula that covers driving, overhead and tax.</p></div><span class="chev" aria-hidden="true"></span></a><a class="row" href="/how-to-start-roofing-business-2026.html" data-cat="Starting a Business"><div class="txt"><b>How to Start a Roofing Business in 2026: Costs, Licensing, and Profit Numbers</b><p class="meta"><span>Starting a Business</span><span>June 22, 2026</span><span>10 min read</span></p><p>Licensing by state, a line-by-line startup budget, insurance that matches it, manufacturer certifications and example profit ranges for a new roofing business.</p></div><span class="chev" aria-hidden="true"></span></a><a class="row" href="/5-apps-every-solo-contractor-needs.html" data-cat="Choosing Software"><div class="txt"><b>The 5 Apps Every Solo Contractor Should Have on Their Phone (And Nothing Else)</b><p class="meta"><span>Choosing Software</span><span>June 18, 2026</span><span>6 min read</span></p><p>A solo operator needs five apps, not fifteen. The minimal phone setup that keeps the day running, and why a sixth app usually makes things worse.</p></div><span class="chev" aria-hidden="true"></span></a><a class="row" href="/how-to-start-hvac-business-2026.html" data-cat="Starting a Business"><div class="txt"><b>How to Start an HVAC Business in 2026 as a Solo Technician</b><p class="meta"><span>Starting a Business</span><span>June 15, 2026</span><span>9 min read</span></p><p>For the technician going solo: EPA 608 and state licensing, an example startup budget, insurance, maintenance agreements and the tools a one-truck day needs.</p></div><span class="chev" aria-hidden="true"></span></a><a class="row" href="/best-apps-pest-control-business-2026.html" data-cat="Choosing Software"><div class="txt"><b>Best Apps for Running a Solo Pest Control Business in 2026</b><p class="meta"><span>Choosing Software</span><span>June 10, 2026</span><span>7 min read</span></p><p>Most pest control software lists are written for big operations. This one is for the solo tech running 8 to 12 stops a day out of one truck.</p></div><span class="chev" aria-hidden="true"></span></a><a class="row" href="/group-service-calls-by-area.html" data-cat="Running the Day"><div class="txt"><b>How to Group Service Calls by Area to Save Hours Every Week</b><p class="meta"><span>Running the Day</span><span>May 22, 2026</span><span>9 min read</span></p><p>The fastest way to get time back isn&#x27;t working faster. It&#x27;s driving less. How to set up zones for your service area, with the math behind it.</p></div><span class="chev" aria-hidden="true"></span></a><a class="row" href="/how-to-start-a-plumbing-business-2026.html" data-cat="Starting a Business"><div class="txt"><b>How to Start a Plumbing Business in 2026: The Solo Operator&#x27;s Guide</b><p class="meta"><span>Starting a Business</span><span>May 20, 2026</span><span>9 min read</span></p><p>Licensing, an example startup budget, insurance averages, example profit ranges and how to land the first customers as a solo plumber.</p></div><span class="chev" aria-hidden="true"></span></a><a class="row" href="/kickserv-service-fusion-fieldedge-workiz-vs-calenjob.html" data-cat="Comparisons"><div class="txt"><b>Kickserv vs Service Fusion vs FieldEdge vs Workiz: How They Compare to CalenJob</b><p class="meta"><span>Comparisons</span><span>May 18, 2026</span><span>8 min read</span></p><p>Four field service platforms beyond Jobber and Housecall Pro: what each costs, who each is built for, and how they compare for a contractor who drives all day.</p></div><span class="chev" aria-hidden="true"></span></a><a class="row" href="/jobber-vs-gorilladesk-vs-calenjob.html" data-cat="Comparisons"><div class="txt"><b>Jobber vs GorillaDesk vs CalenJob: Which One Fits a Growing Contractor?</b><p class="meta"><span>Comparisons</span><span>May 15, 2026</span><span>9 min read</span></p><p>Jobber and GorillaDesk unlock features as the price goes up. CalenJob has one plan. What each tier includes and which one matches where your business is.</p></div><span class="chev" aria-hidden="true"></span></a><a class="row" href="/track-mileage-without-separate-app.html" data-cat="Money and Mileage"><div class="txt"><b>How Independent Contractors Track Mileage Without a Separate App</b><p class="meta"><span>Money and Mileage</span><span>May 12, 2026</span><span>9 min read</span></p><p>The addresses are already in your schedule. How schedule-based mileage works, how accurate it is, the 2026 IRS rates, and what you give up without GPS.</p></div><span class="chev" aria-hidden="true"></span></a><a class="row" href="/what-is-drive-time-scheduling.html" data-cat="Running the Day"><div class="txt"><b>What Is Drive Time Scheduling (And Why Most Calendars Don&#x27;t Do It)</b><p class="meta"><span>Running the Day</span><span>May 8, 2026</span><span>9 min read</span></p><p>Drive time scheduling puts the travel between appointments on the calendar as its own block. What it changes, how it works, and who it helps.</p></div><span class="chev" aria-hidden="true"></span></a><a class="row" href="/jobber-pricing-2026.html" data-cat="Comparisons"><div class="txt"><b>How Much Does Jobber Cost in 2026? (Full Pricing Breakdown)</b><p class="meta"><span>Comparisons</span><span>May 5, 2026</span><span>8 min read</span></p><p>Jobber&#x27;s Core, Connect, Grow and Plus plans from its pricing page, the costs that are easy to miss, and whether a solo contractor needs them.</p></div><span class="chev" aria-hidden="true"></span></a><a class="row" href="/best-apps-contractors-drive-between-jobs.html" data-cat="Choosing Software"><div class="txt"><b>Best Apps for Contractors Who Drive Between Jobs</b><p class="meta"><span>Choosing Software</span><span>May 3, 2026</span><span>6 min read</span></p><p>Scheduling, navigation, mileage and field service apps for contractors who drive between jobs, what each costs, and where each falls short.</p></div><span class="chev" aria-hidden="true"></span></a><a class="row" href="/jobber-vs-housecall-pro-vs-google-calendar.html" data-cat="Comparisons"><div class="txt"><b>Jobber vs Housecall Pro vs Google Calendar: What Works in the Field</b><p class="meta"><span>Comparisons</span><span>April 30, 2026</span><span>6 min read</span></p><p>The three tools contractors reach for most, what each gets right, and the part of the day none of them put on the calendar: the drive.</p></div><span class="chev" aria-hidden="true"></span></a><a class="row" href="/google-calendar-service-calls.html" data-cat="Choosing Software"><div class="txt"><b>Why Google Calendar Doesn&#x27;t Work for Service Calls (And What to Do About It)</b><p class="meta"><span>Choosing Software</span><span>April 28, 2026</span><span>6 min read</span></p><p>Five problems that cost contractors time in Google Calendar, free workarounds you can start this morning, and the alternatives at every price.</p></div><span class="chev" aria-hidden="true"></span></a><a class="row" href="/why-contractors-run-late.html" data-cat="Running the Day"><div class="txt"><b>Your Calendar Doesn&#x27;t Know Where Your Jobs Are. That&#x27;s the Whole Problem.</b><p class="meta"><span>Running the Day</span><span>April 19, 2026</span><span>4 min read</span></p><p>Most calendar apps treat appointments as time slots and ignore the drive between them. What that costs a contractor, and what CalenJob does about it.</p></div><span class="chev" aria-hidden="true"></span></a></div>
+    <p class="small" style="margin-top:16px">Written by Sam, who builds CalenJob.</p>
+</div>
 
-    <div class="posts">
-
-        <a href="/quoteiq-vs-calenjob.html" class="post-card">
-            <div class="post-meta">
-                <span class="post-category">Software Comparison</span>
-                <span class="post-dot"></span>
-                <span>November 19, 2026</span>
-                <span class="post-dot"></span>
-                <span>9 min read</span>
-            </div>
-            <h2 class="post-title">QuoteIQ vs CalenJob: The Cheaper Way to Get Quotes and Route Optimization</h2>
-            <p class="post-excerpt">QuoteIQ saves route optimization for its $299.99 Elite plan. CalenJob includes quotes, review requests and route optimization for $18.99 a month. Here's the full comparison, including when QuoteIQ is worth the extra money.</p>
-            <span class="post-read">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-        </a>
-
-        <a href="/who-should-use-calenjob.html" class="post-card">
-            <div class="post-meta">
-                <span class="post-category">Buying Guide</span>
-                <span class="post-dot"></span>
-                <span>November 11, 2026</span>
-                <span class="post-dot"></span>
-                <span>10 min read</span>
-            </div>
-            <h2 class="post-title">Who Should Use CalenJob, and Who Should Pick Jobber or Housecall Pro Instead</h2>
-            <p class="post-excerpt">An honest buying guide. Which contractors CalenJob actually fits, and which ones should buy Jobber, Housecall Pro, Service Fusion, FieldEdge, Simpro, ServiceTitan, GorillaDesk or Docket instead, with what each one costs.</p>
-            <span class="post-read">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-        </a>
-
-        <a href="/jobber-vs-servicetitan-vs-calenjob.html" class="post-card">
-            <div class="post-meta">
-                <span class="post-category">Software Comparison</span>
-                <span class="post-dot"></span>
-                <span>November 10, 2026</span>
-                <span class="post-dot"></span>
-                <span>11 min read</span>
-            </div>
-            <h2 class="post-title">Jobber vs ServiceTitan vs CalenJob: 12 Features Compared for Solo Contractors</h2>
-            <p class="post-excerpt">Jobber runs the small shop, ServiceTitan runs the fleet, and neither one models the drive between jobs. A twelve-feature comparison covering pricing, route optimization, drive blocks, map view, and who each product is really built for.</p>
-            <span class="post-read">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-        </a>
-
-        <a href="/contractor-hourly-rate-drive-time.html" class="post-card">
-            <div class="post-meta">
-                <span class="post-category">Pricing and Money</span>
-                <span class="post-dot"></span>
-                <span>July 24, 2026</span>
-                <span class="post-dot"></span>
-                <span>9 min read</span>
-            </div>
-            <h2 class="post-title">The Hourly Rate Mistake That Costs Contractors $30,000 a Year</h2>
-            <p class="post-excerpt">Most contractors set their rate against an 8-hour day. The real billable day is closer to 5, and the missing hours are mostly windshield time. Here is the full math, a worked example, and the four-step formula that produces a rate the business can actually survive on.</p>
-            <span class="post-read">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-        </a>
-
-        <a href="/how-to-start-roofing-business-2026.html" class="post-card">
-            <div class="post-meta">
-                <span class="post-category">Starting Out</span>
-                <span class="post-dot"></span>
-                <span>June 22, 2026</span>
-                <span class="post-dot"></span>
-                <span>10 min read</span>
-            </div>
-            <h2 class="post-title">How to Start a Roofing Business in 2026: Costs, Licensing, and Real Profit Numbers</h2>
-            <p class="post-excerpt">Roofing has the highest insurance costs and the strongest profit margins in the trades. Startup costs from $28K to $115K, workers' comp that runs $7,500 to $15,000 per year, manufacturer certifications that 98% of competitors lack, and realistic owner income from $40K year one to $300K+ year three.</p>
-            <span class="post-read">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-        </a>
-
-        <a href="/5-apps-every-solo-contractor-needs.html" class="post-card">
-            <div class="post-meta">
-                <span class="post-category">Daily Operations</span>
-                <span class="post-dot"></span>
-                <span>June 18, 2026</span>
-                <span class="post-dot"></span>
-                <span>6 min read</span>
-            </div>
-            <h2 class="post-title">The 5 Apps Every Solo Contractor Should Have on Their Phone (And Nothing Else)</h2>
-            <p class="post-excerpt">Most contractor app lists include 15 tools. A solo operator needs five. Here is the minimalist phone setup that keeps the day running without the clutter, and why adding a sixth usually makes things worse.</p>
-            <span class="post-read">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-        </a>
-
-        <a href="/how-to-start-hvac-business-2026.html" class="post-card">
-            <div class="post-meta">
-                <span class="post-category">Starting Out</span>
-                <span class="post-dot"></span>
-                <span>June 15, 2026</span>
-                <span class="post-dot"></span>
-                <span>10 min read</span>
-            </div>
-            <h2 class="post-title">How to Start an HVAC Business in 2026 as a Solo Technician</h2>
-            <p class="post-excerpt">Most HVAC startup guides assume you are building a company with employees. This one is for the technician going solo. Real startup costs, EPA certification, profit projections by year, seasonal strategies, and the tools a one-truck operation actually needs.</p>
-            <span class="post-read">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-        </a>
-
-        <a href="/best-apps-pest-control-business-2026.html" class="post-card">
-            <div class="post-meta">
-                <span class="post-category">Tools and Alternatives</span>
-                <span class="post-dot"></span>
-                <span>June 10, 2026</span>
-                <span class="post-dot"></span>
-                <span>7 min read</span>
-            </div>
-            <h2 class="post-title">Best Apps for Running a Solo Pest Control Business in 2026</h2>
-            <p class="post-excerpt">Most pest control software lists are written for 50-truck operations. This one is for the solo tech running 8 to 12 stops a day out of one truck. GorillaDesk, PestPac, Jobber, and the scheduling gap none of them fill.</p>
-            <span class="post-read">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-        </a>
-
-        <a href="/group-service-calls-by-area.html" class="post-card">
-            <div class="post-meta">
-                <span class="post-category">Daily Operations</span>
-                <span class="post-dot"></span>
-                <span>May 22, 2026</span>
-                <span class="post-dot"></span>
-                <span>9 min read</span>
-            </div>
-            <h2 class="post-title">How to Group Service Calls by Area to Save Hours Every Week</h2>
-            <p class="post-excerpt">The fastest way to reclaim unbillable time is not to work faster. It is to drive less. Geographic clustering can recover 250+ hours per year for a solo contractor. Here is how to set it up.</p>
-            <span class="post-read">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-        </a>
-
-        <a href="/how-to-start-a-plumbing-business-2026.html" class="post-card">
-            <div class="post-meta">
-                <span class="post-category">Starting Out</span>
-                <span class="post-dot"></span>
-                <span>May 20, 2026</span>
-                <span class="post-dot"></span>
-                <span>10 min read</span>
-            </div>
-            <h2 class="post-title">How to Start a Plumbing Business in 2026: The Solo Operator's Guide</h2>
-            <p class="post-excerpt">Real startup costs ($10K to $25K), realistic profit projections ($40K year one to $150K+ year three), licensing paths, insurance requirements, and how to land the first 20 customers. Sourced from BLS, IBISWorld, and industry data.</p>
-            <span class="post-read">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-        </a>
-
-        <a href="/kickserv-service-fusion-fieldedge-workiz-vs-calenjob.html" class="post-card">
-            <div class="post-meta">
-                <span class="post-category">Tools and Alternatives</span>
-                <span class="post-dot"></span>
-                <span>May 18, 2026</span>
-                <span class="post-dot"></span>
-                <span>8 min read</span>
-            </div>
-            <h2 class="post-title">Kickserv vs Service Fusion vs FieldEdge vs Workiz: How They Compare to CalenJob</h2>
-            <p class="post-excerpt">Four field service platforms beyond the usual Jobber and Housecall Pro conversation. What each one costs, who each one is built for, and how they compare for contractors whose primary challenge is the drive between jobs.</p>
-            <span class="post-read">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-        </a>
-
-        <a href="/jobber-vs-gorilladesk-vs-calenjob.html" class="post-card">
-            <div class="post-meta">
-                <span class="post-category">Tools and Alternatives</span>
-                <span class="post-dot"></span>
-                <span>May 15, 2026</span>
-                <span class="post-dot"></span>
-                <span>10 min read</span>
-            </div>
-            <h2 class="post-title">Jobber vs GorillaDesk vs CalenJob: Which One Fits a Growing Contractor?</h2>
-            <p class="post-excerpt">All three use tiered pricing, but they are built around different assumptions about what contractors need first. A tier-by-tier breakdown of what each platform includes, what it costs, and which one matches how your business actually grows.</p>
-            <span class="post-read">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-        </a>
-
-        <a href="/track-mileage-without-separate-app.html" class="post-card">
-            <div class="post-meta">
-                <span class="post-category">Mileage and Tax</span>
-                <span class="post-dot"></span>
-                <span>May 12, 2026</span>
-                <span class="post-dot"></span>
-                <span>10 min read</span>
-            </div>
-            <h2 class="post-title">How Independent Contractors Track Mileage Without a Separate App</h2>
-            <p class="post-excerpt">Most contractors track mileage in one app and schedule jobs in another. The addresses are already in the schedule. Here is how to eliminate the second app entirely, and what you gain when scheduling and mileage tracking live in the same place.</p>
-            <span class="post-read">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-        </a>
-
-        <a href="/what-is-drive-time-scheduling.html" class="post-card">
-            <div class="post-meta">
-                <span class="post-category">Concepts</span>
-                <span class="post-dot"></span>
-                <span>May 8, 2026</span>
-                <span class="post-dot"></span>
-                <span>9 min read</span>
-            </div>
-            <h2 class="post-title">What Is Drive Time Scheduling (And Why Most Calendars Don't Do It)</h2>
-            <p class="post-excerpt">Drive time scheduling treats travel between appointments as a scheduled, time-blocked event rather than empty space. The concept is simple. The fact that almost no mainstream calendar does it is the interesting part.</p>
-            <span class="post-read">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-        </a>
-
-        <a href="/jobber-pricing-2026.html" class="post-card">
-            <div class="post-meta">
-                <span class="post-category">Tools and Alternatives</span>
-                <span class="post-dot"></span>
-                <span>May 5, 2026</span>
-                <span class="post-dot"></span>
-                <span>9 min read</span>
-            </div>
-            <h2 class="post-title">How Much Does Jobber Cost in 2026? (Full Pricing Breakdown)</h2>
-            <p class="post-excerpt">A straightforward breakdown of every Jobber plan, what each tier includes, the costs that are easy to miss, and an honest look at whether solo contractors actually need a full field service management platform.</p>
-            <span class="post-read">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-        </a>
-
-        <a href="/best-apps-contractors-drive-between-jobs.html" class="post-card">
-            <div class="post-meta">
-                <span class="post-category">Tools and Alternatives</span>
-                <span class="post-dot"></span>
-                <span>May 3, 2026</span>
-                <span class="post-dot"></span>
-                <span>6 min read</span>
-            </div>
-            <h2 class="post-title">Best Apps for Contractors Who Drive Between Jobs</h2>
-            <p class="post-excerpt">Most contractor app lists focus on business management. This one focuses on the part that causes the most friction: getting from one job to the next on time. Scheduling, navigation, mileage, and the category nobody built until now.</p>
-            <span class="post-read">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-        </a>
-
-        <a href="/jobber-vs-housecall-pro-vs-google-calendar.html" class="post-card">
-            <div class="post-meta">
-                <span class="post-category">Tools and Alternatives</span>
-                <span class="post-dot"></span>
-                <span>April 30, 2026</span>
-                <span class="post-dot"></span>
-                <span>6 min read</span>
-            </div>
-            <h2 class="post-title">Jobber vs Housecall Pro vs Google Calendar: What Actually Works in the Field</h2>
-            <p class="post-excerpt">Most scheduling tools assume you do not drive between jobs. Here is what each one gets right, where each one falls short, and the gap none of them fill.</p>
-            <span class="post-read">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-        </a>
-
-        <a href="/google-calendar-service-calls.html" class="post-card">
-            <div class="post-meta">
-                <span class="post-category">Tools and Alternatives</span>
-                <span class="post-dot"></span>
-                <span>April 28, 2026</span>
-                <span class="post-dot"></span>
-                <span>6 min read</span>
-            </div>
-            <h2 class="post-title">Why Google Calendar Doesn't Work for Service Calls (And What to Do About It)</h2>
-            <p class="post-excerpt">The five gaps that cost contractors time every day, free workarounds you can start using this morning, honest alternatives at every price point, and the app built to fill the gap between free and $200 per month.</p>
-            <span class="post-read">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-        </a>
-
-        <a href="/why-contractors-run-late.html" class="post-card">
-            <div class="post-meta">
-                <span class="post-category">The Problem We're Solving</span>
-                <span class="post-dot"></span>
-                <span>April 19, 2026</span>
-                <span class="post-dot"></span>
-                <span>5 min read</span>
-            </div>
-            <h2 class="post-title">Your Calendar Doesn't Know Where Your Jobs Are. That's the Whole Problem.</h2>
-            <p class="post-excerpt">Every calendar app treats appointments as time slots. None of them account for the drive between them. Here is the gap in every scheduling tool and the app we built to fill it.</p>
-            <span class="post-read">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-        </a>
-
+<section class="closing" id="signup">
+    <div class="wrap">
+        <div class="card">
+            <h2>Put the drive on your calendar.</h2>
+            <p class="lead">$18.99 a month or $189.99 a year. Coming soon to iPhone. The first 20 signups get beta access.</p>
+            <form class="signup-form" id="signupForm" novalidate>
+                <label for="emailInput" class="sr-only">Email address</label>
+                <input type="email" id="emailInput" name="email" placeholder="you@yourbusiness.com" autocomplete="email" required>
+                <button class="btn" type="submit" id="signupBtn">Join the Waitlist</button>
+            </form>
+            <div class="signup-done" id="signupDone" role="status"><span class="ico" style="--i:url(/icons/check-decagram.svg)" aria-hidden="true"></span>You're on the list.</div>
+            <p class="signup-error" id="signupError">Enter a valid email address.</p>
+            <p class="small">No spam, no shared emails, ever.</p>
+        </div>
     </div>
-
-    <section class="cta-section" id="signup">
-        <div class="cta-inner">
-            <div class="cta-label">Early Access</div>
-            <h2 class="cta-heading">Be the first to schedule smarter.</h2>
-            <p class="cta-sub">Join the waitlist and we will let you know when CalenJob is ready. No spam, just one email when it launches.</p>
-            <div class="signup-form" id="signupForm">
-                <input type="email" id="emailInput" placeholder="you@company.com" required>
-                <button type="button" id="signupBtn" onclick="submitSignup()">Join Waitlist</button>
-            </div>
-            <div class="signup-success" id="signupSuccess">
-                &#10003; You're on the list. We will be in touch when CalenJob is ready to go.
-            </div>
-            <p class="signup-note">The first 20 signups get free beta access. No spam, no shared emails, ever.</p>
-        </div>
-    </section>
-
-    <footer>
-        <div class="footer-inner">
-            <div class="footer-copy">&copy; 2026 CalenJob. All rights reserved.</div>
-            <div class="footer-links">
-                <a href="/#features">Features</a>
-                <a href="/#pricing">Pricing</a>
-                <a href="/about.html">About</a>
-                <a href="/blog.html">Blog</a>
-                <a href="/support">Contact</a>
-                <a href="/privacy">Privacy</a>
-                <a href="/terms">Terms</a>
-                <a href="/support">Support</a>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        (function() {
-            var u = 'sup' + 'port';
-            var d = 'calen' + 'job' + '.com';
-            var link = (document.getElementById('contactLink')||{});
-            link.href = 'mai' + 'lto:' + u + '@' + d;
-            link.onclick = null;
-        })();
-
-        const nav = document.getElementById('nav');
-        window.addEventListener('scroll', () => {
-            nav.classList.toggle('scrolled', window.scrollY > 20);
-        });
-
-        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxf5xzA49nGNZrs7LXZ69oy_d5Sc_dn94QiJH07Sjj_RyGTTEuQ5f7TBdrU0NHKEMggBg/exec';
-
-        function submitSignup() {
-            const input = document.getElementById('emailInput');
-            const email = input.value.trim();
-            const btn = document.getElementById('signupBtn');
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!email || !emailRegex.test(email)) {
-                input.style.borderColor = '#DC2626';
-                input.focus();
-                return;
-            }
-            btn.disabled = true;
-            btn.textContent = 'Joining...';
-            fetch(APPS_SCRIPT_URL, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: new URLSearchParams({ email: email, source: 'blog-index' }).toString()
-            })
-            .then(() => showSuccess())
-            .catch(() => showSuccess());
-        }
-
-        function showSuccess() {
-            document.getElementById('signupForm').style.display = 'none';
-            document.getElementById('signupSuccess').classList.add('show');
-        }
-
-        document.getElementById('emailInput').addEventListener('keydown', function(e) {
-            if (e.key === 'Enter') submitSignup();
-            this.style.borderColor = '#3A3A5C';
-        });
-
-        // Hamburger menu
-        const hamburger = document.getElementById('hamburger');
-        const mobileMenu = document.getElementById('mobileMenu');
-        if (hamburger && mobileMenu) {
-            hamburger.addEventListener('click', () => {
-                hamburger.classList.toggle('open');
-                mobileMenu.classList.toggle('open');
-            });
-            mobileMenu.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', () => {
-                    hamburger.classList.remove('open');
-                    mobileMenu.classList.remove('open');
-                });
-            });
-        }
-    </script>
-
+</section>
+</main>
+<footer class="site-footer">
+    <div class="wrap">
+        <a class="brand" href="/"><img src="/logo-mark-64.png" width="32" height="32" alt="">CalenJob</a>
+        <nav aria-label="Footer">
+            <a href="/#features">Features</a>
+            <a href="/industries.html">Industries</a>
+            <a href="/#pricing">Pricing</a>
+            <a href="/blog.html">Blog</a>
+            <a href="/about.html">About</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/terms/">Terms</a>
+            <a href="mailto:support@calenjob.com">Contact</a>
+        </nav>
+        <p class="copy">&copy; 2026 CalenJob LLC</p>
+    </div>
+</footer>
+<script>
+(function () {
+  var btn = document.querySelector('.menu-btn'), nav = document.getElementById('site-nav');
+  if (btn && nav) {
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }); });
+  }
+  var form = document.getElementById('signupForm');
+  if (form) {
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var input = document.getElementById('emailInput'), err = document.getElementById('signupError'), b = document.getElementById('signupBtn');
+      var email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.style.display = 'block'; input.focus(); return; }
+      err.style.display = 'none'; b.disabled = true; b.textContent = 'Joining...';
+      var done = function () { form.style.display = 'none'; document.getElementById('signupDone').style.display = 'flex'; };
+      fetch('https://script.google.com/macros/s/AKfycbxf5xzA49nGNZrs7LXZ69oy_d5Sc_dn94QiJH07Sjj_RyGTTEuQ5f7TBdrU0NHKEMggBg/exec', { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ email: email, source: 'blog-index' }).toString() }).then(done).catch(done);
+    });
+  }
+  var chips = document.querySelectorAll('.filter-chips .chip'), rows = document.querySelectorAll('.post-list .row');
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      var cat = c.getAttribute('data-cat');
+      chips.forEach(function (x) { var on = x === c; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      rows.forEach(function (r) { r.hidden = !(cat === 'all' || r.getAttribute('data-cat') === cat); });
+    });
+  });
+})();
+</script>
 </body>
 </html>

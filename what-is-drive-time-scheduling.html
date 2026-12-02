@@ -3,448 +3,182 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>What Is Drive Time Scheduling (And Why Most Calendars Don't Do It) | CalenJob</title>
-    <meta name="description" content="Drive time scheduling is the practice of treating travel between appointments as a scheduled, time-blocked event rather than empty space. Here is what it means, why it matters, and why no mainstream calendar does it yet.">
+    <title>What Is Drive Time Scheduling (And Why Most Calendars Don&#x27;t Do It) | CalenJob</title>
+    <meta name="description" content="Drive time scheduling is the practice of treating travel between appointments as a scheduled, time-blocked event rather than empty space. Here&#x27;s what it means, why it matters, and why no mainstream calendar does it yet.">
     <meta name="keywords" content="drive time scheduling, what is drive time scheduling, travel time in calendar, drive time between appointments, contractor scheduling with travel time, schedule with drive time, calendar that includes driving">
     <link rel="canonical" href="https://calenjob.com/what-is-drive-time-scheduling.html">
-
-    <link rel="icon" href="/favicon.ico?v=7" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="/calenjob-icon.svg?v=7">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=7">
+    <meta name="theme-color" content="#15803D">
+    <link rel="icon" href="/favicon.ico?v=8" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=8">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=8">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=8">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=7">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#16A34A">
-
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://calenjob.com/what-is-drive-time-scheduling.html">
-    <meta property="og:title" content="What Is Drive Time Scheduling (And Why Most Calendars Don't Do It)">
-    <meta property="og:description" content="Drive time scheduling treats travel between appointments as a real, time-blocked event. Here is what it means and why it matters.">
+    <meta property="og:title" content="What Is Drive Time Scheduling (And Why Most Calendars Don&#x27;t Do It) | CalenJob">
+    <meta property="og:description" content="Drive time scheduling is the practice of treating travel between appointments as a scheduled, time-blocked event rather than empty space. Here&#x27;s what it means, why it matters, and why no mainstream calendar does it yet.">
     <meta property="og:site_name" content="CalenJob">
-
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="What Is Drive Time Scheduling?">
-    <meta name="twitter:description" content="Why most calendars ignore the drive between appointments, and what changes when they don't.">
-
+    <meta property="og:image" content="https://calenjob.com/calenjob-icon-1024.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="What Is Drive Time Scheduling (And Why Most Calendars Don&#x27;t Do It) | CalenJob">
+    <meta name="twitter:description" content="Drive time scheduling is the practice of treating travel between appointments as a scheduled, time-blocked event rather than empty space. Here&#x27;s what it means, why it matters, and why no mainstream calendar does it yet.">
+    <link rel="stylesheet" href="/site.css?v=1">
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": "What Is Drive Time Scheduling (And Why Most Calendars Don't Do It)",
-      "description": "Drive time scheduling treats travel between appointments as a real, time-blocked event. Here is what it means and why it matters.",
-      "datePublished": "2026-05-08",
-      "author": { "@type": "Organization", "name": "CalenJob" },
-      "publisher": { "@type": "Organization", "name": "CalenJob" },
-      "url": "https://calenjob.com/what-is-drive-time-scheduling.html",
-      "mainEntityOfPage": "https://calenjob.com/what-is-drive-time-scheduling.html"
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "What Is Drive Time Scheduling (And Why Most Calendars Don't Do It)",
+  "description": "Drive time scheduling is the practice of treating travel between appointments as a scheduled, time-blocked event rather than empty space. Here's what it means, why it matters, and why no mainstream calendar does it yet.",
+  "datePublished": "2026-05-08",
+  "dateModified": "2026-12-02",
+  "author": {
+    "@type": "Person",
+    "name": "Sam",
+    "url": "https://calenjob.com/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "CalenJob LLC",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://calenjob.com/calenjob-icon-1024.png"
     }
+  },
+  "mainEntityOfPage": "https://calenjob.com/what-is-drive-time-scheduling.html",
+  "image": "https://calenjob.com/calenjob-icon-1024.png"
+}
     </script>
-    <style>
-        :root {
-            /* ---- CalenJob app palette ---- */
-            /* Green is the only accent used for interactive elements */
-            --cta: #16A34A;
-            --cta-dark: #15803D;
-            --accent: #16A34A;
-            --accent-dark: #15803D;
-            --accent-light: #DCFCE7;
-            --accent-glow: #FAFAF9;
-            --success: #16A34A;
-            --success-light: #DCFCE7;
-
-            /* Calendar block tokens, lifted from the app */
-            --job-border: #1F3A5C;
-            --job-fill: #BFCCE0;
-            --job-title: #0F1E33;
-            --job-meta: #2D3D52;
-            --drive-border: #A84A1C;
-            --drive-fill: #F5DCC8;
-            --drive-label: #7A3514;
-            --drive-meta: #5C4F44;
-
-            /* Surfaces: white app background, warm near-white alt */
-            --surface: #FFFFFF;
-            --surface-warm: #FFFFFF;
-            --surface-cool: #FAFAF9;
-            --surface-alt: #FAFAF9;
-            --border: #E7E5E4;
-            --border-light: #F5F5F4;
-
-            /* Warm Stone greys, no cool greys anywhere */
-            --ink: #1C1917;
-            --ink-light: #44403C;
-            --ink-muted: #78716C;
-            --ink-placeholder: #A8A29E;
-
-            /* Dark mode surfaces, used for the signup band */
-            --dark-bg: #1A1A2E;
-            --dark-card: #222240;
-            --dark-header: #16162B;
-            --dark-input: #2A2A44;
-            --dark-text: #E0E0F0;
-            --dark-text-sub: #8080A0;
-            --dark-green: #4ADE80;
-
-            /* Status */
-            --copper: #D97706;
-            --copper-light: #F5DCC8;
-            --warning: #D97706;
-            --error: #DC2626;
-
-            --radius: 10px;
-            --radius-lg: 16px;
-
-            /* Cards are flat with light borders, no drop shadows */
-            --shadow-sm: none;
-            --shadow-md: none;
-            --shadow-lg: none;
-
-            /* System font stack, matching the app's use of San Francisco */
-            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
-        }
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
-        body { font-family: var(--font); color: var(--ink); background: var(--surface-warm); line-height: 1.6; overflow-x: hidden; }
-
-        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-light); transition: box-shadow 0.3s; }
-        nav.scrolled { box-shadow: var(--shadow-sm); }
-        .nav-inner { max-width: 1140px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
-        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-        .logo-icon { width: 32px; height: 32px; border-radius: 22.37%; background-image: url('/calenjob-icon.svg?v=7'); background-size: cover; flex-shrink: 0; }
-        .logo-text { font-family: var(--font); font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
-        .nav-links { display: flex; align-items: center; gap: 24px; }
-        .nav-link { font-size: 14px; color: var(--ink-light); text-decoration: none; transition: color 0.2s; }
-        .nav-link:hover { color: var(--ink); }
-        .nav-link.current { color: var(--ink); font-weight: 600; }
-        .nav-cta { display: inline-flex; align-items: center; padding: 8px 20px; background: var(--cta); color: white; border: none; border-radius: var(--radius); font-family: var(--font); font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: none; transition: background 0.2s, transform 0.15s; }
-        .nav-cta:hover { background: var(--cta-dark); transform: translateY(-1px); }
-
-        .article-header { padding: 120px 24px 0; max-width: 720px; margin: 0 auto; }
-        .article-breadcrumb { font-size: 14px; color: var(--ink-muted); margin-bottom: 24px; }
-        .article-breadcrumb a { color: var(--ink-muted); text-decoration: none; }
-        .article-breadcrumb a:hover { color: var(--ink); }
-        .article-breadcrumb-sep { opacity: 0.5; margin: 0 8px; }
-        .article-category { font-size: 12px; font-weight: 600; color: var(--copper); margin-bottom: 12px; }
-        .article-header h1 { font-family: var(--font); font-size: clamp(32px, 5vw, 46px); font-weight: 700; line-height: 1.12; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 16px; }
-        .article-meta { font-size: 14px; color: var(--ink-muted); display: flex; align-items: center; gap: 10px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
-        .article-meta-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-muted); opacity: 0.4; }
-
-        .article-body { max-width: 720px; margin: 0 auto; padding: 40px 24px 64px; }
-        .article-body p { font-size: 17px; line-height: 1.75; color: var(--ink-light); margin-bottom: 20px; }
-        .article-body .lede { font-size: 19px; line-height: 1.65; color: var(--ink); }
-        .article-body h2 { font-family: var(--font); font-size: 26px; font-weight: 700; color: var(--ink); margin: 48px 0 18px; letter-spacing: -0.02em; line-height: 1.25; }
-        .article-body strong { color: var(--ink); font-weight: 600; }
-        .article-body ul { margin: 0 0 20px 20px; font-size: 17px; line-height: 1.75; color: var(--ink-light); }
-        .article-body li { margin-bottom: 6px; }
-        .article-body a { color: var(--accent); text-decoration: underline; }
-
-        .cta-section { background: var(--dark-bg); color: var(--dark-text); text-align: center; padding: 80px 24px; }
-        .cta-inner { max-width: 560px; margin: 0 auto; }
-        .cta-label { font-size: 13px; font-weight: 500; color: var(--dark-green); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 14px; }
-        .cta-heading { font-family: var(--font); font-size: clamp(26px, 3.5vw, 36px); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: white; margin-bottom: 14px; }
-        .cta-sub { font-size: 16px; color: var(--dark-text-sub); margin-bottom: 32px; line-height: 1.6; }
-        .signup-form { max-width: 480px; margin: 0 auto; display: flex; gap: 10px; }
-        .signup-form input { flex: 1; padding: 14px 18px; border: 1px solid #3A3A5C; border-radius: var(--radius); background: var(--dark-input); color: white; font-family: var(--font); font-size: 15px; outline: none; }
-        .signup-form input::placeholder { color: var(--dark-text-sub); }
-        .signup-form input:focus { border-color: var(--dark-green); }
-        .signup-form button { padding: 14px 28px; background: var(--cta); color: white; border: none; border-radius: var(--radius); font-family: var(--font); font-size: 15px; font-weight: 500; cursor: pointer; transition: background 0.2s; white-space: nowrap; }
-        .signup-form button:hover { background: var(--cta-dark); }
-        .signup-form button:disabled { opacity: 0.6; cursor: not-allowed; }
-        .signup-note { margin-top: 16px; font-size: 13px; color: var(--dark-text-sub); }
-        .signup-success { display: none; padding: 20px; background: var(--dark-card); border: 1px solid var(--dark-green); border-radius: var(--radius); color: var(--dark-green); font-size: 15px; max-width: 480px; margin: 0 auto; }
-        .signup-success.show { display: block; }
-
-        footer { padding: 48px 24px; border-top: 1px solid var(--border-light); background: var(--surface-warm); }
-        .footer-inner { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-        .footer-copy { font-size: 14px; color: var(--ink-muted); }
-        .footer-links { display: flex; gap: 24px; }
-        .footer-links a { font-size: 14px; color: var(--ink-muted); text-decoration: none; transition: color 0.2s; }
-        .footer-links a:hover { color: var(--ink); }
-
-
-        /* HAMBURGER MENU */
-        .hamburger {
-            display: none;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 4px;
-            flex-direction: column;
-            gap: 5px;
-        }
-        .hamburger span {
-            display: block;
-            width: 22px;
-            height: 2px;
-            background: var(--ink);
-            border-radius: 1px;
-            transition: transform 0.2s, opacity 0.2s;
-        }
-        .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-        .hamburger.open span:nth-child(2) { opacity: 0; }
-        .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-        .mobile-menu {
-            display: none;
-            position: fixed;
-            top: 64px;
-            left: 0;
-            right: 0;
-            background: rgba(255,255,255,0.98);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-            padding: 24px;
-            flex-direction: column;
-            gap: 20px;
-            z-index: 99;
-            box-shadow: var(--shadow-md);
-        }
-        .mobile-menu.open { display: flex; }
-        .mobile-menu a {
-            font-size: 16px;
-            color: var(--ink-light);
-            text-decoration: none;
-            padding: 8px 0;
-            border-bottom: 1px solid var(--border-light);
-            transition: color 0.15s;
-        }
-        .mobile-menu a:last-child { border-bottom: none; }
-        .mobile-menu a:hover { color: var(--ink); }
-        .mobile-menu .mobile-cta {
-            display: inline-block;
-            text-align: center;
-            padding: 12px 24px;
-            background: var(--cta);
-            color: white;
-            border: none;
-            border-radius: var(--radius);
-            font-size: 15px;
-            font-weight: 500;
-            text-decoration: none;
-            margin-top: 4px;
-        }
-
-        @media (max-width: 768px) { .nav-links { display: none !important; } .hamburger { display: flex; }  .signup-form { flex-direction: column; } .footer-inner { flex-direction: column; gap: 16px; } .article-header { padding: 100px 24px 0; } }
-        .mobile-menu { max-height: calc(100vh - 64px); overflow-y: auto; -webkit-overflow-scrolling: touch; gap: 0; padding: 16px 24px 28px; }
-        .mobile-menu .mm-label { font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-muted); padding: 16px 0 6px; border-bottom: none; }
-        .mobile-menu a { font-size: 15px; padding: 9px 0; }
-        .mobile-menu a.mm-sub { font-size: 14px; color: var(--ink-muted); padding: 7px 0 7px 12px; }
-        .mobile-menu .mobile-cta { margin-top: 16px; }
-            .footer-links { flex-wrap: wrap; justify-content: center; row-gap: 10px; }
-    </style>
 </head>
 <body>
-
-    <nav id="nav">
-        <div class="nav-inner">
-            <a href="/" class="logo"><div class="logo-icon" aria-label="CalenJob icon"></div><span class="logo-text">CalenJob</span></a>
-            <div class="nav-links">
-                <a href="/#features" class="nav-link desktop-only">Features</a>
-                <a href="/industries.html" class="nav-link">Industries</a>
-                <a href="/about.html" class="nav-link">About</a>
-                <a href="/blog.html" class="nav-link current">Blog</a>
-                <a href="/#signup" class="nav-cta">Join the Waitlist</a>
-            </div>
-            <button class="hamburger" id="hamburger" aria-label="Menu">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
-
-    <div class="mobile-menu" id="mobileMenu">
-        <a href="/">Home</a>
-        <a href="/#features">Features</a>
-        <a href="/#pricing">Pricing</a>
-        <a href="/about.html">About</a>
-        <div class="mm-label">Industries</div>
-        <a href="/industries.html" class="mm-sub">All industries</a>
-        <a href="/plumbing-scheduling-software.html" class="mm-sub">Plumbing</a>
-        <a href="/hvac-scheduling-software.html" class="mm-sub">HVAC</a>
-        <a href="/electrician-scheduling-software.html" class="mm-sub">Electrical</a>
-        <a href="/pest-control-scheduling-software.html" class="mm-sub">Pest Control</a>
-        <a href="/mobile-grooming-scheduling-software.html" class="mm-sub">Mobile Grooming</a>
-        <a href="/window-cleaning-scheduling-software.html" class="mm-sub">Window Cleaning</a>
-        <div class="mm-label">Articles</div>
-        <a href="/blog.html" class="mm-sub">All articles</a>
-        <a href="/quoteiq-vs-calenjob.html" class="mm-sub">QuoteIQ vs CalenJob: The Cheaper Way to Get Quotes and Route Optimization</a>
-        <a href="/who-should-use-calenjob.html" class="mm-sub">Who Should Use CalenJob, and Who Should Pick Jobber or Housecall Pro Instead</a>
-        <a href="/jobber-vs-servicetitan-vs-calenjob.html" class="mm-sub">Jobber vs ServiceTitan vs CalenJob: 12 Features Compared for Solo Contractors</a>
-        <a href="/contractor-hourly-rate-drive-time.html" class="mm-sub">The Hourly Rate Mistake That Costs Contractors $30,000 a Year</a>
-        <a href="/how-to-start-roofing-business-2026.html" class="mm-sub">How to Start a Roofing Business in 2026: Costs, Licensing, and Real Profit Numbers</a>
-        <a href="/5-apps-every-solo-contractor-needs.html" class="mm-sub">The 5 Apps Every Solo Contractor Should Have on Their Phone (And Nothing Else)</a>
-        <a href="/how-to-start-hvac-business-2026.html" class="mm-sub">How to Start an HVAC Business in 2026 as a Solo Technician</a>
-        <a href="/best-apps-pest-control-business-2026.html" class="mm-sub">Best Apps for Running a Solo Pest Control Business in 2026</a>
-        <a href="/group-service-calls-by-area.html" class="mm-sub">How to Group Service Calls by Area to Save Hours Every Week</a>
-        <a href="/how-to-start-a-plumbing-business-2026.html" class="mm-sub">How to Start a Plumbing Business in 2026: The Solo Operator's Guide</a>
-        <a href="/kickserv-service-fusion-fieldedge-workiz-vs-calenjob.html" class="mm-sub">Kickserv vs Service Fusion vs FieldEdge vs Workiz: How They Compare to CalenJob</a>
-        <a href="/jobber-vs-gorilladesk-vs-calenjob.html" class="mm-sub">Jobber vs GorillaDesk vs CalenJob: Which One Fits a Growing Contractor?</a>
-        <a href="/track-mileage-without-separate-app.html" class="mm-sub">How Independent Contractors Track Mileage Without a Separate App</a>
-        <a href="/what-is-drive-time-scheduling.html" class="mm-sub">What Is Drive Time Scheduling (And Why Most Calendars Don't Do It)</a>
-        <a href="/jobber-pricing-2026.html" class="mm-sub">How Much Does Jobber Cost in 2026? (Full Pricing Breakdown)</a>
-        <a href="/best-apps-contractors-drive-between-jobs.html" class="mm-sub">Best Apps for Contractors Who Drive Between Jobs</a>
-        <a href="/jobber-vs-housecall-pro-vs-google-calendar.html" class="mm-sub">Jobber vs Housecall Pro vs Google Calendar: What Actually Works in the Field</a>
-        <a href="/google-calendar-service-calls.html" class="mm-sub">Why Google Calendar Doesn't Work for Service Calls (And What to Do About It)</a>
-        <a href="/why-contractors-run-late.html" class="mm-sub">Your Calendar Doesn't Know Where Your Jobs Are. That's the Whole Problem.</a>
-        <a href="/#signup" class="mobile-cta">Join the Waitlist</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/" aria-label="CalenJob home"><img src="/logo-mark-64.png" width="32" height="32" alt="">CalenJob</a>
+        <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><i></i></button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+            <a class="nav-link" href="/#features">Features</a>
+            <a class="nav-link" href="/industries.html">Industries</a>
+            <a class="nav-link" href="/#pricing">Pricing</a>
+            <a class="nav-link" href="/blog.html" aria-current="page">Blog</a>
+            <a class="nav-link" href="/about.html">About</a>
+            <a class="btn" href="#signup">Join the Waitlist</a>
+        </nav>
     </div>
+</header>
+<main id="main">
 
-    <div class="article-header">
-        <div class="article-breadcrumb">
-            <a href="/">Home</a><span class="article-breadcrumb-sep">/</span>
-            <a href="/blog.html">Blog</a><span class="article-breadcrumb-sep">/</span>
-            <span>Drive Time Scheduling</span>
-        </div>
-        <div class="article-category">Concepts</div>
-        <h1>What Is Drive Time Scheduling (And Why Most Calendars Don't Do It)</h1>
-        <div class="article-meta">
-            <span>May 8, 2026</span>
-            <span class="article-meta-dot"></span>
-            <span>8 min read</span>
-        </div>
-    </div>
-
-    <article class="article-body">
-
-        <p class="lede">Drive time scheduling is the practice of treating travel between appointments as a scheduled, time-blocked event on the calendar rather than empty space. Instead of seeing a 30-minute gap between two jobs and assuming it is free time, a drive-time-aware calendar fills that gap with the actual drive, showing how long it takes, how far it is, and when you need to leave. It turns the invisible part of a mobile worker's day into something visible and protected.</p>
-
+<article class="article">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/blog.html">Blog</a><span class="sep">/</span><span>Running the Day</span></nav>
+    <p class="kicker">Running the Day</p>
+    <h1>What Is Drive Time Scheduling (And Why Most Calendars Don&#x27;t Do It)</h1>
+    <p class="meta"><span>Published May 8, 2026</span><span>Last checked December 2, 2026</span><span>9 min read</span></p>
+    <div class="prose">
+        <p class="lede">Drive time scheduling is the practice of treating travel between appointments as a scheduled, time-blocked event on the calendar rather than empty space. Instead of seeing a 30-minute gap between two jobs and assuming it is free time, a drive-time-aware calendar fills that time with the drive, showing how long it takes, how far it is, and when you need to leave. It turns the invisible part of a mobile worker's day into something visible and protected.</p>
         <p>The concept is simple. The fact that almost no mainstream calendar does it is the interesting part.</p>
-
         <h2>How a normal calendar sees your day</h2>
-
-        <p>Open <a href="https://calendar.google.com" target="_blank" rel="noopener">Google Calendar</a>, Apple Calendar, or Outlook and schedule four service calls for a typical workday. The calendar shows four events, each with a start time and a duration. Between those events, it shows empty space. That empty space is not labeled, not measured, and not protected from being booked over.</p>
-
-        <p>For an office worker, this model works perfectly. The empty space between a 10 AM meeting and an 11 AM meeting really is free time. The "commute" is a walk to a conference room, which takes 30 seconds and costs nothing.</p>
-
-        <p>For anyone who drives between appointments, that empty space is not free. It is occupied by a drive that has a real distance, takes a real amount of time, and varies depending on traffic, construction, and the time of day. The calendar does not know any of this. It treats the gap between a job in the north suburbs and a job downtown exactly the same as the gap between two meetings in the same office building.</p>
-
-        <p>This is not a minor design oversight. For a contractor with four or five stops per day, the total driving time can represent 90 minutes to three hours of the workday. Having that time be invisible on the schedule is like having a budget that does not include rent. The numbers look fine on paper, but they cannot work in practice.</p>
-
-        <h2>What drive time scheduling actually changes</h2>
-
+        <p>Open <a href="https://calendar.google.com" target="_blank" rel="noopener">Google Calendar</a>, Apple Calendar, or Outlook and schedule four service calls for a typical workday. The calendar shows four events, each with a start time and a duration. Between those events, it shows empty space. That empty space isn't labeled, not measured, and not protected from being booked over.</p>
+        <p>For an office worker, this model works perfectly. The empty space between a 10 AM meeting and an 11 AM meeting really is free time. The "drive" is a walk to a conference room, which takes 30 seconds and costs nothing.</p>
+        <p>For anyone who drives between appointments, that empty space isn't free. It's taken by a drive with a distance and a duration, and both change with traffic, construction and the time of day. The calendar doesn't know any of this. It treats the time between a job in the north suburbs and a job downtown exactly the same as the time between two meetings in the same office building.</p>
+        <p>This isn't a minor design oversight. For a contractor with four or five stops per day, the driving can easily take two hours or more of the workday (the example day in <a href="/contractor-hourly-rate-drive-time.html">The Hourly Rate Mistake</a> has 2 hours and 50 minutes). Having that time be invisible on the schedule is like having a budget that doesn't include rent. The numbers look fine on paper, but they can't work in practice.</p>
+        <h2>What drive time scheduling changes</h2>
         <p>A calendar with drive time scheduling treats each appointment as a location, not just a time. When you add a job with an address, the calendar knows where that job is relative to every other job on the schedule. It uses a mapping service to calculate the actual travel time between consecutive stops based on the time of day the drive will happen, and it inserts that drive into the schedule as its own event.</p>
-
-        <p>The result is a schedule that reflects what the day actually looks like in motion, not just on paper. Instead of seeing four jobs with empty gaps between them, you see four jobs and three drives, each with a duration, a distance, and a "leave by" time. The gaps are no longer ambiguous. They are either genuinely free (buffer time, lunch) or they are accounted for by travel.</p>
-
+        <p>The result is a schedule that reflects what the day looks like in motion, not just on paper. Instead of seeing four jobs with empty gaps between them, you see four jobs and three drives, each with a duration, a distance, and a "leave by" time. Open time is no longer ambiguous. They're either free (buffer time, lunch) or they're accounted for by travel.</p>
         <p>This changes three things immediately.</p>
-
-        <p><strong>Scheduling conflicts become visible before they happen.</strong> If the drive between a 1:30 PM job and a 3:00 PM job takes 50 minutes at that time of day, and the 1:30 job is estimated to last 90 minutes, the calendar can show that you would need to leave by 2:10 PM to arrive on time, which means the 1:30 job can only run 40 minutes before you need to be in the truck. That conflict is obvious in a drive-time-aware calendar. In a standard calendar, it is invisible until 3:15 PM when you are still 20 minutes away.</p>
-
+        <p><strong>Scheduling conflicts become visible before they happen.</strong> If the drive between a 1:30 PM job and a 3:00 PM job takes 50 minutes at that time of day, and the 1:30 job is estimated to last 90 minutes, the calendar can show that you would need to leave by 2:10 PM to arrive on time, which means the 1:30 job can only run 40 minutes before you need to be in the truck. That conflict is obvious in a drive-time-aware calendar. In a standard calendar, it's invisible until 3:15 PM when you're still 20 minutes away.</p>
         <p><strong>Departure timing becomes automatic instead of mental.</strong> Without drive time scheduling, every contractor runs a continuous background calculation throughout the day: how far is the next job, how long will the drive take, what time do I need to leave, should I start wrapping up. That mental overhead competes directly with the focus required for the technical work being done on site. A drive-time-aware calendar handles that calculation and delivers a notification at the right moment, freeing the contractor to focus on the job until the phone tells them otherwise.</p>
-
         <p><strong>Daily capacity becomes realistic instead of theoretical.</strong> A contractor who books five jobs in a day with no drive time on the schedule appears to have a full but manageable day. A contractor who sees five jobs plus four drives totaling two and a half hours has a more accurate picture of whether a sixth job is feasible or whether it will push everything behind. Drive time scheduling turns a guess into a measurement.</p>
-
-        <h2>Why mainstream calendars have not built this</h2>
-
-        <p>The technology to do this has existed for over a decade. Google Maps has offered traffic-aware drive time calculations via API since 2013. Apple's MapKit provides similar data. The mapping infrastructure is available, affordable, and well documented. The reason no mainstream calendar has integrated it comes down to audience.</p>
-
-        <p>Google Calendar, Apple Calendar, and Microsoft Outlook serve hundreds of millions of users. The vast majority of those users work in offices, attend virtual meetings, or have schedules where physical location is irrelevant. Building drive time awareness into a general-purpose calendar would add complexity for the majority of users who do not need it, in order to serve a minority who do.</p>
-
-        <p>That minority, however, is not small. There are roughly half a million plumbers, 400,000 HVAC technicians, and hundreds of thousands of electricians, pest control operators, handymen, cleaning service workers, locksmiths, mobile notaries, and home inspectors in the United States alone. Add delivery drivers, real estate agents, home health workers, and anyone else whose workday is built around driving between locations, and the number reaches well into the millions.</p>
-
+        <h2>Why mainstream calendars haven't built this</h2>
+        <p>The technology to do this has existed for over a decade. Google Maps has offered traffic-aware drive times to developers for years. Apple's MapKit provides similar data. The mapping infrastructure is available, affordable, and well documented. The reason no mainstream calendar has integrated it comes down to audience.</p>
+        <p>Google Calendar, Apple Calendar, and Microsoft Outlook serve hundreds of millions of users. The vast majority of those users work in offices, attend virtual meetings, or have schedules where physical location is irrelevant. Building drive time awareness into a general-purpose calendar would add complexity for the majority of users who don't need it, in order to serve a minority who do.</p>
+        <p>That minority isn't small. Hundreds of thousands of <a href="https://www.bls.gov/ooh/construction-and-extraction/plumbers-pipefitters-and-steamfitters.htm">plumbers</a> and <a href="https://www.bls.gov/ooh/installation-maintenance-and-repair/heating-air-conditioning-and-refrigeration-mechanics-and-installers.htm">HVAC technicians</a> work in the United States, according to the Bureau of Labor Statistics, alongside electricians, pest control operators, handymen, cleaners, locksmiths, mobile notaries and home inspectors. Add delivery drivers, real estate agents, home health workers and anyone else whose workday is built around driving between locations, and the group is very large.</p>
         <p>These workers have been using calendars designed for office work because nothing better existed. The workarounds are predictable: manually creating "drive" events between jobs, setting custom reminders based on estimated departure times, running separate mileage tracking apps alongside the calendar. All of these work to some degree, but they require daily setup, fall apart when the schedule changes mid-day, and add administrative overhead to a job that already has plenty of it.</p>
-
         <p>For a deeper look at how these workarounds play out in practice, see <a href="/google-calendar-service-calls.html">Why Google Calendar Doesn't Work for Service Calls</a>.</p>
-
         <h2>What about field service management software?</h2>
-
         <p>Platforms like <a href="https://getjobber.com" target="_blank" rel="noopener">Jobber</a>, <a href="https://www.housecallpro.com" target="_blank" rel="noopener">Housecall Pro</a>, and <a href="https://www.servicetitan.com" target="_blank" rel="noopener">ServiceTitan</a> handle scheduling for field service businesses, and some of them include route optimization on higher-tier plans. But their approach to geography is oriented toward dispatching rather than daily schedule clarity.</p>
-
-        <p>Route optimization in an FSM platform typically means assigning the right job to the right technician based on location and availability. It is a tool for office coordinators managing a team, not for a solo contractor looking at their own day and wanting to know when they need to leave the current job to make the next one on time.</p>
-
-        <p>More importantly, these platforms are priced and structured for businesses with employees, office staff, and high-volume client management needs. A solo electrician paying $119/month for Jobber Connect is paying for invoicing, CRM, online booking, and QuickBooks integration. The scheduling component is part of a larger suite, and the drive time between jobs is still not represented on the calendar as a visible, time-blocked event. For a detailed pricing comparison, see <a href="/jobber-pricing-2026.html">How Much Does Jobber Cost in 2026</a>.</p>
-
+        <p>Route optimization in an FSM platform typically means assigning the right job to the right technician based on location and availability. It's a tool for office coordinators managing a team, not for a solo contractor looking at their own day and wanting to know when they need to leave the current job to make the next one on time.</p>
+        <p>More importantly, these platforms are priced and structured for businesses with employees, office staff, and high-volume client management needs. A solo electrician paying $139 a month for Jobber Connect is paying for invoicing, CRM, online booking, and QuickBooks integration. The scheduling component is part of a larger suite, and the drive time between jobs is still not represented on the calendar as a visible, time-blocked event. For a detailed pricing comparison, see <a href="/jobber-pricing-2026.html">How Much Does Jobber Cost in 2026</a>.</p>
         <h2>How drive time scheduling works mechanically</h2>
-
-        <p>The mechanics are straightforward, which is part of why it is surprising that the category has taken this long to emerge.</p>
-
+        <p>The mechanics are straightforward, which is part of why it's surprising that the category has taken this long to emerge.</p>
         <p>When a user adds a job to the calendar with a street address, the app geocodes that address (converts it to coordinates). When a second job is added, the app sends a request to a mapping API (typically Google Maps Directions API) asking for the travel time and distance between the two addresses at the estimated time of departure. The API returns a time in minutes and a distance in miles or kilometers, accounting for typical traffic patterns at that time of day.</p>
-
-        <p>The app then creates a drive event on the calendar that occupies the exact amount of time the mapping service reported. If the API says the drive from Job A to Job B takes 28 minutes at 1:15 PM, the drive event is placed from 1:15 PM to 1:43 PM on the schedule. The job that follows is adjusted accordingly, or a conflict is flagged if the drive does not fit in the available window.</p>
-
-        <p>Departure notifications are calculated by subtracting the drive time (plus any configured buffer) from the next job's start time and delivering a push notification at that moment. The user does not need to calculate anything or set any custom reminders. The calendar handles it because it knows both the time of the next job and the travel time required to reach it.</p>
-
+        <p>The app then creates a drive event on the calendar that occupies the exact amount of time the mapping service reported. If the API says the drive from Job A to Job B takes 28 minutes at 1:15 PM, the drive event is placed from 1:15 PM to 1:43 PM on the schedule. The job that follows is adjusted accordingly, or a conflict is flagged if the drive doesn't fit in the available window.</p>
+        <p>Departure notifications are calculated by subtracting the drive time (plus any configured buffer) from the next job's start time and delivering a push notification at that moment. The user doesn't need to calculate anything or set any custom reminders. The calendar handles it because it knows both the time of the next job and the travel time required to reach it.</p>
         <p>Mileage tracking is a natural byproduct. Because every drive event has a known distance (provided by the same API call), the app can sum all drive distances for the day, week, month, or year and present a running mileage total. This data can be exported for tax documentation without the user ever opening a separate mileage tracking app.</p>
-
         <h2>Who benefits from drive time scheduling</h2>
-
         <p>The most obvious beneficiaries are independent tradespeople: plumbers, electricians, HVAC technicians, pest control operators, handymen, appliance repair technicians, locksmiths, and cleaning service operators. These are workers who typically run three to six stops per day across a geographic area, where the drive between stops is a significant and variable part of the workday.</p>
-
-        <p>But the concept extends beyond the trades. Real estate agents who drive between showings, home health aides who visit multiple patients, mobile notaries who meet clients at various locations, and property inspectors who visit multiple sites per day all share the same fundamental scheduling problem: their calendar does not know where their appointments are, and the space between those appointments is consumed by driving that no tool accounts for.</p>
-
+        <p>But the concept extends beyond the trades. Real estate agents who drive between showings, home health aides who visit multiple patients, mobile notaries who meet clients at various locations, and property inspectors who visit multiple sites per day all share the same fundamental scheduling problem: their calendar doesn't know where their appointments are, and the space between those appointments is consumed by driving that no tool accounts for.</p>
         <p>The common thread is any worker whose day is structured around visiting multiple physical locations, where the travel between those locations is unpredictable enough that memory-based estimates are unreliable, and where arriving late has a direct cost in customer satisfaction, reputation, or revenue.</p>
-
         <h2>Why this matters for the trades specifically</h2>
-
-        <p>The trades have an acute version of this problem because late arrivals carry outsized consequences. A plumber who arrives 30 minutes late does not just inconvenience the customer. The customer may have taken time off work to be home, may have been told a specific arrival window by the office, and may have other contractors scheduled later in the day. A 30-minute delay can cascade into a negative review, a lost referral, and a customer who calls a different company next time.</p>
-
-        <p>Independent tradespeople are especially vulnerable because they do not have an office buffer. There is no dispatcher rearranging the schedule, no coordinator calling ahead to warn the customer, and no backup technician who can be redirected. The solo contractor is the scheduler, the driver, the technician, and the customer service representative. Any time lost to poor schedule planning comes directly out of their day, their income, and their reputation.</p>
-
-        <p>Drive time scheduling does not eliminate every late arrival. Jobs still run long, traffic still surprises, and emergencies still happen. But it removes the most preventable cause of running behind: a schedule that looked fine on screen but was physically impossible to execute because the drives between jobs were never accounted for.</p>
-
+        <p>The trades have an acute version of this problem because late arrivals carry outsized consequences. A plumber who arrives 30 minutes late doesn't just inconvenience the customer. The customer may have taken time off work to be home, may have been told a specific arrival window by the office, and may have other contractors scheduled later in the day. A 30-minute delay can cascade into a negative review, a lost referral, and a customer who calls a different company next time.</p>
+        <p>Independent tradespeople are especially vulnerable because they don't have an office buffer. There's no dispatcher rearranging the schedule, no coordinator calling ahead to warn the customer, and no backup technician who can be redirected. The solo contractor is the scheduler, the driver, the technician, and the customer service representative. Any time lost to poor schedule planning comes directly out of their day, their income, and their reputation.</p>
+        <p>Drive time scheduling doesn't eliminate every late arrival. Jobs still run long, traffic still surprises, and emergencies still happen. But it removes the most preventable cause of running behind: a schedule that looked fine on screen but was physically impossible to execute because the drives between jobs were never accounted for.</p>
         <h2>CalenJob and the drive time scheduling category</h2>
+        <p>CalenJob is a calendar app built around drive time scheduling as its core function. Every appointment includes a street address. Drive time between stops comes from Google Maps, using the traffic expected at the time of day the drive will happen. That drive appears on the schedule as its own visible event with a duration, a distance, and a departure notification.</p>
+        <p>Mileage is calculated automatically from the scheduled drives and can be exported as CSV for tax documentation. The app doesn't include dispatching or card payment processing, but it does handle the paperwork around a job: quotes, invoices and receipts. At its core it is a calendar that understands geography, and it was built specifically for workers whose days are structured around driving between locations.</p>
+        <p>For a side-by-side look at how CalenJob compares to mainstream tools, see <a href="/jobber-vs-housecall-pro-vs-google-calendar.html">Jobber vs Housecall Pro vs Google Calendar: What Works in the Field</a>. For a broader survey of the tools available to contractors who drive between jobs, see <a href="/best-apps-contractors-drive-between-jobs.html">Best Apps for Contractors Who Drive Between Jobs</a>.</p>
+        
+        <div class="disclosure"><p>Written by Sam, who builds CalenJob.</p></div>
+    </div>
+</article>
+<div class="related"><p class="label">Keep Reading</p><div class="card"><a class="row" href="/why-contractors-run-late.html"><div class="txt"><b>Your Calendar Doesn&#x27;t Know Where Your Jobs Are. That&#x27;s the Whole Problem.</b></div><span class="chev" aria-hidden="true"></span></a><a class="row" href="/group-service-calls-by-area.html"><div class="txt"><b>How to Group Service Calls by Area to Save Hours Every Week</b></div><span class="chev" aria-hidden="true"></span></a><a class="row" href="/calendar-app-with-maps-and-directions.html"><div class="txt"><b>Calendar App With Maps and Directions: See the Drive Between Every Job</b></div><span class="chev" aria-hidden="true"></span></a></div></div>
 
-        <p>CalenJob is a calendar app built around drive time scheduling as its core function. Every appointment includes a street address. Drive time between stops is pulled from Google Maps based on the time of day the drive will happen, with traffic accounted for. That drive appears on the schedule as its own visible event with a duration, a distance, and a departure notification.</p>
-
-        <p>Mileage is calculated automatically from the scheduled drives and can be exported as CSV for tax documentation. The app does not include dispatching or card payment processing, but it does handle the paperwork around a job: quotes, invoices and receipts. At its core it is a calendar that understands geography, and it was built specifically for workers whose days are structured around driving between locations.</p>
-
-        <p>For a side-by-side look at how CalenJob compares to mainstream tools, see <a href="/jobber-vs-housecall-pro-vs-google-calendar.html">Jobber vs Housecall Pro vs Google Calendar: What Actually Works in the Field</a>. For a broader survey of the tools available to contractors who drive between jobs, see <a href="/best-apps-contractors-drive-between-jobs.html">Best Apps for Contractors Who Drive Between Jobs</a>.</p>
-
-        <p><strong>CalenJob is launching soon on iPhone.</strong> $18.99/month or $151.99/year, with a 7-day free trial. See the <a href="/#features">full feature breakdown</a>.</p>
-
-    </article>
-
-    <section class="cta-section" id="signup">
-        <div class="cta-inner">
-            <div class="cta-label">Drive time scheduling, built for the field</div>
-            <h2 class="cta-heading">A calendar that knows the road</h2>
-            <p class="cta-sub">Real drive times between jobs, departure alerts, and automatic mileage tracking. Built for contractors, technicians, and anyone else whose day is a series of addresses.</p>
-            <div class="signup-form" id="signupForm">
-                <input type="email" id="emailInput" placeholder="you@company.com" required>
-                <button type="button" id="signupBtn" onclick="submitSignup()">Join Waitlist</button>
-            </div>
-            <div class="signup-success" id="signupSuccess">&#10003; You're on the list. We will be in touch when CalenJob is ready to go.</div>
-            <p class="signup-note">The first 20 signups get free beta access. No spam, no shared emails, ever.</p>
+<section class="closing" id="signup">
+    <div class="wrap">
+        <div class="card">
+            <h2>Put the drive on your calendar.</h2>
+            <p class="lead">$18.99 a month or $189.99 a year. Coming soon to iPhone. The first 20 signups get beta access.</p>
+            <form class="signup-form" id="signupForm" novalidate>
+                <label for="emailInput" class="sr-only">Email address</label>
+                <input type="email" id="emailInput" name="email" placeholder="you@yourbusiness.com" autocomplete="email" required>
+                <button class="btn" type="submit" id="signupBtn">Join the Waitlist</button>
+            </form>
+            <div class="signup-done" id="signupDone" role="status"><span class="ico" style="--i:url(/icons/check-decagram.svg)" aria-hidden="true"></span>You're on the list.</div>
+            <p class="signup-error" id="signupError">Enter a valid email address.</p>
+            <p class="small">No spam, no shared emails, ever.</p>
         </div>
-    </section>
+    </div>
+</section>
+</main>
+<footer class="site-footer">
+    <div class="wrap">
+        <a class="brand" href="/"><img src="/logo-mark-64.png" width="32" height="32" alt="">CalenJob</a>
+        <nav aria-label="Footer">
+            <a href="/#features">Features</a>
+            <a href="/industries.html">Industries</a>
+            <a href="/#pricing">Pricing</a>
+            <a href="/blog.html">Blog</a>
+            <a href="/about.html">About</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/terms/">Terms</a>
+            <a href="mailto:support@calenjob.com">Contact</a>
+        </nav>
+        <p class="copy">&copy; 2026 CalenJob LLC</p>
+    </div>
+</footer>
+<script>
+(function () {
+  var btn = document.querySelector('.menu-btn'), nav = document.getElementById('site-nav');
+  if (btn && nav) {
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }); });
+  }
+  var form = document.getElementById('signupForm');
+  if (form) {
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var input = document.getElementById('emailInput'), err = document.getElementById('signupError'), b = document.getElementById('signupBtn');
+      var email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.style.display = 'block'; input.focus(); return; }
+      err.style.display = 'none'; b.disabled = true; b.textContent = 'Joining...';
+      var done = function () { form.style.display = 'none'; document.getElementById('signupDone').style.display = 'flex'; };
+      fetch('https://script.google.com/macros/s/AKfycbxf5xzA49nGNZrs7LXZ69oy_d5Sc_dn94QiJH07Sjj_RyGTTEuQ5f7TBdrU0NHKEMggBg/exec', { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ email: email, source: 'blog-drive-time-scheduling' }).toString() }).then(done).catch(done);
+    });
+  }
 
-    <footer>
-        <div class="footer-inner">
-            <div class="footer-copy">&copy; 2026 CalenJob. All rights reserved.</div>
-            <div class="footer-links">
-                <a href="/#features">Features</a>
-                <a href="/#pricing">Pricing</a>
-                <a href="/about.html">About</a>
-                <a href="/blog.html">Blog</a>
-                <a href="/support">Contact</a>
-                <a href="/privacy">Privacy</a>
-                <a href="/terms">Terms</a>
-                <a href="/support">Support</a>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        (function(){var u='sup'+'port';var d='calen'+'job'+'.com';var l=(document.getElementById('contactLink')||{});l.href='mai'+'lto:'+u+'@'+d;l.onclick=null;})();
-        const nav=document.getElementById('nav');window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>20);});
-        const APPS_SCRIPT_URL='https://script.google.com/macros/s/AKfycbxf5xzA49nGNZrs7LXZ69oy_d5Sc_dn94QiJH07Sjj_RyGTTEuQ5f7TBdrU0NHKEMggBg/exec';
-        function submitSignup(){const i=document.getElementById('emailInput');const e=i.value.trim();const b=document.getElementById('signupBtn');if(!e||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){i.style.borderColor='#DC2626';i.focus();return;}b.disabled=true;b.textContent='Joining..';fetch(APPS_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({email:e,source:'blog-drive-time-scheduling'}).toString()}).then(()=>showSuccess()).catch(()=>showSuccess());}
-        function showSuccess(){document.getElementById('signupForm').style.display='none';document.getElementById('signupSuccess').classList.add('show');}
-        document.getElementById('emailInput').addEventListener('keydown',function(e){if(e.key==='Enter')submitSignup();this.style.borderColor='#3A3A5C';});
-
-        // Hamburger menu
-        const hamburger = document.getElementById('hamburger');
-        const mobileMenu = document.getElementById('mobileMenu');
-        if (hamburger && mobileMenu) {
-            hamburger.addEventListener('click', () => {
-                hamburger.classList.toggle('open');
-                mobileMenu.classList.toggle('open');
-            });
-            mobileMenu.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', () => {
-                    hamburger.classList.remove('open');
-                    mobileMenu.classList.remove('open');
-                });
-            });
-        }
-    </script>
-
+})();
+</script>
 </body>
 </html>

@@ -3,709 +3,138 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About CalenJob &mdash; Why We Built It</title>
-    <meta name="description" content="CalenJob was built by one developer who watched a family member in pest control struggle every morning with drive time between jobs. Here is the story, and what the app does differently.">
+    <title>About CalenJob | A Calendar That Understands Drive Time</title>
+    <meta name="description" content="Why CalenJob exists, what it does and doesn&#x27;t do, and who builds it. An iPhone calendar for people who drive to every job.">
     <link rel="canonical" href="https://calenjob.com/about.html">
-
-    <!-- Favicon -->
-    <link rel="icon" href="/favicon.ico?v=7" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="/calenjob-icon.svg?v=7">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=7">
+    <meta name="theme-color" content="#15803D">
+    <link rel="icon" href="/favicon.ico?v=8" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=8">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=8">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=8">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=7">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#16A34A">
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="article">
+    <meta property="og:type" content="website">
     <meta property="og:url" content="https://calenjob.com/about.html">
-    <meta property="og:title" content="About CalenJob &mdash; Why We Built It">
-    <meta property="og:description" content="The story behind a drive-time-aware calendar for contractors, and what makes it different from the $50+ field service platforms.">
+    <meta property="og:title" content="About CalenJob | A Calendar That Understands Drive Time">
+    <meta property="og:description" content="Why CalenJob exists, what it does and doesn&#x27;t do, and who builds it. An iPhone calendar for people who drive to every job.">
     <meta property="og:site_name" content="CalenJob">
-    <style>
-        :root {
-            /* ---- CalenJob app palette ---- */
-            /* Green is the only accent used for interactive elements */
-            --cta: #16A34A;
-            --cta-dark: #15803D;
-            --accent: #16A34A;
-            --accent-dark: #15803D;
-            --accent-light: #DCFCE7;
-            --accent-glow: #FAFAF9;
-            --success: #16A34A;
-            --success-light: #DCFCE7;
-
-            /* Calendar block tokens, lifted from the app */
-            --job-border: #1F3A5C;
-            --job-fill: #BFCCE0;
-            --job-title: #0F1E33;
-            --job-meta: #2D3D52;
-            --drive-border: #A84A1C;
-            --drive-fill: #F5DCC8;
-            --drive-label: #7A3514;
-            --drive-meta: #5C4F44;
-
-            /* Surfaces: white app background, warm near-white alt */
-            --surface: #FFFFFF;
-            --surface-warm: #FFFFFF;
-            --surface-cool: #FAFAF9;
-            --surface-alt: #FAFAF9;
-            --border: #E7E5E4;
-            --border-light: #F5F5F4;
-
-            /* Warm Stone greys, no cool greys anywhere */
-            --ink: #1C1917;
-            --ink-light: #44403C;
-            --ink-muted: #78716C;
-            --ink-placeholder: #A8A29E;
-
-            /* Dark mode surfaces, used for the signup band */
-            --dark-bg: #1A1A2E;
-            --dark-card: #222240;
-            --dark-header: #16162B;
-            --dark-input: #2A2A44;
-            --dark-text: #E0E0F0;
-            --dark-text-sub: #8080A0;
-            --dark-green: #4ADE80;
-
-            /* Status */
-            --copper: #D97706;
-            --copper-light: #F5DCC8;
-            --warning: #D97706;
-            --error: #DC2626;
-
-            --radius: 10px;
-            --radius-lg: 16px;
-
-            /* Cards are flat with light borders, no drop shadows */
-            --shadow-sm: none;
-            --shadow-md: none;
-            --shadow-lg: none;
-
-            /* System font stack, matching the app's use of San Francisco */
-            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
-        }
-
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        body {
-            font-family: var(--font);
-            color: var(--ink);
-            background: var(--surface);
-            line-height: 1.6;
-        }
-
-        /* NAV */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 100;
-            background: rgba(255,255,255,0.92);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-light);
-            transition: box-shadow 0.3s;
-        }
-
-        nav.scrolled {
-            box-shadow: var(--shadow-sm);
-        }
-
-        .nav-inner {
-            max-width: 1140px;
-            margin: 0 auto;
-            padding: 0 24px;
-            height: 64px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            color: var(--ink);
-        }
-
-        .logo-icon {
-            width: 32px;
-            height: 32px;
-            border-radius: 22.37%;
-            background-image: url('/calenjob-icon.svg?v=7');
-            background-size: cover;
-            background-position: center;
-            flex-shrink: 0;
-        }
-
-        .logo-text {
-            font-family: var(--font);
-            font-weight: 700;
-            font-size: 20px;
-            letter-spacing: -0.02em;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-        }
-
-        .nav-link {
-            font-size: 14px;
-            color: var(--ink-light);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .nav-link:hover, .nav-link.current {
-            color: var(--ink);
-        }
-
-        .nav-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 20px;
-            background: var(--cta);
-            color: white;
-            border: none;
-            border-radius: var(--radius);
-            font-size: 14px;
-            font-weight: 500;
-            text-decoration: none;
-            transition: background 0.2s, transform 0.15s;
-        }
-
-        .nav-cta:hover {
-            background: var(--cta-dark);
-            transform: translateY(-1px);
-        }
-
-        /* ARTICLE */
-        .article-hero {
-            padding: 140px 24px 60px;
-            background: linear-gradient(180deg, var(--accent-glow) 0%, var(--surface) 100%);
-            text-align: center;
-        }
-
-        .article-label {
-            display: inline-block;
-            font-size: 13px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--accent);
-            margin-bottom: 14px;
-        }
-
-        .article-hero h1 {
-            font-family: var(--font);
-            font-size: clamp(34px, 5vw, 52px);
-            font-weight: 600;
-            line-height: 1.15;
-            letter-spacing: -0.025em;
-            max-width: 720px;
-            margin: 0 auto 18px;
-        }
-
-        .article-hero p {
-            font-size: 18px;
-            color: var(--ink-muted);
-            max-width: 580px;
-            margin: 0 auto;
-            line-height: 1.65;
-        }
-
-        .article-body {
-            max-width: 680px;
-            margin: 0 auto;
-            padding: 60px 24px 80px;
-        }
-
-        .article-body p {
-            font-size: 17px;
-            line-height: 1.75;
-            color: var(--ink-light);
-            margin-bottom: 22px;
-        }
-
-        .article-body h2 {
-            font-family: var(--font);
-            font-size: 26px;
-            font-weight: 600;
-            line-height: 1.25;
-            letter-spacing: -0.015em;
-            margin-top: 44px;
-            margin-bottom: 16px;
-            color: var(--ink);
-        }
-
-        .article-body ul {
-            list-style: none;
-            margin: 20px 0 28px;
-            padding: 0;
-        }
-
-        .article-body ul li {
-            padding: 10px 0 10px 28px;
-            font-size: 16px;
-            line-height: 1.6;
-            color: var(--ink-light);
-            position: relative;
-            border-bottom: 1px solid var(--border-light);
-        }
-
-        .article-body ul li:last-child {
-            border-bottom: none;
-        }
-
-        .article-body ul.checks li::before {
-            content: "\2713";
-            position: absolute;
-            left: 0;
-            color: var(--success);
-            font-weight: 700;
-        }
-
-        .article-body ul.crosses li::before {
-            content: "\2212";
-            position: absolute;
-            left: 0;
-            color: var(--ink-muted);
-            font-weight: 700;
-        }
-
-        .pull-quote {
-            margin: 36px 0;
-            padding: 24px 28px;
-            background: var(--surface-warm);
-            border-left: 3px solid var(--accent);
-            border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
-            font-family: var(--font);
-            font-size: 20px;
-            line-height: 1.5;
-            color: var(--ink);
-            font-style: italic;
-        }
-
-        .signature {
-            margin-top: 44px;
-            padding-top: 28px;
-            border-top: 1px solid var(--border-light);
-            font-size: 15px;
-            color: var(--ink-muted);
-        }
-
-        .signature strong {
-            color: var(--ink);
-            font-weight: 600;
-        }
-
-        /* CTA BAND */
-        .cta-band {
-            padding: 72px 24px;
-            background: var(--ink);
-            color: white;
-            text-align: center;
-        }
-
-        .cta-band h2 {
-            font-family: var(--font);
-            font-size: clamp(26px, 3.5vw, 36px);
-            font-weight: 600;
-            line-height: 1.2;
-            letter-spacing: -0.02em;
-            margin-bottom: 14px;
-            max-width: 620px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .cta-band p {
-            font-size: 16px;
-            color: rgba(255,255,255,0.65);
-            margin-bottom: 28px;
-            max-width: 520px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .cta-band .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 14px 32px;
-            background: var(--cta);
-            color: white;
-            border-radius: var(--radius);
-            font-size: 16px;
-            font-weight: 500;
-            text-decoration: none;
-            transition: background 0.2s, transform 0.15s;
-            box-shadow: 0 2px 8px rgba(22,163,74,0.25);
-        }
-
-        .cta-band .btn-primary:hover {
-            background: var(--cta-dark);
-            transform: translateY(-1px);
-        }
-
-        /* FOOTER */
-        footer {
-            padding: 48px 24px;
-            border-top: 1px solid var(--border-light);
-        }
-
-        .footer-inner {
-            max-width: 1080px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .footer-copy {
-            font-size: 14px;
-            color: var(--ink-muted);
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 24px;
-        }
-
-        .footer-links a {
-            font-size: 14px;
-            color: var(--ink-muted);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .footer-links a:hover {
-            color: var(--ink);
-        }
-
-
-        /* HAMBURGER MENU */
-        .hamburger {
-            display: none;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 4px;
-            flex-direction: column;
-            gap: 5px;
-        }
-        .hamburger span {
-            display: block;
-            width: 22px;
-            height: 2px;
-            background: var(--ink);
-            border-radius: 1px;
-            transition: transform 0.2s, opacity 0.2s;
-        }
-        .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-        .hamburger.open span:nth-child(2) { opacity: 0; }
-        .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-        .mobile-menu {
-            display: none;
-            position: fixed;
-            top: 64px;
-            left: 0;
-            right: 0;
-            background: rgba(255,255,255,0.98);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-            padding: 24px;
-            flex-direction: column;
-            gap: 20px;
-            z-index: 99;
-            box-shadow: var(--shadow-md);
-        }
-        .mobile-menu.open { display: flex; }
-        .mobile-menu a {
-            font-size: 16px;
-            color: var(--ink-light);
-            text-decoration: none;
-            padding: 8px 0;
-            border-bottom: 1px solid var(--border-light);
-            transition: color 0.15s;
-        }
-        .mobile-menu a:last-child { border-bottom: none; }
-        .mobile-menu a:hover { color: var(--ink); }
-        .mobile-menu .mobile-cta {
-            display: inline-block;
-            text-align: center;
-            padding: 12px 24px;
-            background: var(--cta);
-            color: white;
-            border: none;
-            border-radius: var(--radius);
-            font-size: 15px;
-            font-weight: 500;
-            text-decoration: none;
-            margin-top: 4px;
-        }
-
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none !important;
-            }
-            .hamburger {
-                display: flex;
-            }
-
-            .article-hero {
-                padding: 120px 24px 40px;
-            }
-
-            .article-body {
-                padding: 40px 24px 60px;
-            }
-
-            .article-body p {
-                font-size: 16px;
-            }
-
-            .footer-inner {
-                flex-direction: column;
-                gap: 16px;
-            }
-        }
-        .mobile-menu { max-height: calc(100vh - 64px); overflow-y: auto; -webkit-overflow-scrolling: touch; gap: 0; padding: 16px 24px 28px; }
-        .mobile-menu .mm-label { font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-muted); padding: 16px 0 6px; border-bottom: none; }
-        .mobile-menu a { font-size: 15px; padding: 9px 0; }
-        .mobile-menu a.mm-sub { font-size: 14px; color: var(--ink-muted); padding: 7px 0 7px 12px; }
-        .mobile-menu .mobile-cta { margin-top: 16px; }
-            .footer-links { flex-wrap: wrap; justify-content: center; row-gap: 10px; }
-    </style>
+    <meta property="og:image" content="https://calenjob.com/calenjob-icon-1024.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="About CalenJob | A Calendar That Understands Drive Time">
+    <meta name="twitter:description" content="Why CalenJob exists, what it does and doesn&#x27;t do, and who builds it. An iPhone calendar for people who drive to every job.">
+    <link rel="stylesheet" href="/site.css?v=1">
 </head>
 <body>
-
-    <!-- NAV -->
-    <nav id="nav">
-        <div class="nav-inner">
-            <a href="/" class="logo">
-                <div class="logo-icon" aria-label="CalenJob icon"></div>
-                <span class="logo-text">CalenJob</span>
-            </a>
-            <div class="nav-links">
-                <a href="/#features" class="nav-link desktop-only">Features</a>
-                <a href="/industries.html" class="nav-link">Industries</a>
-                <a href="/about.html" class="nav-link current">About</a>
-                <a href="/blog.html" class="nav-link">Blog</a>
-                <a href="/#signup" class="nav-cta">Join the Waitlist</a>
-            </div>
-            <button class="hamburger" id="hamburger" aria-label="Menu">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
-
-    <div class="mobile-menu" id="mobileMenu">
-        <a href="/">Home</a>
-        <a href="/#features">Features</a>
-        <a href="/#pricing">Pricing</a>
-        <a href="/about.html">About</a>
-        <div class="mm-label">Industries</div>
-        <a href="/industries.html" class="mm-sub">All industries</a>
-        <a href="/plumbing-scheduling-software.html" class="mm-sub">Plumbing</a>
-        <a href="/hvac-scheduling-software.html" class="mm-sub">HVAC</a>
-        <a href="/electrician-scheduling-software.html" class="mm-sub">Electrical</a>
-        <a href="/pest-control-scheduling-software.html" class="mm-sub">Pest Control</a>
-        <a href="/mobile-grooming-scheduling-software.html" class="mm-sub">Mobile Grooming</a>
-        <a href="/window-cleaning-scheduling-software.html" class="mm-sub">Window Cleaning</a>
-        <div class="mm-label">Articles</div>
-        <a href="/blog.html" class="mm-sub">All articles</a>
-        <a href="/quoteiq-vs-calenjob.html" class="mm-sub">QuoteIQ vs CalenJob: The Cheaper Way to Get Quotes and Route Optimization</a>
-        <a href="/who-should-use-calenjob.html" class="mm-sub">Who Should Use CalenJob, and Who Should Pick Jobber or Housecall Pro Instead</a>
-        <a href="/jobber-vs-servicetitan-vs-calenjob.html" class="mm-sub">Jobber vs ServiceTitan vs CalenJob: 12 Features Compared for Solo Contractors</a>
-        <a href="/contractor-hourly-rate-drive-time.html" class="mm-sub">The Hourly Rate Mistake That Costs Contractors $30,000 a Year</a>
-        <a href="/how-to-start-roofing-business-2026.html" class="mm-sub">How to Start a Roofing Business in 2026: Costs, Licensing, and Real Profit Numbers</a>
-        <a href="/5-apps-every-solo-contractor-needs.html" class="mm-sub">The 5 Apps Every Solo Contractor Should Have on Their Phone (And Nothing Else)</a>
-        <a href="/how-to-start-hvac-business-2026.html" class="mm-sub">How to Start an HVAC Business in 2026 as a Solo Technician</a>
-        <a href="/best-apps-pest-control-business-2026.html" class="mm-sub">Best Apps for Running a Solo Pest Control Business in 2026</a>
-        <a href="/group-service-calls-by-area.html" class="mm-sub">How to Group Service Calls by Area to Save Hours Every Week</a>
-        <a href="/how-to-start-a-plumbing-business-2026.html" class="mm-sub">How to Start a Plumbing Business in 2026: The Solo Operator's Guide</a>
-        <a href="/kickserv-service-fusion-fieldedge-workiz-vs-calenjob.html" class="mm-sub">Kickserv vs Service Fusion vs FieldEdge vs Workiz: How They Compare to CalenJob</a>
-        <a href="/jobber-vs-gorilladesk-vs-calenjob.html" class="mm-sub">Jobber vs GorillaDesk vs CalenJob: Which One Fits a Growing Contractor?</a>
-        <a href="/track-mileage-without-separate-app.html" class="mm-sub">How Independent Contractors Track Mileage Without a Separate App</a>
-        <a href="/what-is-drive-time-scheduling.html" class="mm-sub">What Is Drive Time Scheduling (And Why Most Calendars Don't Do It)</a>
-        <a href="/jobber-pricing-2026.html" class="mm-sub">How Much Does Jobber Cost in 2026? (Full Pricing Breakdown)</a>
-        <a href="/best-apps-contractors-drive-between-jobs.html" class="mm-sub">Best Apps for Contractors Who Drive Between Jobs</a>
-        <a href="/jobber-vs-housecall-pro-vs-google-calendar.html" class="mm-sub">Jobber vs Housecall Pro vs Google Calendar: What Actually Works in the Field</a>
-        <a href="/google-calendar-service-calls.html" class="mm-sub">Why Google Calendar Doesn't Work for Service Calls (And What to Do About It)</a>
-        <a href="/why-contractors-run-late.html" class="mm-sub">Your Calendar Doesn't Know Where Your Jobs Are. That's the Whole Problem.</a>
-        <a href="/#signup" class="mobile-cta">Join the Waitlist</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/" aria-label="CalenJob home"><img src="/logo-mark-64.png" width="32" height="32" alt="">CalenJob</a>
+        <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><i></i></button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+            <a class="nav-link" href="/#features">Features</a>
+            <a class="nav-link" href="/industries.html">Industries</a>
+            <a class="nav-link" href="/#pricing">Pricing</a>
+            <a class="nav-link" href="/blog.html">Blog</a>
+            <a class="nav-link" href="/about.html" aria-current="page">About</a>
+            <a class="btn" href="#signup">Join the Waitlist</a>
+        </nav>
     </div>
+</header>
+<main id="main">
 
-    <!-- ARTICLE HERO -->
-    <section class="article-hero">
-        <div class="article-label">About</div>
+<section class="page-head">
+    <div class="narrow">
+        <p class="kicker">About</p>
         <h1>A calendar that understands drive time.</h1>
-        <p>Here is what it does, why we built it, and who is behind it.</p>
-    </section>
+        <p class="lead">What it does, why I built it, and who's behind it.</p>
+        
+    </div>
+</section>
+<div class="article">
+  <div class="prose">
+    <h2>What CalenJob is</h2>
+    <p>CalenJob is an iPhone calendar for people who drive from job to job. Add a job with an address and the app works out the drive from your last stop, timed with the traffic expected at that hour, then puts it on the calendar with a leave-by time. Route Optimizing reorders the day to cut the driving. Quotes, invoices and receipts are built in, and your mileage adds up as you go.</p>
+    <p>You stay in charge of the schedule. The app does the travel math you'd otherwise do in your head.</p>
+  </div>
+  <p class="label" style="margin-top:8px">What It Does</p>
+  <div class="card"><div class="row"><div class="tile rust" aria-hidden="true"><i style="--i:url(/icons/car-clock.svg)"></i></div><div class="txt"><b>Drives on the calendar</b><span>Every job or task with an address gets a drive block with distance and a leave-by time</span></div></div><div class="row"><div class="tile" aria-hidden="true"><i style="--i:url(/icons/calendar.svg)"></i></div><div class="txt"><b>Views that fit the day</b><span>Day, 3-day, work week, week, month and agenda. Hold and drag to move a job.</span></div></div><div class="row"><div class="tile purple" aria-hidden="true"><i style="--i:url(/icons/map-marker-path.svg)"></i></div><div class="txt"><b>Route Optimizing</b><span>Reorders the day around arrival windows, your lunch break and locked jobs, with Undo</span></div></div><div class="row"><div class="tile" aria-hidden="true"><i style="--i:url(/icons/map-marker-radius.svg)"></i></div><div class="txt"><b>Route Map</b><span>Numbered stops, and directions in Google Maps, Apple Maps or Waze</span></div></div><div class="row"><div class="tile" aria-hidden="true"><i style="--i:url(/icons/file-sign.svg)"></i></div><div class="txt"><b>Quotes Customers Sign</b><span>Saved and optional items, deposits and a Valid Until date, signed on their phone</span></div></div><div class="row"><div class="tile amber" aria-hidden="true"><i style="--i:url(/icons/receipt-text-outline.svg)"></i></div><div class="txt"><b>Invoices and Receipts</b><span>Deposits, part payments, tips, per-line tax, and your own payment link and QR code</span></div></div><div class="row"><div class="tile" aria-hidden="true"><i style="--i:url(/icons/account-group-outline.svg)"></i></div><div class="txt"><b>Customer Book and follow-ups</b><span>Notes and photos for every customer, follow-up reminders and review requests</span></div></div><div class="row"><div class="tile rust" aria-hidden="true"><i style="--i:url(/icons/map-marker-distance.svg)"></i></div><div class="txt"><b>Mileage, import and backup</b><span>Mileage at the IRS rate or yours, calendar import, automatic backup and Dark Mode</span></div></div></div>
+  <div class="prose" style="margin-top:24px">
+    <p><strong>What it doesn't do:</strong> process card payments inside the app, take online bookings, dispatch employees, sync with QuickBooks, track inventory or cost out jobs. If you need those, a bigger field service platform is the better fit.</p>
+    <p>At $18.99 a month or $189.99 a year, it's priced for one person running their own day.</p>
 
-    <!-- ARTICLE BODY -->
-    <article class="article-body">
+    <h2>Why I built it</h2>
+    <p>A family member of mine runs a pest control company. Watching him plan his day, I noticed the hardest part wasn't the work at each house. It was the driving between them, and nothing he used planned for it.</p>
+    <p>Every morning he'd open Google Maps, type in each address, check traffic, do the math, and work out when to leave each stop to make the next one. Miss by ten minutes and he'd be apologizing to the next customer. A few of those and the afternoon turned into a scramble.</p>
+    <p>That stuck with me. For anyone who drives from job to job, the drive is a big part of the day, and it was being handled with a notepad, the clock on the dashboard and three apps that didn't talk to each other.</p>
+    <p>So I went looking. Reddit threads on r/plumbing, r/electricians and r/HVAC, contractor groups on Facebook, trade forums. The same complaint kept coming up: checking Google Maps against the calendar eats hours every week.</p>
+    <p>The software that handled it, like Jobber, Housecall Pro and ServiceTitan, came bundled with dispatching, client portals and a lot more than an independent tradesperson needs, priced to match. People were paying for all of it to get the scheduling piece. I wanted a calendar that understood drive time, priced for one person.</p>
 
-        <h2>What CalenJob is</h2>
+    <h2>Who's behind it</h2>
+    <!-- PLACEHOLDER: Sam's photo goes here. Waiting on Sam (see Questions for Sam). -->
+    <p>CalenJob is built by one developer, me, in my evenings and weekends. Every decision about what goes in the app is made by the person who answers the support email.</p>
+    <p>I'd rather build something small and useful for a specific group of people and get it right than ship something generic to everyone.</p>
+    <p>If something in the app breaks or doesn't feel right, email me at <a href="mailto:support@calenjob.com">support@calenjob.com</a>. It gets fixed.</p>
+    <p class="signature">Sam, founder of CalenJob</p>
+  </div>
+</div>
 
-        <p>CalenJob is a drive-time-aware calendar for anyone who drives from job to job. You add a job with an address, and the app calculates traffic-based drive time from your previous stop and inserts it into your schedule. The optimizer reorders the day to cut the total drive. When it is time to leave, a push notification tells you. At the end of the week, your mileage log is already filled out.</p>
-
-        <p>It is a decision-support tool, not a field service management platform. You stay in control of your schedule. The app removes the mental burden of estimating travel time and prevents unrealistic planning.</p>
-
-        <ul class="checks">
-            <li>Automatic traffic-aware drive time between every job</li>
-            <li>Route optimization that reorders the day to cut total drive time</li>
-            <li>Push notifications when it is time to leave for the next stop</li>
-            <li>Mileage tracking with your own custom per-mile rate</li>
-            <li>A route map that shows your whole day at a glance</li>
-            <li>Recurring schedules for weekly maintenance clients</li>
-            <li>Quotes customers sign from their phone, plus invoices and receipts</li>
-        </ul>
-
-        <p><strong>What it is not:</strong></p>
-
-        <ul class="crosses">
-            <li>A card payment processor</li>
-            <li>A full field service platform like Jobber or ServiceTitan</li>
-            <li>A dispatching platform for managing crews</li>
-            <li>$50 per month</li>
-        </ul>
-
-        <p>One tool, one problem, done well. At $18.99 a month, or $151.99 a year, the price is small enough to feel automatic and the feature set is narrow enough to stay out of your way.</p>
-
-        <h2>Why we created it</h2>
-
-        <p>A family member of mine runs a pest control company. Watching how he plans his day taught me something that most software misses: the hardest part of the job is not the job. It is the drive time between the jobs.</p>
-
-        <p>Every morning he would open Google Maps, type in each address one by one, check traffic, do mental math, and try to figure out when he needed to leave each stop to make the next appointment. Miss an estimate by ten minutes and he would be apologizing to the next customer. Stack a few of those, and by two in the afternoon the whole day was a scramble.</p>
-
-        <p>That kept bothering me. Drive time is not a side problem for anyone who drives from job to job. It is the thing. And it was being solved with a notepad, a clock on the dashboard, and three separate apps that did not talk to each other.</p>
-
-        <p>So I went looking. Reddit threads on r/plumbing, r/electricians, r/HVAC. Facebook groups for contractors. Trade-specific forums. The same complaint came up over and over: manually cross-referencing Google Maps and the calendar eats real hours every week. Nobody wants to tap through live traffic data between every job, but nobody had a better option either.</p>
-
-        <p>The software that actually solved it &mdash; Jobber, Housecall Pro, ServiceTitan &mdash; cost $50 to $200 per month and came bundled with invoicing, a CRM, dispatching, client portals, and a dozen other features most independent tradespeople do not need. They were paying for all of it to get the scheduling piece.</p>
-
-        <div class="pull-quote">
-            There was a gap. A simple calendar that understood drive time. Nothing more.
+<section class="closing" id="signup">
+    <div class="wrap">
+        <div class="card">
+            <h2>Put the drive on your calendar.</h2>
+            <p class="lead">$18.99 a month or $189.99 a year. Coming soon to iPhone. The first 20 signups get beta access.</p>
+            <form class="signup-form" id="signupForm" novalidate>
+                <label for="emailInput" class="sr-only">Email address</label>
+                <input type="email" id="emailInput" name="email" placeholder="you@yourbusiness.com" autocomplete="email" required>
+                <button class="btn" type="submit" id="signupBtn">Join the Waitlist</button>
+            </form>
+            <div class="signup-done" id="signupDone" role="status"><span class="ico" style="--i:url(/icons/check-decagram.svg)" aria-hidden="true"></span>You're on the list.</div>
+            <p class="signup-error" id="signupError">Enter a valid email address.</p>
+            <p class="small">No spam, no shared emails, ever.</p>
         </div>
+    </div>
+</section>
+</main>
+<footer class="site-footer">
+    <div class="wrap">
+        <a class="brand" href="/"><img src="/logo-mark-64.png" width="32" height="32" alt="">CalenJob</a>
+        <nav aria-label="Footer">
+            <a href="/#features">Features</a>
+            <a href="/industries.html">Industries</a>
+            <a href="/#pricing">Pricing</a>
+            <a href="/blog.html">Blog</a>
+            <a href="/about.html">About</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/terms/">Terms</a>
+            <a href="mailto:support@calenjob.com">Contact</a>
+        </nav>
+        <p class="copy">&copy; 2026 CalenJob LLC</p>
+    </div>
+</footer>
+<script>
+(function () {
+  var btn = document.querySelector('.menu-btn'), nav = document.getElementById('site-nav');
+  if (btn && nav) {
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }); });
+  }
+  var form = document.getElementById('signupForm');
+  if (form) {
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var input = document.getElementById('emailInput'), err = document.getElementById('signupError'), b = document.getElementById('signupBtn');
+      var email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.style.display = 'block'; input.focus(); return; }
+      err.style.display = 'none'; b.disabled = true; b.textContent = 'Joining...';
+      var done = function () { form.style.display = 'none'; document.getElementById('signupDone').style.display = 'flex'; };
+      fetch('https://script.google.com/macros/s/AKfycbxf5xzA49nGNZrs7LXZ69oy_d5Sc_dn94QiJH07Sjj_RyGTTEuQ5f7TBdrU0NHKEMggBg/exec', { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ email: email, source: 'about' }).toString() }).then(done).catch(done);
+    });
+  }
 
-        <h2>Who we are, and why we care</h2>
-
-        <p>CalenJob is built by one developer (me, Sam) in my evenings and weekends. It is a solo indie project, which means every decision about what goes in the app and what stays out is made by one person who actually has to answer to the users. No feature bloat by committee. No quarterly priorities shifting under pressure from a sales team.</p>
-
-        <p>Why do I care? I watched a family member lose hours every week to a problem a calendar should have solved years ago. Independent tradespeople deserve tools that respect their time and their wallet. And I would rather build something small and useful for a specific group of people, and get it right, than ship something generic to everyone.</p>
-
-        <p>If something in the app breaks or does not feel right, you can email me directly. It gets fixed.</p>
-
-        <div class="signature">
-            &mdash; <strong>Sam</strong>, founder of CalenJob<br>
-            <a href="#" id="contactLink" onclick="return false;" style="color:var(--accent);text-decoration:none;">support@calenjob.com</a>
-        </div>
-
-    </article>
-
-    <!-- CTA BAND -->
-    <section class="cta-band">
-        <h2>Be on the list when CalenJob ships.</h2>
-        <p>The first version launches on iPhone. Drop your email and I will let you know the day it goes live.</p>
-        <a href="/#signup" class="btn-primary">Join the Waitlist</a>
-    </section>
-
-    <!-- FOOTER -->
-    <section class="cta-section" id="signup" style="background: #1c1917; color: white; text-align: center; padding: 80px 24px;">
-        <div style="max-width: 560px; margin: 0 auto;">
-            <div style="font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 14px;">Built for people who drive to work, not just commute</div>
-            <h2 style="font-family: var(--font); font-size: clamp(26px, 3.5vw, 36px); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: white; margin-bottom: 14px;">Join the waitlist</h2>
-            <p style="font-size: 16px; color: rgba(255,255,255,0.65); margin-bottom: 32px; line-height: 1.6;">Drive time between jobs, departure alerts, mileage tracking, and a customer book. From $18.99/month.</p>
-            <div class="signup-form" id="signupForm" style="max-width: 480px; margin: 0 auto; display: flex; gap: 10px;">
-                <input type="email" id="emailInput" placeholder="you@company.com" required style="flex: 1; padding: 14px 18px; border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; background: rgba(255,255,255,0.08); color: white; font-family: var(--font); font-size: 15px; outline: none;">
-                <button type="button" id="signupBtn" onclick="submitSignup()" style="padding: 14px 28px; background: #16A34A; color: white; border: none; border-radius: 10px; font-family: var(--font); font-size: 15px; font-weight: 500; cursor: pointer; white-space: nowrap;">Join Waitlist</button>
-            </div>
-            <div class="signup-success" id="signupSuccess" style="display: none; padding: 20px; background: rgba(22,163,74,0.15); border: 1px solid rgba(22,163,74,0.3); border-radius: 10px; color: #86efac; font-size: 15px; max-width: 480px; margin: 0 auto;">
-                &#10003; You're on the list.
-            </div>
-            <p style="margin-top: 16px; font-size: 13px; color: rgba(255,255,255,0.4);">The first 20 signups get free beta access. No spam, no shared emails, ever.</p>
-        </div>
-    </section>
-
-    <footer>
-        <div class="footer-inner">
-            <div class="footer-copy">&copy; 2026 CalenJob. All rights reserved.</div>
-            <div class="footer-links">
-                <a href="/#features">Features</a>
-                <a href="/#pricing">Pricing</a>
-                <a href="/about.html">About</a>
-                <a href="/blog.html">Blog</a>
-                <a href="/support">Contact</a>
-                <a href="/privacy">Privacy</a>
-                <a href="/terms">Terms</a>
-                <a href="/support">Support</a>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // Email obfuscation
-        (function() {
-            var u = 'sup' + 'port';
-            var d = 'calen' + 'job' + '.com';
-            var addr = 'mai' + 'lto:' + u + '@' + d;
-            var link1 = document.getElementById('contactLink');
-            var link2 = document.getElementById('footerContact');
-            if (link1) { link1.href = addr; link1.onclick = null; }
-            if (link2) { link2.href = addr; link2.onclick = null; }
-        })();
-
-        // Nav scroll effect
-        const nav = document.getElementById('nav');
-        window.addEventListener('scroll', () => {
-            nav.classList.toggle('scrolled', window.scrollY > 20);
-        });
-
-        // Hamburger menu
-        const hamburger = document.getElementById('hamburger');
-        const mobileMenu = document.getElementById('mobileMenu');
-        if (hamburger && mobileMenu) {
-            hamburger.addEventListener('click', () => {
-                hamburger.classList.toggle('open');
-                mobileMenu.classList.toggle('open');
-            });
-            mobileMenu.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', () => {
-                    hamburger.classList.remove('open');
-                    mobileMenu.classList.remove('open');
-                });
-            });
-        }
-
-        // Signup
-        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxf5xzA49nGNZrs7LXZ69oy_d5Sc_dn94QiJH07Sjj_RyGTTEuQ5f7TBdrU0NHKEMggBg/exec';
-        function submitSignup() {
-            const input = document.getElementById('emailInput');
-            const email = input.value.trim();
-            const btn = document.getElementById('signupBtn');
-            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { input.style.borderColor = '#DC2626'; input.focus(); return; }
-            btn.disabled = true; btn.textContent = 'Joining...';
-            fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ email: email, source: 'about' }).toString() })
-            .then(() => showSuccess()).catch(() => showSuccess());
-        }
-        function showSuccess() { document.getElementById('signupForm').style.display = 'none'; document.getElementById('signupSuccess').style.display = 'block'; }
-        document.getElementById('emailInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') submitSignup(); this.style.borderColor = '#3A3A5C'; });
-    </script>
-
+})();
+</script>
 </body>
 </html>

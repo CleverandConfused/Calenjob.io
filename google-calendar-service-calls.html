@@ -3,722 +3,175 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Why Google Calendar Doesn't Work for Service Calls (And What to Do About It) | CalenJob</title>
+    <title>Why Google Calendar Doesn&#x27;t Work for Service Calls (And What to Do About It) | CalenJob</title>
     <meta name="description" content="The five gaps in Google Calendar that cost contractors time every day, free workarounds you can use right now, honest alternatives at every price point, and the app built to fill the gap.">
     <meta name="keywords" content="google calendar for contractors, best calendar app for service calls, contractor scheduling app, google calendar alternative for plumbers, scheduling app for HVAC technicians, drive time calendar">
     <link rel="canonical" href="https://calenjob.com/google-calendar-service-calls.html">
-
-    <!-- Favicon -->
-    <link rel="icon" href="/favicon.ico?v=7" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="/calenjob-icon.svg?v=7">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=7">
+    <meta name="theme-color" content="#15803D">
+    <link rel="icon" href="/favicon.ico?v=8" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=8">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=8">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=8">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=7">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#16A34A">
-
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://calenjob.com/google-calendar-service-calls.html">
-    <meta property="og:title" content="Why Google Calendar Doesn't Work for Service Calls">
-    <meta property="og:description" content="Google Calendar was built for meetings, not for driving between jobs. Here are the gaps that make it a poor fit for contractors.">
+    <meta property="og:title" content="Why Google Calendar Doesn&#x27;t Work for Service Calls (And What to Do About It) | CalenJob">
+    <meta property="og:description" content="The five gaps in Google Calendar that cost contractors time every day, free workarounds you can use right now, honest alternatives at every price point, and the app built to fill the gap.">
     <meta property="og:site_name" content="CalenJob">
-
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Why Google Calendar Doesn't Work for Service Calls">
-    <meta name="twitter:description" content="Five gaps in Google Calendar that cost contractors time every day, and the alternative built for the road.">
-
+    <meta property="og:image" content="https://calenjob.com/calenjob-icon-1024.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Why Google Calendar Doesn&#x27;t Work for Service Calls (And What to Do About It) | CalenJob">
+    <meta name="twitter:description" content="The five gaps in Google Calendar that cost contractors time every day, free workarounds you can use right now, honest alternatives at every price point, and the app built to fill the gap.">
+    <link rel="stylesheet" href="/site.css?v=1">
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": "Why Google Calendar Doesn't Work for Service Calls",
-      "description": "Google Calendar was built for meetings, not for driving between jobs. Here are the gaps that make it a poor fit for contractors.",
-      "datePublished": "2026-04-28",
-      "author": { "@type": "Organization", "name": "CalenJob" },
-      "publisher": { "@type": "Organization", "name": "CalenJob" },
-      "url": "https://calenjob.com/google-calendar-service-calls.html",
-      "mainEntityOfPage": "https://calenjob.com/google-calendar-service-calls.html"
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Why Google Calendar Doesn't Work for Service Calls (And What to Do About It)",
+  "description": "The five gaps in Google Calendar that cost contractors time every day, free workarounds you can use right now, honest alternatives at every price point, and the app built to fill the gap.",
+  "datePublished": "2026-04-28",
+  "dateModified": "2026-12-02",
+  "author": {
+    "@type": "Person",
+    "name": "Sam",
+    "url": "https://calenjob.com/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "CalenJob LLC",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://calenjob.com/calenjob-icon-1024.png"
     }
+  },
+  "mainEntityOfPage": "https://calenjob.com/google-calendar-service-calls.html",
+  "image": "https://calenjob.com/calenjob-icon-1024.png"
+}
     </script>
-    <style>
-        :root {
-            /* ---- CalenJob app palette ---- */
-            /* Green is the only accent used for interactive elements */
-            --cta: #16A34A;
-            --cta-dark: #15803D;
-            --accent: #16A34A;
-            --accent-dark: #15803D;
-            --accent-light: #DCFCE7;
-            --accent-glow: #FAFAF9;
-            --success: #16A34A;
-            --success-light: #DCFCE7;
-
-            /* Calendar block tokens, lifted from the app */
-            --job-border: #1F3A5C;
-            --job-fill: #BFCCE0;
-            --job-title: #0F1E33;
-            --job-meta: #2D3D52;
-            --drive-border: #A84A1C;
-            --drive-fill: #F5DCC8;
-            --drive-label: #7A3514;
-            --drive-meta: #5C4F44;
-
-            /* Surfaces: white app background, warm near-white alt */
-            --surface: #FFFFFF;
-            --surface-warm: #FFFFFF;
-            --surface-cool: #FAFAF9;
-            --surface-alt: #FAFAF9;
-            --border: #E7E5E4;
-            --border-light: #F5F5F4;
-
-            /* Warm Stone greys, no cool greys anywhere */
-            --ink: #1C1917;
-            --ink-light: #44403C;
-            --ink-muted: #78716C;
-            --ink-placeholder: #A8A29E;
-
-            /* Dark mode surfaces, used for the signup band */
-            --dark-bg: #1A1A2E;
-            --dark-card: #222240;
-            --dark-header: #16162B;
-            --dark-input: #2A2A44;
-            --dark-text: #E0E0F0;
-            --dark-text-sub: #8080A0;
-            --dark-green: #4ADE80;
-
-            /* Status */
-            --copper: #D97706;
-            --copper-light: #F5DCC8;
-            --warning: #D97706;
-            --error: #DC2626;
-
-            --radius: 10px;
-            --radius-lg: 16px;
-
-            /* Cards are flat with light borders, no drop shadows */
-            --shadow-sm: none;
-            --shadow-md: none;
-            --shadow-lg: none;
-
-            /* System font stack, matching the app's use of San Francisco */
-            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
-        }
-
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-        html {
-            scroll-behavior: smooth;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        body {
-            font-family: var(--font);
-            color: var(--ink);
-            background: var(--surface-warm);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* NAV */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 100;
-            background: rgba(255,255,255,0.92);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-light);
-            transition: box-shadow 0.3s;
-        }
-        nav.scrolled { box-shadow: var(--shadow-sm); }
-        .nav-inner {
-            max-width: 1140px;
-            margin: 0 auto;
-            padding: 0 24px;
-            height: 64px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            color: var(--ink);
-        }
-        .logo-icon {
-            width: 32px;
-            height: 32px;
-            border-radius: 22.37%;
-            background-image: url('/calenjob-icon.svg?v=7');
-            background-size: cover;
-            background-position: center;
-            flex-shrink: 0;
-        }
-        .logo-text {
-            font-family: var(--font);
-            font-weight: 700;
-            font-size: 20px;
-            letter-spacing: -0.02em;
-        }
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-        }
-        .nav-link {
-            font-size: 14px;
-            color: var(--ink-light);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-        .nav-link:hover { color: var(--ink); }
-        .nav-link.current { color: var(--ink); font-weight: 600; }
-        .nav-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 20px;
-            background: var(--cta);
-            color: white;
-            border: none;
-            border-radius: var(--radius);
-            font-family: var(--font);
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            text-decoration: none;
-            transition: background 0.2s, transform 0.15s;
-        }
-        .nav-cta:hover {
-            background: var(--cta-dark);
-            transform: translateY(-1px);
-        }
-
-        /* ARTICLE HEADER */
-        .article-header {
-            padding: 120px 24px 0;
-            max-width: 720px;
-            margin: 0 auto;
-        }
-        .article-breadcrumb {
-            font-size: 14px;
-            color: var(--ink-muted);
-            margin-bottom: 24px;
-        }
-        .article-breadcrumb a {
-            color: var(--ink-muted);
-            text-decoration: none;
-            transition: color 0.15s;
-        }
-        .article-breadcrumb a:hover { color: var(--ink); }
-        .article-breadcrumb-sep { opacity: 0.5; margin: 0 8px; }
-        .article-category {
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--copper);
-            margin-bottom: 12px;
-        }
-        .article-header h1 {
-            font-family: var(--font);
-            font-size: clamp(32px, 5vw, 46px);
-            font-weight: 700;
-            line-height: 1.12;
-            letter-spacing: -0.03em;
-            color: var(--ink);
-            margin-bottom: 16px;
-        }
-        .article-meta {
-            font-size: 14px;
-            color: var(--ink-muted);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding-bottom: 32px;
-            border-bottom: 1px solid var(--border);
-        }
-        .article-meta-dot {
-            width: 3px;
-            height: 3px;
-            border-radius: 50%;
-            background: var(--ink-muted);
-            opacity: 0.4;
-        }
-
-        /* ARTICLE BODY */
-        .article-body {
-            max-width: 720px;
-            margin: 0 auto;
-            padding: 40px 24px 64px;
-        }
-        .article-body p {
-            font-size: 17px;
-            line-height: 1.75;
-            color: var(--ink-light);
-            margin-bottom: 24px;
-        }
-        .article-body .lede {
-            font-size: 19px;
-            line-height: 1.65;
-            color: var(--ink);
-        }
-        .article-body h2 {
-            font-family: var(--font);
-            font-size: 26px;
-            font-weight: 700;
-            color: var(--ink);
-            margin: 48px 0 18px;
-            letter-spacing: -0.02em;
-            line-height: 1.25;
-        }
-        .article-body strong {
-            color: var(--ink);
-            font-weight: 600;
-        }
-        .pull-quote {
-            font-family: var(--font);
-            font-size: 22px;
-            line-height: 1.5;
-            color: var(--ink);
-            border-left: 3px solid var(--copper);
-            padding: 16px 0 16px 24px;
-            margin: 40px 0;
-            font-style: italic;
-        }
-
-        /* CTA / SIGNUP */
-        .cta-section {
-            background: var(--dark-bg); color: var(--dark-text);
-            text-align: center;
-            padding: 80px 24px;
-        }
-        .cta-inner {
-            max-width: 560px;
-            margin: 0 auto;
-        }
-        .cta-label {
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--dark-green);
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            margin-bottom: 14px;
-        }
-        .cta-heading {
-            font-family: var(--font);
-            font-size: clamp(26px, 3.5vw, 36px);
-            font-weight: 700;
-            line-height: 1.15;
-            letter-spacing: -0.02em;
-            color: white;
-            margin-bottom: 14px;
-        }
-        .cta-sub {
-            font-size: 16px;
-            color: var(--dark-text-sub);
-            margin-bottom: 32px;
-            line-height: 1.6;
-        }
-        .signup-form {
-            max-width: 480px;
-            margin: 0 auto;
-            display: flex;
-            gap: 10px;
-        }
-        .signup-form input {
-            flex: 1;
-            padding: 14px 18px;
-            border: 1px solid #3A3A5C;
-            border-radius: var(--radius);
-            background: var(--dark-input);
-            color: white;
-            font-family: var(--font);
-            font-size: 15px;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-        .signup-form input::placeholder { color: var(--dark-text-sub); }
-        .signup-form input:focus { border-color: var(--dark-green); }
-        .signup-form button {
-            padding: 14px 28px;
-            background: var(--cta);
-            color: white;
-            border: none;
-            border-radius: var(--radius);
-            font-family: var(--font);
-            font-size: 15px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: background 0.2s;
-            white-space: nowrap;
-        }
-        .signup-form button:hover { background: var(--cta-dark); }
-        .signup-form button:disabled { opacity: 0.6; cursor: not-allowed; }
-        .signup-note {
-            margin-top: 16px;
-            font-size: 13px;
-            color: var(--dark-text-sub);
-        }
-        .signup-success {
-            display: none;
-            padding: 20px;
-            background: var(--dark-card);
-            border: 1px solid var(--dark-green);
-            border-radius: var(--radius);
-            color: var(--dark-green);
-            font-size: 15px;
-            max-width: 480px;
-            margin: 0 auto;
-        }
-        .signup-success.show { display: block; }
-
-        /* FOOTER */
-        footer {
-            padding: 48px 24px;
-            border-top: 1px solid var(--border-light);
-            text-align: center;
-            background: var(--surface-warm);
-        }
-        .footer-inner {
-            max-width: 1080px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .footer-copy {
-            font-size: 14px;
-            color: var(--ink-muted);
-        }
-        .footer-links {
-            display: flex;
-            gap: 24px;
-        }
-        .footer-links a {
-            font-size: 14px;
-            color: var(--ink-muted);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-        .footer-links a:hover { color: var(--ink); }
-
-
-        /* HAMBURGER MENU */
-        .hamburger {
-            display: none;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 4px;
-            flex-direction: column;
-            gap: 5px;
-        }
-        .hamburger span {
-            display: block;
-            width: 22px;
-            height: 2px;
-            background: var(--ink);
-            border-radius: 1px;
-            transition: transform 0.2s, opacity 0.2s;
-        }
-        .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-        .hamburger.open span:nth-child(2) { opacity: 0; }
-        .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-        .mobile-menu {
-            display: none;
-            position: fixed;
-            top: 64px;
-            left: 0;
-            right: 0;
-            background: rgba(255,255,255,0.98);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-            padding: 24px;
-            flex-direction: column;
-            gap: 20px;
-            z-index: 99;
-            box-shadow: var(--shadow-md);
-        }
-        .mobile-menu.open { display: flex; }
-        .mobile-menu a {
-            font-size: 16px;
-            color: var(--ink-light);
-            text-decoration: none;
-            padding: 8px 0;
-            border-bottom: 1px solid var(--border-light);
-            transition: color 0.15s;
-        }
-        .mobile-menu a:last-child { border-bottom: none; }
-        .mobile-menu a:hover { color: var(--ink); }
-        .mobile-menu .mobile-cta {
-            display: inline-block;
-            text-align: center;
-            padding: 12px 24px;
-            background: var(--cta);
-            color: white;
-            border: none;
-            border-radius: var(--radius);
-            font-size: 15px;
-            font-weight: 500;
-            text-decoration: none;
-            margin-top: 4px;
-        }
-
-        @media (max-width: 768px) {
-            .nav-links { display: none !important; } .hamburger { display: flex; }
-            
-            .signup-form { flex-direction: column; }
-            .footer-inner { flex-direction: column; gap: 16px; }
-            .article-header { padding: 100px 24px 0; }
-        }
-        .mobile-menu { max-height: calc(100vh - 64px); overflow-y: auto; -webkit-overflow-scrolling: touch; gap: 0; padding: 16px 24px 28px; }
-        .mobile-menu .mm-label { font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-muted); padding: 16px 0 6px; border-bottom: none; }
-        .mobile-menu a { font-size: 15px; padding: 9px 0; }
-        .mobile-menu a.mm-sub { font-size: 14px; color: var(--ink-muted); padding: 7px 0 7px 12px; }
-        .mobile-menu .mobile-cta { margin-top: 16px; }
-            .footer-links { flex-wrap: wrap; justify-content: center; row-gap: 10px; }
-    </style>
 </head>
 <body>
-
-    <nav id="nav">
-        <div class="nav-inner">
-            <a href="/" class="logo">
-                <div class="logo-icon" aria-label="CalenJob icon"></div>
-                <span class="logo-text">CalenJob</span>
-            </a>
-            <div class="nav-links">
-                <a href="/#features" class="nav-link desktop-only">Features</a>
-                <a href="/industries.html" class="nav-link">Industries</a>
-                <a href="/about.html" class="nav-link">About</a>
-                <a href="/blog.html" class="nav-link current">Blog</a>
-                <a href="/#signup" class="nav-cta">Join the Waitlist</a>
-            </div>
-            <button class="hamburger" id="hamburger" aria-label="Menu">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
-
-    <div class="mobile-menu" id="mobileMenu">
-        <a href="/">Home</a>
-        <a href="/#features">Features</a>
-        <a href="/#pricing">Pricing</a>
-        <a href="/about.html">About</a>
-        <div class="mm-label">Industries</div>
-        <a href="/industries.html" class="mm-sub">All industries</a>
-        <a href="/plumbing-scheduling-software.html" class="mm-sub">Plumbing</a>
-        <a href="/hvac-scheduling-software.html" class="mm-sub">HVAC</a>
-        <a href="/electrician-scheduling-software.html" class="mm-sub">Electrical</a>
-        <a href="/pest-control-scheduling-software.html" class="mm-sub">Pest Control</a>
-        <a href="/mobile-grooming-scheduling-software.html" class="mm-sub">Mobile Grooming</a>
-        <a href="/window-cleaning-scheduling-software.html" class="mm-sub">Window Cleaning</a>
-        <div class="mm-label">Articles</div>
-        <a href="/blog.html" class="mm-sub">All articles</a>
-        <a href="/quoteiq-vs-calenjob.html" class="mm-sub">QuoteIQ vs CalenJob: The Cheaper Way to Get Quotes and Route Optimization</a>
-        <a href="/who-should-use-calenjob.html" class="mm-sub">Who Should Use CalenJob, and Who Should Pick Jobber or Housecall Pro Instead</a>
-        <a href="/jobber-vs-servicetitan-vs-calenjob.html" class="mm-sub">Jobber vs ServiceTitan vs CalenJob: 12 Features Compared for Solo Contractors</a>
-        <a href="/contractor-hourly-rate-drive-time.html" class="mm-sub">The Hourly Rate Mistake That Costs Contractors $30,000 a Year</a>
-        <a href="/how-to-start-roofing-business-2026.html" class="mm-sub">How to Start a Roofing Business in 2026: Costs, Licensing, and Real Profit Numbers</a>
-        <a href="/5-apps-every-solo-contractor-needs.html" class="mm-sub">The 5 Apps Every Solo Contractor Should Have on Their Phone (And Nothing Else)</a>
-        <a href="/how-to-start-hvac-business-2026.html" class="mm-sub">How to Start an HVAC Business in 2026 as a Solo Technician</a>
-        <a href="/best-apps-pest-control-business-2026.html" class="mm-sub">Best Apps for Running a Solo Pest Control Business in 2026</a>
-        <a href="/group-service-calls-by-area.html" class="mm-sub">How to Group Service Calls by Area to Save Hours Every Week</a>
-        <a href="/how-to-start-a-plumbing-business-2026.html" class="mm-sub">How to Start a Plumbing Business in 2026: The Solo Operator's Guide</a>
-        <a href="/kickserv-service-fusion-fieldedge-workiz-vs-calenjob.html" class="mm-sub">Kickserv vs Service Fusion vs FieldEdge vs Workiz: How They Compare to CalenJob</a>
-        <a href="/jobber-vs-gorilladesk-vs-calenjob.html" class="mm-sub">Jobber vs GorillaDesk vs CalenJob: Which One Fits a Growing Contractor?</a>
-        <a href="/track-mileage-without-separate-app.html" class="mm-sub">How Independent Contractors Track Mileage Without a Separate App</a>
-        <a href="/what-is-drive-time-scheduling.html" class="mm-sub">What Is Drive Time Scheduling (And Why Most Calendars Don't Do It)</a>
-        <a href="/jobber-pricing-2026.html" class="mm-sub">How Much Does Jobber Cost in 2026? (Full Pricing Breakdown)</a>
-        <a href="/best-apps-contractors-drive-between-jobs.html" class="mm-sub">Best Apps for Contractors Who Drive Between Jobs</a>
-        <a href="/jobber-vs-housecall-pro-vs-google-calendar.html" class="mm-sub">Jobber vs Housecall Pro vs Google Calendar: What Actually Works in the Field</a>
-        <a href="/google-calendar-service-calls.html" class="mm-sub">Why Google Calendar Doesn't Work for Service Calls (And What to Do About It)</a>
-        <a href="/why-contractors-run-late.html" class="mm-sub">Your Calendar Doesn't Know Where Your Jobs Are. That's the Whole Problem.</a>
-        <a href="/#signup" class="mobile-cta">Join the Waitlist</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/" aria-label="CalenJob home"><img src="/logo-mark-64.png" width="32" height="32" alt="">CalenJob</a>
+        <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><i></i></button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+            <a class="nav-link" href="/#features">Features</a>
+            <a class="nav-link" href="/industries.html">Industries</a>
+            <a class="nav-link" href="/#pricing">Pricing</a>
+            <a class="nav-link" href="/blog.html" aria-current="page">Blog</a>
+            <a class="nav-link" href="/about.html">About</a>
+            <a class="btn" href="#signup">Join the Waitlist</a>
+        </nav>
     </div>
+</header>
+<main id="main">
 
-    <div class="article-header">
-        <div class="article-breadcrumb">
-            <a href="/">Home</a>
-            <span class="article-breadcrumb-sep">/</span>
-            <a href="/blog.html">Blog</a>
-            <span class="article-breadcrumb-sep">/</span>
-            <span>Google Calendar for Service Calls</span>
-        </div>
-        <div class="article-category">Tools and Alternatives</div>
-        <h1>Why Google Calendar Doesn't Work for Service Calls (And What to Do About It)</h1>
-        <div class="article-meta">
-            <span>April 28, 2026</span>
-            <span class="article-meta-dot"></span>
-            <span>6 min read</span>
-        </div>
-    </div>
-
-    <article class="article-body">
-
-        <p class="lede">Google Calendar is free, it syncs everywhere, and it handles meetings well. But it was designed for people whose commute is a walk down the hall. If your workday involves driving to four or five job sites before 5 PM, there are specific gaps that cost you time every single day. This article covers what those gaps are, workarounds you can use right now, and the alternatives worth considering.</p>
-
-        <h2>The five gaps that matter</h2>
-
-        <p><strong>No awareness of location.</strong> You can type an address into an event, but the calendar treats it as a note. It has no idea your 10 AM is 18 miles from your 11:30. It cannot calculate drive time, warn you about conflicts, or flag that two back-to-back jobs are on opposite sides of the metro.</p>
-
-        <p><strong>No drive time between stops.</strong> Google Calendar sees a 30-minute gap between two events and treats it as free time. If the drive between those addresses takes 28 minutes at that hour, you have two minutes to park, unload, and get to the door. The calendar looks fine on screen. The day does not work in practice.</p>
-
-        <p><strong>Reminders built for meetings, not driving.</strong> A 10-minute reminder before an appointment is useful when the event is down the hall. It is not useful when the job site is 25 minutes away. By the time the reminder fires, you needed to have left 15 minutes ago.</p>
-
-        <p><strong>No mileage tracking.</strong> Every stop on your calendar has an address. Every drive between them has a distance. But Google Calendar does not connect those dots. You end up running a second app (MileIQ, Everlance, a spreadsheet) to track the same workday your calendar already describes.</p>
-
-        <p><strong>No visibility into windshield time.</strong> Without drive blocks on the schedule, there is no way to see how much of the day is actual work versus time spent in the truck. This makes it hard to evaluate whether adding a fifth job is realistic or whether it will push everything behind.</p>
-
-        <h2>Workarounds that actually help (right now, for free)</h2>
-
-        <p>If you are sticking with Google Calendar for now, these adjustments make a measurable difference. None of them are perfect, but all of them are better than running a raw schedule with no drive time accounted for.</p>
-
-        <p><strong>Create manual "Drive" events between jobs.</strong> After adding your appointments for the day, open Google Maps and check the drive time from each job to the next at the hour you expect to be driving. Create a separate calendar event titled something like "Drive to [next job], 25 min" and block that time off. This takes about five minutes each morning, but it makes the gaps between jobs visible instead of invisible. You can color-code these drive events in a different color so they stand out from actual jobs.</p>
-
-        <p><strong>Set custom reminders based on drive time, not appointment time.</strong> Instead of the default 10-minute reminder, calculate when you actually need to leave the current job and set the reminder for that time. If the next job starts at 1:30 and the drive is 25 minutes, set a reminder for 1:00 PM (five minutes of buffer to wrap up and load the truck). This requires manual math for every appointment, but it solves the "reminder fired too late" problem.</p>
-
+<article class="article">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/blog.html">Blog</a><span class="sep">/</span><span>Choosing Software</span></nav>
+    <p class="kicker">Choosing Software</p>
+    <h1>Why Google Calendar Doesn&#x27;t Work for Service Calls (And What to Do About It)</h1>
+    <p class="meta"><span>Published April 28, 2026</span><span>Last checked December 2, 2026</span><span>6 min read</span></p>
+    <div class="prose">
+        <p class="lede">Google Calendar is free, it syncs everywhere, and it handles meetings well. But it was designed for people whose drive is a walk down the hall. If your workday involves driving to four or five job sites before 5 PM, there are specific problems that cost you time every single day. This article covers what they are, workarounds you can use right now, and the alternatives worth considering.</p>
+        <h2>Prices at a glance</h2>
+        <div class="table-wrap"><table class="compare"><thead><tr><th>App</th><th>Cheapest Plan</th><th>Route Optimization</th></tr></thead><tbody><tr><td class="lbl"><a href="https://getjobber.com/pricing-plans/" rel="noopener">Jobber</a><span class="when">Checked Dec 2, 2026</span></td><td>$49/mo, or $29/mo billed yearly (Core, 1 user)</td><td>Routing starts on Connect, $139/mo or $99/mo billed yearly</td></tr><tr><td class="lbl"><a href="https://housecallpro.com/pricing/" rel="noopener">Housecall Pro</a><span class="when">Checked Dec 2, 2026</span></td><td>$79/mo, or $59/mo billed yearly (Basic, 1 user)</td><td>MAX, $329/mo or $299/mo billed yearly</td></tr><tr><td class="lbl"><a href="https://www.servicetitan.com/pricing-new" rel="noopener">ServiceTitan</a><span class="when">Checked Dec 2, 2026</span></td><td>No public prices. Contractors report about $245 to $500 per technician a month, plus setup fees</td><td>Quote only</td></tr><tr class="cj"><td class="lbl"><a href="/#pricing">CalenJob</a><span class="when">Checked Dec 2, 2026</span></td><td>$18.99/mo or $189.99/yr, one plan</td><td>Included (one person, one day)</td></tr></tbody></table></div>
+        <p class="table-note">From each company's pricing page on the date shown. Prices change; check the link before you buy.</p>
+        <h2>Five problems that cost you time</h2>
+        <p><strong>No awareness of location.</strong> You can type an address into an event, but the calendar treats it as a note. It has no idea your 10 AM is 18 miles from your 11:30. It can't calculate drive time, warn you about conflicts, or flag that two back-to-back jobs are on opposite sides of the metro.</p>
+        <p><strong>No drive time between stops.</strong> Google Calendar sees a 30-minute gap between two events and treats it as free time. If the drive between those addresses takes 28 minutes at that hour, you have two minutes to park, unload, and get to the door. The calendar looks fine on screen. The day doesn't work in practice.</p>
+        <p><strong>Reminders built for meetings, not driving.</strong> A 10-minute reminder before an appointment is useful when the event is down the hall. It isn't useful when the job site is 25 minutes away. By the time the reminder fires, you needed to have left 15 minutes ago.</p>
+        <p><strong>No mileage tracking.</strong> Every stop on your calendar has an address. Every drive between them has a distance. But Google Calendar doesn't connect those dots. You end up running a second app (MileIQ, Everlance, a spreadsheet) to track the same workday your calendar already describes.</p>
+        <p><strong>No visibility into windshield time.</strong> Without drive blocks on the schedule, there's no way to see how much of the day is actual work versus time spent in the truck. This makes it hard to evaluate whether adding a fifth job is realistic or whether it will push everything behind.</p>
+        <h2>Workarounds that help (right now, for free)</h2>
+        <p>If you're sticking with Google Calendar for now, these adjustments make a measurable difference. None of them are perfect, but all of them are better than running a raw schedule with no drive time accounted for.</p>
+        <p><strong>Create manual "Drive" events between jobs.</strong> After adding your appointments for the day, open Google Maps and check the drive time from each job to the next at the hour you expect to be driving. Create a separate calendar event titled something like "Drive to [next job], 25 min" and block that time off. This takes about five minutes each morning, but it makes the drives between jobs visible. You can color-code these drive events in a different color so they stand out from actual jobs.</p>
+        <p><strong>Set custom reminders based on drive time, not appointment time.</strong> Instead of the default 10-minute reminder, calculate when you need to leave the current job and set the reminder for that time. If the next job starts at 1:30 and the drive is 25 minutes, set a reminder for 1:00 PM (five minutes of buffer to wrap up and load the truck). This requires manual math for every appointment, but it solves the "reminder fired too late" problem.</p>
         <p><strong>Add addresses to the location field, not the notes.</strong> Google Calendar's location field is tappable. When you put the address there, you can tap it to open Google Maps or Apple Maps directly. If you bury the address in the notes section, you have to copy and paste it manually every time. Small thing, but it saves 30 seconds per job and adds up across five stops.</p>
-
         <p><strong>Use a second calendar layer for drive blocks.</strong> Create a separate Google Calendar called "Driving" and put all your manual drive events there. You can toggle it on and off to see your day with or without drive time. This also makes it easy to share your "Jobs" calendar with a spouse or office without cluttering it with drive blocks.</p>
-
-        <p><strong>Check your day's mileage with Google Maps multi-stop directions.</strong> At the start of the day, open Google Maps and add all your stops as waypoints in one route. The total distance gives you a rough daily mileage estimate. Screenshot it or write it down. This is not as clean as an automatic log, but it takes 60 seconds and gives you a number you can use at tax time.</p>
-
+        <p><strong>Check your day's mileage with Google Maps multi-stop directions.</strong> At the start of the day, open Google Maps and add all your stops as waypoints in one route. The total distance gives you a rough daily mileage estimate. Screenshot it or write it down. This isn't as clean as an automatic log, but it takes 60 seconds and gives you a number you can use at tax time.</p>
         <h2>When the workarounds stop working</h2>
-
-        <p>The manual approach described above works if you have a consistent schedule and five minutes each morning to set it up. It breaks down when jobs get added mid-day, when a customer cancels and the schedule reshuffles, or when you are simply too busy on a Thursday morning to sit down and calculate drive times for every gap.</p>
-
-        <p>The other problem is maintenance. Every workaround above has to be redone every day, and for every schedule change. Miss one morning and you are back to running blind. The value of the workaround is real, but the consistency required is where most people fall off.</p>
-
+        <p>The manual approach described above works if you have a consistent schedule and five minutes each morning to set it up. It breaks down when jobs get added mid-day, when a customer cancels and the schedule reshuffles, or when you're simply too busy on a Thursday morning to sit down and calculate drive times for every drive.</p>
+        <p>The other problem is maintenance. Every workaround above has to be redone every day, and for every schedule change. Miss one morning and you're back to running blind. The workaround helps, but the consistency it needs is where most people fall off.</p>
         <h2>Alternatives at every price point</h2>
-
-        <p><strong>Google Calendar with manual drive blocks (free).</strong> What was described above. No cost, decent results if you have the discipline to set it up daily. Best for contractors with predictable, repeating routes where drive times do not change much day to day.</p>
-
-        <p><strong>Jobber ($39 to $119/month).</strong> Full field service management. Scheduling, quoting, invoicing, client management, GPS tracking, and route optimization on higher tiers. Good for contractors with a team, office staff, or a need for client-facing features like online booking. Overkill and expensive for a solo operator who just needs a better calendar.</p>
-
-        <p><strong>Housecall Pro ($49 to $129/month).</strong> Similar to Jobber. Adds dispatching, payment processing, and marketing tools. Strong for home service businesses with employees. Same problem for solo operators: you are paying for CRM, invoicing, and dispatch features you do not use.</p>
-
-        <p><strong>ServiceTitan (custom pricing, typically $150+/month).</strong> Enterprise-grade. Built for established HVAC, plumbing, and electrical companies with multiple trucks and full office support. Not designed for independent contractors at all.</p>
-
-        <p><strong>MileIQ or Everlance ($6 to $17/month).</strong> These track mileage well but do not help with scheduling. They solve the tax documentation problem but not the drive-time-in-the-calendar problem. You still need a separate calendar app.</p>
-
-        <p><strong>CalenJob ($18.99/month or $151.99/year).</strong> This is the app being built to fill the specific gap between Google Calendar and full field service platforms. It does one thing the others do not: it treats the drive between jobs as a real, visible, time-blocked event on the schedule. Details below.</p>
-
+        <p><strong>Google Calendar with manual drive blocks (free).</strong> What was described above. No cost, decent results if you have the discipline to set it up daily. Best for contractors with predictable, repeating routes where drive times don't change much day to day.</p>
+        <p><strong>Jobber (from $49 a month, or $29 billed yearly).</strong> Full field service management. Scheduling, quoting, invoicing, client management, and routing on higher plans. Good for contractors with a team, office staff, or a need for client-facing features like online booking. Overkill and expensive for a solo operator who just needs a better calendar.</p>
+        <p><strong>Housecall Pro (from $79 a month, or $59 billed yearly).</strong> Similar to Jobber. Adds dispatching, payment processing and marketing tools. Strong for home service businesses with employees. Same problem for solo operators: you're paying for CRM, invoicing and dispatch features you don't use.</p>
+        <p><strong>ServiceTitan (no public prices; contractors report about $245 to $500 per technician a month).</strong> Enterprise-grade. Built for established HVAC, plumbing and electrical companies with multiple trucks and full office support. Not designed for independent contractors at all.</p>
+        <p><strong>MileIQ or Everlance (free tiers with trip limits, paid plans for unlimited).</strong> These track mileage well but don't help with scheduling. They solve the tax documentation problem but not the drive-time-in-the-calendar problem. You still need a separate calendar app.</p>
+        <p><strong>CalenJob ($18.99 a month or $189.99 a year).</strong> CalenJob sits between Google Calendar and full field service platforms. It does one thing the others don't: it puts the drive between jobs on the schedule as a visible, time-blocked event. Details below.</p>
         <h2>What CalenJob does differently</h2>
-
-        <p><strong>Real addresses on every appointment.</strong> When you add a job, you enter a street address. The calendar knows where every stop is relative to every other one.</p>
-
-        <p><strong>Real drive time from Google Maps.</strong> CalenJob pulls actual drive time for the hour you will be making that drive. Not an average. Not a guess from memory. The real number with traffic factored in.</p>
-
+        <p><strong>An address on every appointment.</strong> When you add a job, you enter a street address. The calendar knows where every stop is relative to every other one.</p>
+        <p><strong>Drive time from Google Maps.</strong> CalenJob gets the drive time for the hour you'll be driving, using the traffic expected then, instead of an average or a guess from memory.</p>
         <p><strong>Drive time as a visible event.</strong> That drive shows up as its own block on the schedule. The space between your jobs is accounted for instead of invisible. If two jobs are too far apart to connect, you see it before the day starts.</p>
-
-        <p><strong>Leave-by notifications.</strong> The app sends a notification at the moment you need to walk out the door, calculated from real traffic conditions. Not 10 minutes before the next appointment starts.</p>
-
+        <p><strong>Leave-by notifications.</strong> The app sends a notification at the moment you need to walk out the door, based on the planned drive, rather than 10 minutes before the next appointment starts.</p>
         <p><strong>Automatic mileage estimates.</strong> Because every stop has an address and every drive has a distance, CalenJob calculates daily, weekly, monthly, and yearly mileage automatically. Export as CSV for your accountant. No second app required.</p>
+        <p>CalenJob doesn't do dispatching or card payments. It does cover the paperwork a solo operator sends: quotes customers sign from their phone, invoices, and receipts. At its core it is a calendar that treats the drive between appointments as something that exists. That's what Google Calendar is missing, and it's what CalenJob was built to fix.</p>
+        <p>For a side-by-side comparison of Google Calendar, Jobber, and Housecall Pro, see <a href="/jobber-vs-housecall-pro-vs-google-calendar.html">Jobber vs Housecall Pro vs Google Calendar: What Works in the Field</a>. For a broader look at why mainstream calendars break down for contractors, see <a href="/why-contractors-run-late.html">Your Calendar Doesn't Know Where Your Jobs Are</a>.</p>
+        
+        <div class="disclosure"><p>Written by Sam, who builds CalenJob. CalenJob is my product. Prices for every app here were checked on the dates shown in the price table.</p></div>
+    </div>
+</article>
+<div class="related"><p class="label">Keep Reading</p><div class="card"><a class="row" href="/why-contractors-run-late.html"><div class="txt"><b>Your Calendar Doesn&#x27;t Know Where Your Jobs Are. That&#x27;s the Whole Problem.</b></div><span class="chev" aria-hidden="true"></span></a><a class="row" href="/jobber-vs-housecall-pro-vs-google-calendar.html"><div class="txt"><b>Jobber vs Housecall Pro vs Google Calendar: What Works in the Field</b></div><span class="chev" aria-hidden="true"></span></a><a class="row" href="/what-is-drive-time-scheduling.html"><div class="txt"><b>What Is Drive Time Scheduling (And Why Most Calendars Don&#x27;t Do It)</b></div><span class="chev" aria-hidden="true"></span></a></div></div>
 
-        <p>CalenJob does not do dispatching or card payments. It does cover the paperwork a solo operator sends: quotes customers sign from their phone, invoices, and receipts. At its core it is a calendar that treats the drive between appointments as something that actually exists. That is the gap in Google Calendar, and it is what CalenJob was built to fix.</p>
-
-        <p><strong>Launching soon on iPhone.</strong> 7-day free trial. For a side-by-side comparison of Google Calendar, Jobber, and Housecall Pro, see <a href="/jobber-vs-housecall-pro-vs-google-calendar.html" style="color:var(--accent);text-decoration:underline;">Jobber vs Housecall Pro vs Google Calendar: What Actually Works in the Field</a>. For a broader look at why mainstream calendars break down for contractors, see <a href="/why-contractors-run-late.html" style="color:var(--accent);text-decoration:underline;">Your Calendar Doesn't Know Where Your Jobs Are</a>.</p>
-
-    </article>
-
-    <section class="cta-section" id="signup">
-        <div class="cta-inner">
-            <div class="cta-label">The Google Calendar alternative for contractors</div>
-            <h2 class="cta-heading">A calendar that knows the road</h2>
-            <p class="cta-sub">Real drive times between jobs. Departure notifications. Automatic mileage tracking. Built for people who schedule in addresses, not conference rooms.</p>
-            <div class="signup-form" id="signupForm">
-                <input type="email" id="emailInput" placeholder="you@company.com" required>
-                <button type="button" id="signupBtn" onclick="submitSignup()">Join Waitlist</button>
-            </div>
-            <div class="signup-success" id="signupSuccess">
-                &#10003; You're on the list. We will be in touch when CalenJob is ready to go.
-            </div>
-            <p class="signup-note">The first 20 signups get free beta access. No spam, no shared emails, ever.</p>
+<section class="closing" id="signup">
+    <div class="wrap">
+        <div class="card">
+            <h2>Put the drive on your calendar.</h2>
+            <p class="lead">$18.99 a month or $189.99 a year. Coming soon to iPhone. The first 20 signups get beta access.</p>
+            <form class="signup-form" id="signupForm" novalidate>
+                <label for="emailInput" class="sr-only">Email address</label>
+                <input type="email" id="emailInput" name="email" placeholder="you@yourbusiness.com" autocomplete="email" required>
+                <button class="btn" type="submit" id="signupBtn">Join the Waitlist</button>
+            </form>
+            <div class="signup-done" id="signupDone" role="status"><span class="ico" style="--i:url(/icons/check-decagram.svg)" aria-hidden="true"></span>You're on the list.</div>
+            <p class="signup-error" id="signupError">Enter a valid email address.</p>
+            <p class="small">No spam, no shared emails, ever.</p>
         </div>
-    </section>
+    </div>
+</section>
+</main>
+<footer class="site-footer">
+    <div class="wrap">
+        <a class="brand" href="/"><img src="/logo-mark-64.png" width="32" height="32" alt="">CalenJob</a>
+        <nav aria-label="Footer">
+            <a href="/#features">Features</a>
+            <a href="/industries.html">Industries</a>
+            <a href="/#pricing">Pricing</a>
+            <a href="/blog.html">Blog</a>
+            <a href="/about.html">About</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/terms/">Terms</a>
+            <a href="mailto:support@calenjob.com">Contact</a>
+        </nav>
+        <p class="copy">&copy; 2026 CalenJob LLC</p>
+    </div>
+</footer>
+<script>
+(function () {
+  var btn = document.querySelector('.menu-btn'), nav = document.getElementById('site-nav');
+  if (btn && nav) {
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }); });
+  }
+  var form = document.getElementById('signupForm');
+  if (form) {
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var input = document.getElementById('emailInput'), err = document.getElementById('signupError'), b = document.getElementById('signupBtn');
+      var email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.style.display = 'block'; input.focus(); return; }
+      err.style.display = 'none'; b.disabled = true; b.textContent = 'Joining...';
+      var done = function () { form.style.display = 'none'; document.getElementById('signupDone').style.display = 'flex'; };
+      fetch('https://script.google.com/macros/s/AKfycbxf5xzA49nGNZrs7LXZ69oy_d5Sc_dn94QiJH07Sjj_RyGTTEuQ5f7TBdrU0NHKEMggBg/exec', { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ email: email, source: 'blog-google-calendar' }).toString() }).then(done).catch(done);
+    });
+  }
 
-    <footer>
-        <div class="footer-inner">
-            <div class="footer-copy">&copy; 2026 CalenJob. All rights reserved.</div>
-            <div class="footer-links">
-                <a href="/#features">Features</a>
-                <a href="/#pricing">Pricing</a>
-                <a href="/about.html">About</a>
-                <a href="/blog.html">Blog</a>
-                <a href="/support">Contact</a>
-                <a href="/privacy">Privacy</a>
-                <a href="/terms">Terms</a>
-                <a href="/support">Support</a>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        (function() {
-            var u = 'sup' + 'port';
-            var d = 'calen' + 'job' + '.com';
-            var link = (document.getElementById('contactLink')||{});
-            link.href = 'mai' + 'lto:' + u + '@' + d;
-            link.onclick = null;
-        })();
-
-        const nav = document.getElementById('nav');
-        window.addEventListener('scroll', () => {
-            nav.classList.toggle('scrolled', window.scrollY > 20);
-        });
-
-        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxf5xzA49nGNZrs7LXZ69oy_d5Sc_dn94QiJH07Sjj_RyGTTEuQ5f7TBdrU0NHKEMggBg/exec';
-
-        function submitSignup() {
-            const input = document.getElementById('emailInput');
-            const email = input.value.trim();
-            const btn = document.getElementById('signupBtn');
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!email || !emailRegex.test(email)) {
-                input.style.borderColor = '#DC2626';
-                input.focus();
-                return;
-            }
-            btn.disabled = true;
-            btn.textContent = 'Joining..';
-            fetch(APPS_SCRIPT_URL, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: new URLSearchParams({ email: email, source: 'blog-google-calendar' }).toString()
-            })
-            .then(() => showSuccess())
-            .catch(() => showSuccess());
-        }
-
-        function showSuccess() {
-            document.getElementById('signupForm').style.display = 'none';
-            document.getElementById('signupSuccess').classList.add('show');
-        }
-
-        document.getElementById('emailInput').addEventListener('keydown', function(e) {
-            if (e.key === 'Enter') submitSignup();
-            this.style.borderColor = '#3A3A5C';
-        });
-
-        // Hamburger menu
-        const hamburger = document.getElementById('hamburger');
-        const mobileMenu = document.getElementById('mobileMenu');
-        if (hamburger && mobileMenu) {
-            hamburger.addEventListener('click', () => {
-                hamburger.classList.toggle('open');
-                mobileMenu.classList.toggle('open');
-            });
-            mobileMenu.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', () => {
-                    hamburger.classList.remove('open');
-                    mobileMenu.classList.remove('open');
-                });
-            });
-        }
-    </script>
-
+})();
+</script>
 </body>
 </html>

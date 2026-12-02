@@ -4,456 +4,188 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>How Independent Contractors Track Mileage Without a Separate App | CalenJob</title>
-    <meta name="description" content="Most contractors track mileage in one app and schedule jobs in another. The addresses are already in the schedule. Here is how to eliminate the second app entirely.">
+    <meta name="description" content="Track business mileage from your schedule instead of a GPS app: how it works, how accurate it is, the 2026 IRS rates, and what you give up.">
     <meta name="keywords" content="mileage tracking for contractors, track mileage without separate app, contractor mileage deduction, mileage from schedule, automatic mileage tracking contractors, mileage tracking without GPS, schedule based mileage">
     <link rel="canonical" href="https://calenjob.com/track-mileage-without-separate-app.html">
-
-    <link rel="icon" href="/favicon.ico?v=7" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="/calenjob-icon.svg?v=7">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=7">
+    <meta name="theme-color" content="#15803D">
+    <link rel="icon" href="/favicon.ico?v=8" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=8">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=8">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=8">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=7">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#16A34A">
-
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://calenjob.com/track-mileage-without-separate-app.html">
-    <meta property="og:title" content="How Independent Contractors Track Mileage Without a Separate App">
-    <meta property="og:description" content="The addresses are already in the schedule. Here is how to eliminate the second mileage app entirely.">
+    <meta property="og:title" content="How Independent Contractors Track Mileage Without a Separate App | CalenJob">
+    <meta property="og:description" content="Track business mileage from your schedule instead of a GPS app: how it works, how accurate it is, the 2026 IRS rates, and what you give up.">
     <meta property="og:site_name" content="CalenJob">
-
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Track Mileage Without a Separate App">
-    <meta name="twitter:description" content="Your schedule already has the addresses. Here is how to turn that into a mileage log.">
-
+    <meta property="og:image" content="https://calenjob.com/calenjob-icon-1024.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="How Independent Contractors Track Mileage Without a Separate App | CalenJob">
+    <meta name="twitter:description" content="Track business mileage from your schedule instead of a GPS app: how it works, how accurate it is, the 2026 IRS rates, and what you give up.">
+    <link rel="stylesheet" href="/site.css?v=1">
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": "How Independent Contractors Track Mileage Without a Separate App",
-      "description": "The addresses are already in the schedule. Here is how to eliminate the second mileage app entirely.",
-      "datePublished": "2026-05-12",
-      "author": { "@type": "Organization", "name": "CalenJob" },
-      "publisher": { "@type": "Organization", "name": "CalenJob" },
-      "url": "https://calenjob.com/track-mileage-without-separate-app.html",
-      "mainEntityOfPage": "https://calenjob.com/track-mileage-without-separate-app.html"
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How Independent Contractors Track Mileage Without a Separate App",
+  "description": "Track business mileage from your schedule instead of a GPS app: how it works, how accurate it is, the 2026 IRS rates, and what you give up.",
+  "datePublished": "2026-05-12",
+  "dateModified": "2026-12-02",
+  "author": {
+    "@type": "Person",
+    "name": "Sam",
+    "url": "https://calenjob.com/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "CalenJob LLC",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://calenjob.com/calenjob-icon-1024.png"
     }
+  },
+  "mainEntityOfPage": "https://calenjob.com/track-mileage-without-separate-app.html",
+  "image": "https://calenjob.com/calenjob-icon-1024.png"
+}
     </script>
-    <style>
-        :root {
-            /* ---- CalenJob app palette ---- */
-            /* Green is the only accent used for interactive elements */
-            --cta: #16A34A;
-            --cta-dark: #15803D;
-            --accent: #16A34A;
-            --accent-dark: #15803D;
-            --accent-light: #DCFCE7;
-            --accent-glow: #FAFAF9;
-            --success: #16A34A;
-            --success-light: #DCFCE7;
-
-            /* Calendar block tokens, lifted from the app */
-            --job-border: #1F3A5C;
-            --job-fill: #BFCCE0;
-            --job-title: #0F1E33;
-            --job-meta: #2D3D52;
-            --drive-border: #A84A1C;
-            --drive-fill: #F5DCC8;
-            --drive-label: #7A3514;
-            --drive-meta: #5C4F44;
-
-            /* Surfaces: white app background, warm near-white alt */
-            --surface: #FFFFFF;
-            --surface-warm: #FFFFFF;
-            --surface-cool: #FAFAF9;
-            --surface-alt: #FAFAF9;
-            --border: #E7E5E4;
-            --border-light: #F5F5F4;
-
-            /* Warm Stone greys, no cool greys anywhere */
-            --ink: #1C1917;
-            --ink-light: #44403C;
-            --ink-muted: #78716C;
-            --ink-placeholder: #A8A29E;
-
-            /* Dark mode surfaces, used for the signup band */
-            --dark-bg: #1A1A2E;
-            --dark-card: #222240;
-            --dark-header: #16162B;
-            --dark-input: #2A2A44;
-            --dark-text: #E0E0F0;
-            --dark-text-sub: #8080A0;
-            --dark-green: #4ADE80;
-
-            /* Status */
-            --copper: #D97706;
-            --copper-light: #F5DCC8;
-            --warning: #D97706;
-            --error: #DC2626;
-
-            --radius: 10px;
-            --radius-lg: 16px;
-
-            /* Cards are flat with light borders, no drop shadows */
-            --shadow-sm: none;
-            --shadow-md: none;
-            --shadow-lg: none;
-
-            /* System font stack, matching the app's use of San Francisco */
-            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
-        }
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
-        body { font-family: var(--font); color: var(--ink); background: var(--surface-warm); line-height: 1.6; overflow-x: hidden; }
-
-        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-light); transition: box-shadow 0.3s; }
-        nav.scrolled { box-shadow: var(--shadow-sm); }
-        .nav-inner { max-width: 1140px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
-        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-        .logo-icon { width: 32px; height: 32px; border-radius: 22.37%; background-image: url('/calenjob-icon.svg?v=7'); background-size: cover; flex-shrink: 0; }
-        .logo-text { font-family: var(--font); font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
-        .nav-links { display: flex; align-items: center; gap: 24px; }
-        .nav-link { font-size: 14px; color: var(--ink-light); text-decoration: none; transition: color 0.2s; }
-        .nav-link:hover { color: var(--ink); }
-        .nav-link.current { color: var(--ink); font-weight: 600; }
-        .nav-cta { display: inline-flex; align-items: center; padding: 8px 20px; background: var(--cta); color: white; border: none; border-radius: var(--radius); font-family: var(--font); font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: none; transition: background 0.2s, transform 0.15s; }
-        .nav-cta:hover { background: var(--cta-dark); transform: translateY(-1px); }
-
-        .article-header { padding: 120px 24px 0; max-width: 720px; margin: 0 auto; }
-        .article-breadcrumb { font-size: 14px; color: var(--ink-muted); margin-bottom: 24px; }
-        .article-breadcrumb a { color: var(--ink-muted); text-decoration: none; }
-        .article-breadcrumb a:hover { color: var(--ink); }
-        .article-breadcrumb-sep { opacity: 0.5; margin: 0 8px; }
-        .article-category { font-size: 12px; font-weight: 600; color: var(--copper); margin-bottom: 12px; }
-        .article-header h1 { font-family: var(--font); font-size: clamp(32px, 5vw, 46px); font-weight: 700; line-height: 1.12; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 16px; }
-        .article-meta { font-size: 14px; color: var(--ink-muted); display: flex; align-items: center; gap: 10px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
-        .article-meta-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-muted); opacity: 0.4; }
-
-        .article-body { max-width: 720px; margin: 0 auto; padding: 40px 24px 64px; }
-        .article-body p { font-size: 17px; line-height: 1.75; color: var(--ink-light); margin-bottom: 20px; }
-        .article-body .lede { font-size: 19px; line-height: 1.65; color: var(--ink); }
-        .article-body h2 { font-family: var(--font); font-size: 26px; font-weight: 700; color: var(--ink); margin: 48px 0 18px; letter-spacing: -0.02em; line-height: 1.25; }
-        .article-body strong { color: var(--ink); font-weight: 600; }
-        .article-body ul { margin: 0 0 20px 20px; font-size: 17px; line-height: 1.75; color: var(--ink-light); }
-        .article-body li { margin-bottom: 6px; }
-        .article-body a { color: var(--accent); text-decoration: underline; }
-
-        .cta-section { background: var(--dark-bg); color: var(--dark-text); text-align: center; padding: 80px 24px; }
-        .cta-inner { max-width: 560px; margin: 0 auto; }
-        .cta-label { font-size: 13px; font-weight: 500; color: var(--dark-green); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 14px; }
-        .cta-heading { font-family: var(--font); font-size: clamp(26px, 3.5vw, 36px); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: white; margin-bottom: 14px; }
-        .cta-sub { font-size: 16px; color: var(--dark-text-sub); margin-bottom: 32px; line-height: 1.6; }
-        .signup-form { max-width: 480px; margin: 0 auto; display: flex; gap: 10px; }
-        .signup-form input { flex: 1; padding: 14px 18px; border: 1px solid #3A3A5C; border-radius: var(--radius); background: var(--dark-input); color: white; font-family: var(--font); font-size: 15px; outline: none; }
-        .signup-form input::placeholder { color: var(--dark-text-sub); }
-        .signup-form input:focus { border-color: var(--dark-green); }
-        .signup-form button { padding: 14px 28px; background: var(--cta); color: white; border: none; border-radius: var(--radius); font-family: var(--font); font-size: 15px; font-weight: 500; cursor: pointer; transition: background 0.2s; white-space: nowrap; }
-        .signup-form button:hover { background: var(--cta-dark); }
-        .signup-form button:disabled { opacity: 0.6; cursor: not-allowed; }
-        .signup-note { margin-top: 16px; font-size: 13px; color: var(--dark-text-sub); }
-        .signup-success { display: none; padding: 20px; background: var(--dark-card); border: 1px solid var(--dark-green); border-radius: var(--radius); color: var(--dark-green); font-size: 15px; max-width: 480px; margin: 0 auto; }
-        .signup-success.show { display: block; }
-
-        footer { padding: 48px 24px; border-top: 1px solid var(--border-light); background: var(--surface-warm); }
-        .footer-inner { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-        .footer-copy { font-size: 14px; color: var(--ink-muted); }
-        .footer-links { display: flex; gap: 24px; }
-        .footer-links a { font-size: 14px; color: var(--ink-muted); text-decoration: none; transition: color 0.2s; }
-        .footer-links a:hover { color: var(--ink); }
-
-
-        /* HAMBURGER MENU */
-        .hamburger {
-            display: none;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 4px;
-            flex-direction: column;
-            gap: 5px;
-        }
-        .hamburger span {
-            display: block;
-            width: 22px;
-            height: 2px;
-            background: var(--ink);
-            border-radius: 1px;
-            transition: transform 0.2s, opacity 0.2s;
-        }
-        .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-        .hamburger.open span:nth-child(2) { opacity: 0; }
-        .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-        .mobile-menu {
-            display: none;
-            position: fixed;
-            top: 64px;
-            left: 0;
-            right: 0;
-            background: rgba(255,255,255,0.98);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-            padding: 24px;
-            flex-direction: column;
-            gap: 20px;
-            z-index: 99;
-            box-shadow: var(--shadow-md);
-        }
-        .mobile-menu.open { display: flex; }
-        .mobile-menu a {
-            font-size: 16px;
-            color: var(--ink-light);
-            text-decoration: none;
-            padding: 8px 0;
-            border-bottom: 1px solid var(--border-light);
-            transition: color 0.15s;
-        }
-        .mobile-menu a:last-child { border-bottom: none; }
-        .mobile-menu a:hover { color: var(--ink); }
-        .mobile-menu .mobile-cta {
-            display: inline-block;
-            text-align: center;
-            padding: 12px 24px;
-            background: var(--cta);
-            color: white;
-            border: none;
-            border-radius: var(--radius);
-            font-size: 15px;
-            font-weight: 500;
-            text-decoration: none;
-            margin-top: 4px;
-        }
-
-        @media (max-width: 768px) { .nav-links { display: none !important; } .hamburger { display: flex; }  .signup-form { flex-direction: column; } .footer-inner { flex-direction: column; gap: 16px; } .article-header { padding: 100px 24px 0; } }
-        .mobile-menu { max-height: calc(100vh - 64px); overflow-y: auto; -webkit-overflow-scrolling: touch; gap: 0; padding: 16px 24px 28px; }
-        .mobile-menu .mm-label { font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-muted); padding: 16px 0 6px; border-bottom: none; }
-        .mobile-menu a { font-size: 15px; padding: 9px 0; }
-        .mobile-menu a.mm-sub { font-size: 14px; color: var(--ink-muted); padding: 7px 0 7px 12px; }
-        .mobile-menu .mobile-cta { margin-top: 16px; }
-            .footer-links { flex-wrap: wrap; justify-content: center; row-gap: 10px; }
-    </style>
 </head>
 <body>
-
-    <nav id="nav">
-        <div class="nav-inner">
-            <a href="/" class="logo"><div class="logo-icon" aria-label="CalenJob icon"></div><span class="logo-text">CalenJob</span></a>
-            <div class="nav-links">
-                <a href="/#features" class="nav-link desktop-only">Features</a>
-                <a href="/industries.html" class="nav-link">Industries</a>
-                <a href="/about.html" class="nav-link">About</a>
-                <a href="/blog.html" class="nav-link current">Blog</a>
-                <a href="/#signup" class="nav-cta">Join the Waitlist</a>
-            </div>
-            <button class="hamburger" id="hamburger" aria-label="Menu">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
-
-    <div class="mobile-menu" id="mobileMenu">
-        <a href="/">Home</a>
-        <a href="/#features">Features</a>
-        <a href="/#pricing">Pricing</a>
-        <a href="/about.html">About</a>
-        <div class="mm-label">Industries</div>
-        <a href="/industries.html" class="mm-sub">All industries</a>
-        <a href="/plumbing-scheduling-software.html" class="mm-sub">Plumbing</a>
-        <a href="/hvac-scheduling-software.html" class="mm-sub">HVAC</a>
-        <a href="/electrician-scheduling-software.html" class="mm-sub">Electrical</a>
-        <a href="/pest-control-scheduling-software.html" class="mm-sub">Pest Control</a>
-        <a href="/mobile-grooming-scheduling-software.html" class="mm-sub">Mobile Grooming</a>
-        <a href="/window-cleaning-scheduling-software.html" class="mm-sub">Window Cleaning</a>
-        <div class="mm-label">Articles</div>
-        <a href="/blog.html" class="mm-sub">All articles</a>
-        <a href="/quoteiq-vs-calenjob.html" class="mm-sub">QuoteIQ vs CalenJob: The Cheaper Way to Get Quotes and Route Optimization</a>
-        <a href="/who-should-use-calenjob.html" class="mm-sub">Who Should Use CalenJob, and Who Should Pick Jobber or Housecall Pro Instead</a>
-        <a href="/jobber-vs-servicetitan-vs-calenjob.html" class="mm-sub">Jobber vs ServiceTitan vs CalenJob: 12 Features Compared for Solo Contractors</a>
-        <a href="/contractor-hourly-rate-drive-time.html" class="mm-sub">The Hourly Rate Mistake That Costs Contractors $30,000 a Year</a>
-        <a href="/how-to-start-roofing-business-2026.html" class="mm-sub">How to Start a Roofing Business in 2026: Costs, Licensing, and Real Profit Numbers</a>
-        <a href="/5-apps-every-solo-contractor-needs.html" class="mm-sub">The 5 Apps Every Solo Contractor Should Have on Their Phone (And Nothing Else)</a>
-        <a href="/how-to-start-hvac-business-2026.html" class="mm-sub">How to Start an HVAC Business in 2026 as a Solo Technician</a>
-        <a href="/best-apps-pest-control-business-2026.html" class="mm-sub">Best Apps for Running a Solo Pest Control Business in 2026</a>
-        <a href="/group-service-calls-by-area.html" class="mm-sub">How to Group Service Calls by Area to Save Hours Every Week</a>
-        <a href="/how-to-start-a-plumbing-business-2026.html" class="mm-sub">How to Start a Plumbing Business in 2026: The Solo Operator's Guide</a>
-        <a href="/kickserv-service-fusion-fieldedge-workiz-vs-calenjob.html" class="mm-sub">Kickserv vs Service Fusion vs FieldEdge vs Workiz: How They Compare to CalenJob</a>
-        <a href="/jobber-vs-gorilladesk-vs-calenjob.html" class="mm-sub">Jobber vs GorillaDesk vs CalenJob: Which One Fits a Growing Contractor?</a>
-        <a href="/track-mileage-without-separate-app.html" class="mm-sub">How Independent Contractors Track Mileage Without a Separate App</a>
-        <a href="/what-is-drive-time-scheduling.html" class="mm-sub">What Is Drive Time Scheduling (And Why Most Calendars Don't Do It)</a>
-        <a href="/jobber-pricing-2026.html" class="mm-sub">How Much Does Jobber Cost in 2026? (Full Pricing Breakdown)</a>
-        <a href="/best-apps-contractors-drive-between-jobs.html" class="mm-sub">Best Apps for Contractors Who Drive Between Jobs</a>
-        <a href="/jobber-vs-housecall-pro-vs-google-calendar.html" class="mm-sub">Jobber vs Housecall Pro vs Google Calendar: What Actually Works in the Field</a>
-        <a href="/google-calendar-service-calls.html" class="mm-sub">Why Google Calendar Doesn't Work for Service Calls (And What to Do About It)</a>
-        <a href="/why-contractors-run-late.html" class="mm-sub">Your Calendar Doesn't Know Where Your Jobs Are. That's the Whole Problem.</a>
-        <a href="/#signup" class="mobile-cta">Join the Waitlist</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/" aria-label="CalenJob home"><img src="/logo-mark-64.png" width="32" height="32" alt="">CalenJob</a>
+        <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><i></i></button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+            <a class="nav-link" href="/#features">Features</a>
+            <a class="nav-link" href="/industries.html">Industries</a>
+            <a class="nav-link" href="/#pricing">Pricing</a>
+            <a class="nav-link" href="/blog.html" aria-current="page">Blog</a>
+            <a class="nav-link" href="/about.html">About</a>
+            <a class="btn" href="#signup">Join the Waitlist</a>
+        </nav>
     </div>
+</header>
+<main id="main">
 
-    <div class="article-header">
-        <div class="article-breadcrumb">
-            <a href="/">Home</a><span class="article-breadcrumb-sep">/</span>
-            <a href="/blog.html">Blog</a><span class="article-breadcrumb-sep">/</span>
-            <span>Mileage Without a Separate App</span>
-        </div>
-        <div class="article-category">Mileage and Tax</div>
-        <h1>How Independent Contractors Track Mileage Without a Separate App</h1>
-        <div class="article-meta">
-            <span>May 12, 2026</span>
-            <span class="article-meta-dot"></span>
-            <span>8 min read</span>
-        </div>
-    </div>
-
-    <article class="article-body">
-
-        <p class="lede">Every independent contractor who drives between jobs has the same problem at the end of the year: documenting mileage for tax deductions. The IRS allows a deduction for every business mile driven, and for a contractor running four or five stops a day, the annual total can easily reach 15,000 to 25,000 miles. At the 2025 standard mileage rate of 70 cents per mile, that represents $10,500 to $17,500 in deductible expenses. It is real money, and most contractors either track it poorly or do not track it at all.</p>
-
-        <p>The standard solution is a dedicated mileage tracking app that runs alongside the calendar. But there is a simpler approach that is starting to emerge: tracking mileage directly from the schedule itself, since the schedule already contains all the addresses needed to calculate the distances.</p>
-
+<article class="article">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/blog.html">Blog</a><span class="sep">/</span><span>Money and Mileage</span></nav>
+    <p class="kicker">Money and Mileage</p>
+    <h1>How Independent Contractors Track Mileage Without a Separate App</h1>
+    <p class="meta"><span>Published May 12, 2026</span><span>Last checked December 2, 2026</span><span>9 min read</span></p>
+    <div class="prose">
+        <p class="lede">Every independent contractor who drives between jobs has the same problem at the end of the year: documenting mileage for tax deductions. Business miles are deductible, and for a contractor running four or five stops a day the total adds up fast. For example, 20,000 business miles at 72.5 cents is a $14,500 deduction; the IRS rate for 2026 is 72.5 cents a mile for January through June and 76 cents from July 1 (see the <a href="https://www.irs.gov/tax-professionals/standard-mileage-rates">IRS standard mileage rates</a>). Most contractors either track it poorly or don't track it at all.</p>
+        <p>The standard solution is a dedicated mileage tracking app that runs alongside the calendar. But there's a simpler approach that's starting to emerge: tracking mileage directly from the schedule itself, since the schedule already contains all the addresses needed to calculate the distances.</p>
         <h2>How most contractors track mileage today</h2>
-
-        <p>The current landscape breaks down into a few categories, and none of them are ideal.</p>
-
-        <p><strong>GPS-based mileage apps</strong> like <a href="https://mileiq.com" target="_blank" rel="noopener">MileIQ</a> ($8.99/month), <a href="https://www.everlance.com" target="_blank" rel="noopener">Everlance</a> (free for 30 trips, $8.99/month unlimited), and <a href="https://www.stride.com" target="_blank" rel="noopener">Stride</a> (free) are the most popular approach. They run in the background on your phone, detect when you start and stop driving, and log each trip with a start point, end point, and distance. At the end of the day (or week, or month), you classify each trip as business or personal, and the app generates a report you can hand to your accountant.</p>
-
+        <p>The options break down into a few categories, and none of them are ideal.</p>
+        <p><strong>GPS-based mileage apps</strong> like <a href="https://mileiq.com">MileIQ</a> (free for up to 40 drives a month, paid for unlimited), <a href="https://www.everlance.com">Everlance</a> (free for 30 trips a month, paid plans for more) and <a href="https://www.stride.com">Stride</a> (free) are the most popular approach. They run in the background on your phone, detect when you start and stop driving, and log each trip with a start point, end point and distance. At the end of the day (or week, or month), you classify each trip as business or personal, and the app generates a report you can hand to your accountant.</p>
         <p>These apps work well at what they do. The accuracy is generally good, the reports are clean, and the automation saves significant time compared to manual logging. But they come with tradeoffs that are easy to overlook.</p>
-
-        <p>The biggest tradeoff is that they are a completely separate system from your schedule. You plan your day in Google Calendar or a paper planner, then you track the driving separately in MileIQ or Everlance. Both apps describe the same workday, but they never connect. The calendar knows what jobs you have and when, but it does not know the distances. The mileage app knows the distances, but it does not know anything about your schedule. You are maintaining two parallel records of the same day.</p>
-
-        <p>The second tradeoff is battery consumption. GPS-based tracking runs continuously in the background, and on older phones or during long days, the battery impact is noticeable. Some contractors report losing 15 to 25 percent of their battery to mileage tracking alone, which is a real concern for someone who relies on their phone for navigation, customer communication, and scheduling throughout the day.</p>
-
+        <p>The biggest tradeoff is that they're a completely separate system from your schedule. You plan your day in Google Calendar or a paper planner, then you track the driving separately in MileIQ or Everlance. Both apps describe the same workday, but they never connect. The calendar knows what jobs you have and when, but it doesn't know the distances. The mileage app knows the distances, but it doesn't know anything about your schedule. You're maintaining two parallel records of the same day.</p>
+        <p>The second tradeoff is battery consumption. GPS-based tracking runs continuously in the background, and on older phones or during long days, the battery impact is noticeable. That matters for someone who relies on their phone for navigation, customer communication, and scheduling throughout the day.</p>
         <p>The third tradeoff is the classification step. Most GPS mileage apps track every drive, not just business drives. That means personal trips to the grocery store, drives to pick up kids from school, and weekend errands all get logged and need to be manually classified. For a contractor who drives frequently for both work and personal reasons, the daily classification task can feel like its own chore.</p>
-
-        <p><strong>Spreadsheets and paper logs</strong> are still surprisingly common. A contractor writes down the odometer reading at the start and end of each day, or at each stop, and enters the numbers into a spreadsheet weekly or monthly. This is accurate when done consistently but breaks down when it is not, which is most of the time. The IRS requires records that include the date, destination, business purpose, and miles driven for each trip. A spreadsheet that says "Tuesday: 87 miles" without destination details may not survive an audit.</p>
-
-        <p><strong>Doing nothing and estimating at tax time</strong> is the most common approach in practice, even though it is the worst. A contractor guesses their annual mileage based on how much they drove in a typical week, multiplies by 50 weeks, and puts a number on the tax return. The IRS has made it clear that estimates without contemporaneous records are not acceptable documentation, and contractors who get audited with nothing but a round number on their return face the real possibility of losing the deduction entirely.</p>
-
+        <p><strong>Spreadsheets and paper logs</strong> are still surprisingly common. A contractor writes down the odometer reading at the start and end of each day, or at each stop, and enters the numbers into a spreadsheet weekly or monthly. This is accurate when done consistently but breaks down when it isn't, which is most of the time. The IRS expects records that show the date, destination, business purpose and miles for each trip (see <a href="https://www.irs.gov/publications/p463">IRS Publication 463</a>). A spreadsheet that says "Tuesday: 87 miles" without destination details may not survive an audit.</p>
+        <p><strong>Doing nothing and estimating at tax time</strong> is the most common approach in practice, even though it's the worst. A contractor guesses their annual mileage based on how much they drove in a typical week, multiplies by 50 weeks, and puts a number on the tax return. The IRS has made it clear that estimates without contemporaneous records aren't acceptable documentation, and contractors who get audited with nothing but a round number on their return risk losing the deduction entirely.</p>
         <h2>The redundancy problem</h2>
-
         <p>The fundamental issue with running a separate mileage tracking app is that the information it collects already exists somewhere else. If you scheduled four jobs today with addresses in your calendar, the mileage between those stops is a knowable number. The route from 2469 S Broadway to 1773 S Huron St in Denver is approximately 1.3 miles. The route from there to 975 Lincoln St is approximately 4.4 miles. A mapping API can calculate these distances instantly.</p>
-
-        <p>The schedule already has the addresses. The mapping service already has the distances. The only reason a separate mileage app exists is that the scheduling app and the mapping service were never connected. It is a gap in the tool chain, not a gap in available data.</p>
-
-        <p>This redundancy has a real cost beyond the subscription fee for the mileage app. It means the contractor is managing two systems that should be one. When a job gets rescheduled, the calendar updates but the mileage app has no idea. When a new stop gets added mid-day, the mileage app picks it up via GPS, but the calendar may not reflect it. The two systems drift apart throughout the day, and reconciling them (if it happens at all) is manual work that adds up across weeks and months.</p>
-
+        <p>The schedule already has the addresses. The mapping service already has the distances. The only reason a separate mileage app exists is that the scheduling app and the mapping service were never connected. The data was always there; the tools were never connected.</p>
+        <p>This redundancy has a cost beyond the subscription fee for the mileage app. It means the contractor is managing two systems that should be one. When a job gets rescheduled, the calendar updates but the mileage app has no idea. When a new stop gets added mid-day, the mileage app picks it up via GPS, but the calendar may not reflect it. The two systems drift apart throughout the day, and reconciling them (if it happens at all) is manual work that adds up across weeks and months.</p>
         <h2>What schedule-based mileage tracking looks like</h2>
-
-        <p>The alternative to GPS-based tracking is calculating mileage directly from the schedule. If every appointment in the calendar has a real street address, and the app knows the order of those appointments, the total daily mileage can be computed by summing the distances between consecutive stops using a mapping API.</p>
-
-        <p>Here is how that works in practice. A plumber schedules four jobs for Tuesday:</p>
-
+        <p>The alternative to GPS-based tracking is calculating mileage directly from the schedule. If every appointment in the calendar has a street address, and the app knows the order of those appointments, the total daily mileage can be computed by summing the distances between consecutive stops using a mapping API.</p>
+        <p>Here's how that works in practice. A plumber schedules four jobs for Tuesday:</p>
         <ul>
-            <li>8:00 AM at 2469 S Broadway, Denver</li>
-            <li>11:15 AM at 1773 S Huron St, Denver</li>
-            <li>1:30 PM at 975 Lincoln St, Denver</li>
-            <li>3:15 PM at 5708 E Colfax Ave, Denver</li>
+        <li>8:00 AM at 2469 S Broadway, Denver</li>
+        <li>11:15 AM at 1773 S Huron St, Denver</li>
+        <li>1:30 PM at 975 Lincoln St, Denver</li>
+        <li>3:15 PM at 5708 E Colfax Ave, Denver</li>
         </ul>
-
         <p>The distances between consecutive stops (calculated via Google Maps) are approximately 1.3 miles, 4.4 miles, and 4.1 miles. The total estimated driving mileage for the day is 9.8 miles between job sites. If the plumber starts the day from home and returns home at the end, those two additional legs can be added if the home address is configured in the app.</p>
-
-        <p>This calculation happens automatically the moment the schedule is created. There is nothing to turn on, no GPS to run in the background, and no trips to classify at the end of the day. The mileage is a natural byproduct of having addresses on the calendar, and it updates automatically whenever a job is added, removed, or rescheduled.</p>
-
+        <p>This calculation happens automatically the moment the schedule is created. There's nothing to turn on, no GPS to run in the background, and no trips to classify at the end of the day. The mileage is a natural byproduct of having addresses on the calendar, and it updates automatically whenever a job is added, removed, or rescheduled.</p>
         <h2>Accuracy: GPS tracking versus schedule-based estimates</h2>
-
-        <p>GPS tracking measures the actual route driven, including detours, wrong turns, stops for fuel, and any deviation from the optimal path. Schedule-based tracking estimates the distance based on the standard route between two addresses as reported by the mapping service. These are not the same number, and it is important to understand the difference.</p>
-
-        <p>In practice, the difference for most contractors on most days is small. A mapping API returns the distance for the most likely driving route between two addresses, which is almost always the route the contractor actually takes. Detours and fuel stops add some additional mileage, but for a contractor driving between fixed job site addresses, the variance between the GPS-measured distance and the API-estimated distance is typically in the range of 3 to 8 percent.</p>
-
-        <p>The IRS does not require odometer-level precision for mileage deductions. It requires a contemporaneous record that includes the date, the destination, the business purpose, and the miles driven. A schedule-based mileage log that shows "Tuesday, April 20: 2469 S Broadway to 1773 S Huron St, 1.3 miles, faucet repair" meets all four requirements and is generated automatically from the schedule without any manual input.</p>
-
-        <p>That said, schedule-based tracking is an estimate, and it should be labeled as one. Any schedule-based mileage tool should include a clear disclaimer that the numbers are estimates based on mapping data and that contractors should verify with odometer readings for complete accuracy. The estimate is a strong starting point and a dramatically better record than no tracking at all, but it is not a replacement for odometer verification in high-scrutiny situations.</p>
-
+        <p>GPS tracking measures the actual route driven, including detours, wrong turns, stops for fuel, and any deviation from the optimal path. Schedule-based tracking estimates the distance based on the standard route between two addresses as reported by the mapping service. These aren't the same number, and it's important to understand the difference.</p>
+        <p>In practice, the difference for most contractors on most days is small. A mapping API returns the distance for the most likely driving route between two addresses, which is almost always the route the contractor takes. Detours and fuel stops add some additional mileage, but for a contractor driving between fixed job site addresses, the variance between the GPS-measured distance and the API-estimated distance is usually small.</p>
+        <p>The IRS doesn't require odometer-level precision for mileage deductions. It requires a contemporaneous record that includes the date, the destination, the business purpose, and the miles driven. A schedule-based mileage log that shows "Tuesday, April 20: 2469 S Broadway to 1773 S Huron St, 1.3 miles, faucet repair" covers all four items and is generated automatically from the schedule without any manual input.</p>
+        <p>That said, schedule-based tracking is an estimate, and it should be labeled as one. Any schedule-based mileage tool should include a clear disclaimer that the numbers are estimates based on mapping data and that contractors should verify with odometer readings for complete accuracy. The estimate is a strong starting point and a dramatically better record than no tracking at all, but it isn't a replacement for odometer verification in high-scrutiny situations.</p>
         <h2>The battery and privacy advantages</h2>
-
-        <p>Because schedule-based mileage tracking does not use GPS, it has zero impact on battery life. The distance calculation happens server-side (or via a single API call when the schedule is created), not through continuous background location monitoring. For a contractor who already struggles with phone battery during long field days, this is a meaningful practical difference.</p>
-
-        <p>Privacy is the other advantage. GPS-based mileage apps know everywhere you go, including personal trips, stops at sensitive locations, and your home address. They run continuously and collect location data 24 hours a day unless manually paused. Schedule-based tracking only knows the addresses you entered into your calendar for scheduled jobs. It has no awareness of where you go outside of work hours, because it is not tracking your location. It is calculating distances between addresses you provided.</p>
-
-        <p>For contractors who are uncomfortable with continuous location tracking (and many are, particularly solo operators who use the same phone for work and personal life), schedule-based mileage tracking provides the documentation they need without the surveillance they do not want.</p>
-
+        <p>Because schedule-based mileage tracking doesn't use GPS, it has zero impact on battery life. The distance calculation happens server-side (or via a single API call when the schedule is created), not through continuous background location monitoring. For a contractor who already struggles with phone battery during long field days, this is a meaningful practical difference.</p>
+        <p>Privacy is the other advantage. GPS-based mileage apps know everywhere you go, including personal trips, stops at sensitive locations, and your home address. They run continuously and collect location data 24 hours a day unless manually paused. Schedule-based tracking only knows the addresses you entered into your calendar for scheduled jobs. It has no awareness of where you go outside of work hours, because it isn't tracking your location. It's calculating distances between addresses you provided.</p>
+        <p>For contractors who are uncomfortable with continuous location tracking (and many are, particularly solo operators who use the same phone for work and personal life), schedule-based mileage tracking provides the documentation they need without the surveillance they don't want.</p>
         <h2>What you lose without GPS tracking</h2>
-
-        <p>The honest tradeoff is that schedule-based tracking does not capture unscheduled drives. A trip to the supply house mid-day, a detour to pick up a part, or a drive to meet a potential customer for a quote are all real business miles that would appear in a GPS log but would not appear in a schedule-based estimate unless the contractor adds those stops to the calendar.</p>
-
-        <p>For contractors whose days follow the schedule closely (most of the stops are pre-scheduled job sites with known addresses), the gap is small. For contractors who make frequent unplanned stops throughout the day, GPS tracking may capture more total miles. The question is whether the additional captured miles justify the cost, battery drain, and classification effort of running a separate app.</p>
-
+        <p>The tradeoff is that schedule-based tracking doesn't capture unscheduled drives. A trip to the supply house mid-day, a detour to pick up a part, or a drive to meet a potential customer for a quote are all business miles that would appear in a GPS log but wouldn't appear in a schedule-based estimate unless the contractor adds those stops to the calendar.</p>
+        <p>For contractors whose days follow the schedule closely (most of the stops are pre-scheduled job sites with known addresses), the difference is small. For contractors who make frequent unplanned stops throughout the day, GPS tracking may capture more total miles. The question is whether the additional captured miles justify the cost, battery drain, and classification effort of running a separate app.</p>
         <p>A practical middle ground is to use schedule-based tracking as the primary mileage log and manually add unscheduled business stops to the calendar as they happen. This captures the vast majority of business miles without the overhead of continuous GPS tracking, and it keeps all mileage data in one place alongside the schedule.</p>
-
         <h2>How CalenJob handles mileage</h2>
-
         <p>CalenJob uses the schedule-based approach described above. Every job on the calendar includes a street address, and the app calculates the distance between consecutive stops using Google Maps. That distance is associated with the drive block that appears between jobs on the schedule, so the mileage data is visible throughout the day rather than buried in a separate app.</p>
-
         <p>Running totals are available by day, week, month, and year. The data can be exported as a CSV file that includes the date, the origin address, the destination address, the distance, and the job associated with each drive. This format is designed to be handed directly to an accountant or bookkeeper without additional formatting.</p>
-
-        <p>CalenJob does not use GPS tracking, does not run in the background, and does not track personal trips. The mileage data comes entirely from the schedule, which means there is nothing to classify, no battery drain from location services, and no mileage app running alongside the calendar. The schedule and the mileage log are the same thing.</p>
-
-        <p>It is worth noting that CalenJob labels its mileage figures as estimates based on mapping data, not as GPS-verified measurements. For most contractors, the estimate is more than sufficient for tax documentation, and it is infinitely better than the "guess a number at tax time" approach that many independent contractors default to. For contractors who want odometer-level precision, the CSV export can be cross-referenced with actual odometer readings at the start and end of each day.</p>
-
-        <p>For more on how CalenJob approaches scheduling differently from mainstream calendars, see <a href="/what-is-drive-time-scheduling.html">What Is Drive Time Scheduling</a>. For a comparison of the full tool landscape available to contractors who drive between jobs, see <a href="/best-apps-contractors-drive-between-jobs.html">Best Apps for Contractors Who Drive Between Jobs</a>.</p>
-
+        <p>CalenJob doesn't use GPS tracking, doesn't run in the background, and doesn't track personal trips. The mileage data comes entirely from the schedule, which means there's nothing to classify, no battery drain from location services, and no mileage app running alongside the calendar. The schedule and the mileage log are the same thing.</p>
+        <p>CalenJob's mileage figures are estimates based on mapping data, not as GPS-verified measurements. For most contractors, the estimate is more than sufficient for tax documentation, and they're far better than the "guess a number at tax time" approach that many independent contractors default to. For contractors who want odometer-level precision, the CSV export can be cross-referenced with actual odometer readings at the start and end of each day.</p>
+        <p>For more on how CalenJob approaches scheduling differently from mainstream calendars, see <a href="/what-is-drive-time-scheduling.html">What Is Drive Time Scheduling</a>. For a comparison of the tools available to contractors who drive between jobs, see <a href="/best-apps-contractors-drive-between-jobs.html">Best Apps for Contractors Who Drive Between Jobs</a>.</p>
         <h2>The bottom line</h2>
-
-        <p>Mileage tracking does not need to be a separate workflow. The addresses are already in the schedule, the distances are available from mapping APIs, and the math to sum them is trivial. Running a separate GPS-based mileage app on top of a calendar app is a workaround for a connection that should have existed from the start.</p>
-
+        <p>Mileage tracking doesn't need to be a separate workflow. The addresses are already in the schedule, the distances are available from mapping APIs, and the math to sum them is trivial. Running a separate GPS-based mileage app on top of a calendar app is a workaround for a connection that should have existed from the start.</p>
         <p>GPS-based trackers like MileIQ and Everlance are good products that serve their purpose well. But for a contractor whose stops are pre-scheduled at known addresses, the overhead of running a second app, classifying trips, draining battery, and maintaining two parallel records of the same workday is unnecessary. The simpler approach is a calendar that already knows the distances because it already knows the addresses.</p>
+        <p>That's what schedule-based mileage tracking does, and it's one of the core functions built into CalenJob.</p>
+        <p class="rules-note">Rules vary by state and change often. Check with your state licensing board, your insurance agent and a tax professional before you act on anything here.</p>
+        <div class="disclosure"><p>Written by Sam, who builds CalenJob.</p></div>
+    </div>
+</article>
+<div class="related"><p class="label">Keep Reading</p><div class="card"><a class="row" href="/contractor-hourly-rate-drive-time.html"><div class="txt"><b>The Hourly Rate Mistake That Costs Contractors $30,000 a Year</b></div><span class="chev" aria-hidden="true"></span></a><a class="row" href="/5-apps-every-solo-contractor-needs.html"><div class="txt"><b>The 5 Apps Every Solo Contractor Should Have on Their Phone (And Nothing Else)</b></div><span class="chev" aria-hidden="true"></span></a><a class="row" href="/what-is-drive-time-scheduling.html"><div class="txt"><b>What Is Drive Time Scheduling (And Why Most Calendars Don&#x27;t Do It)</b></div><span class="chev" aria-hidden="true"></span></a></div></div>
 
-        <p>That is what schedule-based mileage tracking does, and it is one of the core functions built into CalenJob.</p>
-
-        <p><strong>CalenJob is launching soon on iPhone.</strong> $18.99/month or $151.99/year, with a 7-day free trial. See the <a href="/#features">full feature breakdown</a>.</p>
-
-    </article>
-
-    <section class="cta-section" id="signup">
-        <div class="cta-inner">
-            <div class="cta-label">Mileage from the schedule, not from GPS</div>
-            <h2 class="cta-heading">One app for scheduling and mileage</h2>
-            <p class="cta-sub">Every job has an address. Every drive has a distance. CalenJob calculates mileage automatically from the schedule, with no GPS, no battery drain, and no second app to manage.</p>
-            <div class="signup-form" id="signupForm">
-                <input type="email" id="emailInput" placeholder="you@company.com" required>
-                <button type="button" id="signupBtn" onclick="submitSignup()">Join Waitlist</button>
-            </div>
-            <div class="signup-success" id="signupSuccess">&#10003; You're on the list. We will be in touch when CalenJob is ready to go.</div>
-            <p class="signup-note">The first 20 signups get free beta access. No spam, no shared emails, ever.</p>
+<section class="closing" id="signup">
+    <div class="wrap">
+        <div class="card">
+            <h2>Put the drive on your calendar.</h2>
+            <p class="lead">$18.99 a month or $189.99 a year. Coming soon to iPhone. The first 20 signups get beta access.</p>
+            <form class="signup-form" id="signupForm" novalidate>
+                <label for="emailInput" class="sr-only">Email address</label>
+                <input type="email" id="emailInput" name="email" placeholder="you@yourbusiness.com" autocomplete="email" required>
+                <button class="btn" type="submit" id="signupBtn">Join the Waitlist</button>
+            </form>
+            <div class="signup-done" id="signupDone" role="status"><span class="ico" style="--i:url(/icons/check-decagram.svg)" aria-hidden="true"></span>You're on the list.</div>
+            <p class="signup-error" id="signupError">Enter a valid email address.</p>
+            <p class="small">No spam, no shared emails, ever.</p>
         </div>
-    </section>
+    </div>
+</section>
+</main>
+<footer class="site-footer">
+    <div class="wrap">
+        <a class="brand" href="/"><img src="/logo-mark-64.png" width="32" height="32" alt="">CalenJob</a>
+        <nav aria-label="Footer">
+            <a href="/#features">Features</a>
+            <a href="/industries.html">Industries</a>
+            <a href="/#pricing">Pricing</a>
+            <a href="/blog.html">Blog</a>
+            <a href="/about.html">About</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/terms/">Terms</a>
+            <a href="mailto:support@calenjob.com">Contact</a>
+        </nav>
+        <p class="copy">&copy; 2026 CalenJob LLC</p>
+    </div>
+</footer>
+<script>
+(function () {
+  var btn = document.querySelector('.menu-btn'), nav = document.getElementById('site-nav');
+  if (btn && nav) {
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }); });
+  }
+  var form = document.getElementById('signupForm');
+  if (form) {
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var input = document.getElementById('emailInput'), err = document.getElementById('signupError'), b = document.getElementById('signupBtn');
+      var email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.style.display = 'block'; input.focus(); return; }
+      err.style.display = 'none'; b.disabled = true; b.textContent = 'Joining...';
+      var done = function () { form.style.display = 'none'; document.getElementById('signupDone').style.display = 'flex'; };
+      fetch('https://script.google.com/macros/s/AKfycbxf5xzA49nGNZrs7LXZ69oy_d5Sc_dn94QiJH07Sjj_RyGTTEuQ5f7TBdrU0NHKEMggBg/exec', { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ email: email, source: 'blog-mileage-no-app' }).toString() }).then(done).catch(done);
+    });
+  }
 
-    <footer>
-        <div class="footer-inner">
-            <div class="footer-copy">&copy; 2026 CalenJob. All rights reserved.</div>
-            <div class="footer-links">
-                <a href="/#features">Features</a>
-                <a href="/#pricing">Pricing</a>
-                <a href="/about.html">About</a>
-                <a href="/blog.html">Blog</a>
-                <a href="/support">Contact</a>
-                <a href="/privacy">Privacy</a>
-                <a href="/terms">Terms</a>
-                <a href="/support">Support</a>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        (function(){var u='sup'+'port';var d='calen'+'job'+'.com';var l=(document.getElementById('contactLink')||{});l.href='mai'+'lto:'+u+'@'+d;l.onclick=null;})();
-        const nav=document.getElementById('nav');window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>20);});
-        const APPS_SCRIPT_URL='https://script.google.com/macros/s/AKfycbxf5xzA49nGNZrs7LXZ69oy_d5Sc_dn94QiJH07Sjj_RyGTTEuQ5f7TBdrU0NHKEMggBg/exec';
-        function submitSignup(){const i=document.getElementById('emailInput');const e=i.value.trim();const b=document.getElementById('signupBtn');if(!e||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){i.style.borderColor='#DC2626';i.focus();return;}b.disabled=true;b.textContent='Joining..';fetch(APPS_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({email:e,source:'blog-mileage-no-app'}).toString()}).then(()=>showSuccess()).catch(()=>showSuccess());}
-        function showSuccess(){document.getElementById('signupForm').style.display='none';document.getElementById('signupSuccess').classList.add('show');}
-        document.getElementById('emailInput').addEventListener('keydown',function(e){if(e.key==='Enter')submitSignup();this.style.borderColor='#3A3A5C';});
-
-        // Hamburger menu
-        const hamburger = document.getElementById('hamburger');
-        const mobileMenu = document.getElementById('mobileMenu');
-        if (hamburger && mobileMenu) {
-            hamburger.addEventListener('click', () => {
-                hamburger.classList.toggle('open');
-                mobileMenu.classList.toggle('open');
-            });
-            mobileMenu.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', () => {
-                    hamburger.classList.remove('open');
-                    mobileMenu.classList.remove('open');
-                });
-            });
-        }
-    </script>
-
+})();
+</script>
 </body>
 </html>
