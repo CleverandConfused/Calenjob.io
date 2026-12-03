@@ -264,3 +264,25 @@ button.chip.on { border-color: var(--navy); background: var(--navy-tint); }
 button.chip:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 table.compare td .when { display: block; font-size: 13px; line-height: 18px; font-weight: 400; color: var(--sub); margin-top: 2px; }
 .prose .disclosure { margin: 20px 0 0; }
+/* ---------- Centered home hero ---------- */
+.hero.hero-center .wrap { display: block; text-align: center; }
+.hero-center h1 { max-width: 15em; margin: 0 auto; }
+.hero-center p.lead { margin: 16px auto 8px; max-width: 36em; }
+.hero-center .app-note { margin: 0 auto 24px; font-size: 15px; line-height: 22px; color: var(--sub); }
+.hero-center .actions { justify-content: center; }
+.app-badge { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px; padding: 6px 14px; border-radius: 999px;
+  background: var(--navy-tint); color: var(--navy); font-size: 15px; line-height: 20px; font-weight: 700; }
+.app-badge span { font-weight: 400; color: var(--sub); }
+.app-badge span::before { content: ""; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: currentColor; margin: 0 8px 3px 0; vertical-align: middle; }
+.phones { display: flex; justify-content: center; align-items: flex-start; gap: 24px; margin: 36px auto 0; max-width: 640px; }
+.phones .device { flex: 1 1 0; max-width: 300px; }
+.phones .device:nth-child(2) { margin-top: 40px; }
+.phones-sm { max-width: 520px; margin-top: 24px; }
+.phones-sm .device:nth-child(2) { margin-top: 0; }
+@media (max-width: 700px) {
+  .app-badge { font-size: 13px; line-height: 18px; }
+  .phones { gap: 12px; margin-top: 28px; }
+  .phones .device { border-radius: 22px; }
+  .phones .device:nth-child(2) { margin-top: 24px; }
+  .phones-sm .device:nth-child(2) { margin-top: 0; }
+}
