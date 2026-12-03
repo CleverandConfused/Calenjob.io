@@ -51,6 +51,22 @@
   .done p { color: var(--sub); margin: 4px 0; line-height: 1.45; }
   .contact { font-size: 15px; color: var(--sub); line-height: 1.6; }
   .contact a { color: var(--navy); font-weight: 600; text-decoration: none; }
+  .alt { display: flex; justify-content: center; gap: 22px; margin: 2px 0 16px; }
+  .alt .link-btn { font-size: 15px; padding: 10px 4px; }
+  .alt .quiet { color: var(--sub); }
+  textarea { width: 100%; min-height: 96px; font: inherit; font-size: 17px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 10px; color: var(--ink); background: #fff; resize: vertical; }
+  textarea:focus { outline: none; border-color: var(--navy); }
+  .card p.lead { font-size: 14px; color: var(--sub); line-height: 1.45; margin: -4px 0 12px; }
+  .row2 { display: flex; gap: 10px; margin-top: 12px; }
+  .row2 button { flex: 1; font-size: 16px; font-weight: 700; border-radius: 12px; padding: 13px; cursor: pointer; }
+  .btn-navy { color: #fff; background: var(--navy); border: 0; }
+  .btn-red { color: #fff; background: #B91C1C; border: 0; }
+  .btn-plain { color: var(--navy); background: #fff; border: 1.5px solid var(--navy); }
+  .row2 button:disabled { opacity: .55; cursor: default; }
+  .note { border-left: 4px solid var(--navy); }
+  .note h2 { margin-bottom: 4px; }
+  .note p { font-size: 14px; color: var(--sub); line-height: 1.45; margin: 4px 0 0; }
+  .note .said { color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
   footer { text-align: center; color: #A8A29E; font-size: 12px; margin-top: 18px; line-height: 1.5; }
   .spinner { width: 34px; height: 34px; border: 3px solid var(--line); border-top-color: var(--navy); border-radius: 50%; margin: 60px auto; animation: spin 0.8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
@@ -69,6 +85,9 @@
   var app = document.getElementById('app');
   var token = new URLSearchParams(location.search).get('t') || '';
   var info = null, quoteHtml = '', strokes = [], cur = null;
+  // The newer server functions (quote-responses.sql). Without them the page still signs,
+  // but there is no Request Changes or Decline.
+  var canRespond = true;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function money(n) { return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
@@ -110,7 +129,11 @@
       sc.style.width = inner + 'px';
       wrap.style.height = Math.ceil(h * s) + 'px';
     }
-    f.onload = function () { fit(); setTimeout(fit, 300); };
+    f.onload = function () {
+      fit(); setTimeout(fit, 300);
+      // Touches on the quote itself land inside this frame, not on the page around it
+      try { ['touchstart', 'pointerdown', 'mousemove'].forEach(function (n) { f.contentWindow.addEventListener(n, function () { if (window.__reader) window.__reader(); }, { passive: true }); }); } catch (e) {}
+    };
     f.srcdoc = quoteHtml;
     window.addEventListener('resize', fit);
     document.getElementById('printBtn').onclick = function () { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { window.print(); } };
@@ -163,6 +186,7 @@
     app.innerHTML =
       '<p class="hello">' + (first ? 'Hi ' + esc(first) + ',' : 'Hello,') + '</p>' +
       '<h1>' + esc(biz()) + ' sent you quote ' + esc(info.quote_number || '') + '</h1>' +
+      askedCard() +
       docBlock() +
       '<div class="card" id="form"><h2>Accept this quote</h2>' +
         (hasBase
@@ -177,9 +201,12 @@
         '<p class="statement" id="statement"></p>' +
         '<button class="go" id="go" type="button" disabled>Accept &amp; Sign</button>' +
         '<div class="err" id="err"></div>' +
-      '</div>' + contactHtml() + footer();
+      '</div>' +
+      (canRespond ? '<div class="alt" id="alt"><button class="link-btn" id="askBtn" type="button">Request Changes</button><button class="link-btn quiet" id="noBtn" type="button">Decline</button></div><div id="answer"></div>' : '') +
+      contactHtml() + footer();
     mountDoc();
     setupPad();
+    if (canRespond) setupAnswer();
 
     var nameEl = document.getElementById('name'), consent = document.getElementById('consent'), go = document.getElementById('go');
     function opt() { var r = document.querySelector('input[name=opt]:checked'); return r ? r.value : 'full'; }
@@ -194,17 +221,33 @@
     window.__padChanged = refresh;
     refresh();
 
+    // Fingerprint (SHA-256) of the quote page the customer is looking at, saved with the
+    // signature so a later change to the stored page can be spotted. Embedded images are left
+    // out because they're shrunk after 6 months (utils/photos.js), which would change the hash.
+    function pageHash() {
+      try {
+        if (!quoteHtml || typeof crypto === 'undefined' || !crypto.subtle || typeof TextEncoder === 'undefined') return Promise.resolve(null);
+        var text = quoteHtml.replace(/data:[^"')\s]+/g, 'data:');
+        return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) {
+          return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+        }, function () { return null; });
+      } catch (e) { return Promise.resolve(null); }
+    }
+
     go.onclick = function () {
       go.disabled = true; go.textContent = 'Signing...';
       document.getElementById('err').textContent = '';
       var pad = document.getElementById('pad'), r = pad.getBoundingClientRect();
       var sig = { w: Math.round(r.width), h: Math.round(r.height), d: strokes.map(path).join('') };
       var consentText = document.querySelector('.consent span').textContent + ' ' + document.getElementById('statement').textContent;
-      rpc('sign_quote_link', { p_token: token, p_name: nameEl.value.trim(), p_signature: sig, p_option: opt(), p_consent: consentText })
+      pageHash()
+        .then(function (hash) {
+          return rpc('sign_quote_link', { p_token: token, p_name: nameEl.value.trim(), p_signature: sig, p_option: opt(), p_consent: consentText, p_page_hash: hash });
+        })
         .then(function (res) {
           if (res && res.ok) { showSigned({ name: nameEl.value.trim(), signedAt: res.signed_at, total: res.accepted_total, option: opt(), sig: sig }); window.scrollTo(0, 0); return; }
           var e = res && res.error;
-          if (e === 'already_signed') { load(); return; }
+          if (e === 'already_signed' || e === 'declined') { load(); return; }
           if (e === 'expired' || e === 'missing') { message('This link is no longer active', 'Contact ' + esc(biz()) + ' for a new link.'); return; }
           throw new Error(e || 'failed');
         })
@@ -213,6 +256,91 @@
           document.getElementById('err').textContent = 'That didn\'t go through. Check your connection and try again.';
         });
     };
+  }
+
+  // What they already asked for, shown back to them above the form
+  function askedCard() {
+    if (info.status !== 'changes' || !info.response_note) return '';
+    var d = info.responded_at ? new Date(info.responded_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) : '';
+    return '<div class="card note"><h2>Changes requested' + (d ? ' on ' + d : '') + '</h2>' +
+      '<p class="said">' + esc(info.response_note) + '</p>' +
+      '<p>' + esc(biz()) + ' has your request. You can still accept this quote below.</p></div>';
+  }
+
+  // Request Changes (a note is needed) and Decline (a note is optional), under the form
+  function setupAnswer() {
+    var box = document.getElementById('answer'), alt = document.getElementById('alt');
+    function close() { box.innerHTML = ''; alt.hidden = false; }
+    function open(kind) {
+      var ask = kind === 'changes';
+      alt.hidden = true;
+      box.innerHTML = '<div class="card"><h2>' + (ask ? 'Request changes' : 'Decline this quote') + '</h2>' +
+        '<p class="lead">' + (ask ? 'Tell ' + esc(biz()) + ' what you\'d like changed.' : 'You can tell ' + esc(biz()) + ' why. It\'s optional.') + '</p>' +
+        '<textarea id="noteBox" maxlength="1000" placeholder="' + (ask ? 'What should change?' : 'Reason (optional)') + '"></textarea>' +
+        '<div class="row2"><button class="btn-plain" id="backBtn" type="button">Cancel</button>' +
+        '<button class="' + (ask ? 'btn-navy' : 'btn-red') + '" id="sendBtn" type="button">' + (ask ? 'Send Request' : 'Decline Quote') + '</button></div>' +
+        '<div class="err" id="err2"></div></div>';
+      var note = document.getElementById('noteBox'), send = document.getElementById('sendBtn'), err = document.getElementById('err2');
+      document.getElementById('backBtn').onclick = close;
+      note.oninput = function () { err.textContent = ''; };
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      send.onclick = function () {
+        var text = note.value.trim();
+        if (ask && text.length < 3) { err.textContent = 'Add a short note so they know what to change.'; note.focus(); return; }
+        send.disabled = true; err.textContent = '';
+        rpc('respond_quote_link', { p_token: token, p_kind: kind, p_note: text || null }).then(function (res) {
+          if (res && res.ok) {
+            info.status = kind; info.response_note = text.replace(/\s+/g, ' '); info.responded_at = res.responded_at;
+            if (ask) { strokes = []; cur = null; showSignForm(); window.scrollTo(0, 0); } else { showDeclined(); window.scrollTo(0, 0); }
+            return;
+          }
+          var e = res && res.error;
+          if (e === 'already_signed' || e === 'declined') { load(); return; }
+          if (e === 'expired' || e === 'missing') { message('This link is no longer active', 'Contact ' + esc(biz()) + ' for a new link.'); return; }
+          send.disabled = false;
+          err.textContent = e === 'note' ? 'Add a short note so they know what to change.'
+            : e === 'too_many' ? 'You\'ve sent a few requests already. Please contact ' + biz() + ' directly.'
+            : 'That didn\'t go through. Check your connection and try again.';
+        }).catch(function () {
+          send.disabled = false; err.textContent = 'That didn\'t go through. Check your connection and try again.';
+        });
+      };
+    }
+    document.getElementById('askBtn').onclick = function () { open('changes'); };
+    document.getElementById('noBtn').onclick = function () { open('declined'); };
+  }
+
+  function showDeclined() {
+    app.innerHTML = '<div class="card done"><h2>Quote declined</h2>' +
+      '<p>' + esc(biz()) + ' has been told. Changed your mind? Get in touch and ask for a new link.</p>' +
+      contactHtml() + '</div>' + (quoteHtml ? docBlock() : '') + footer();
+    if (quoteHtml) mountDoc();
+  }
+
+  // "Opened" is recorded once a person is really looking: the first scroll, tap, key or mouse
+  // move, or six seconds with the page in front. A message app that loads the link only to
+  // draw its preview does none of those, so it doesn't count as the customer opening it.
+  function watchForReader() {
+    if (!canRespond || info.status !== 'sent') return;
+    var done = false, timer = null;
+    var events = ['scroll', 'touchstart', 'pointerdown', 'mousemove', 'keydown'];
+    function mark() {
+      if (done) return; done = true;
+      if (timer) clearTimeout(timer);
+      events.forEach(function (n) { window.removeEventListener(n, mark, true); });
+      window.__reader = null;
+      info.status = 'viewed';
+      rpc('mark_quote_viewed', { p_token: token }).catch(function () {});
+    }
+    window.__reader = mark;
+    events.forEach(function (n) { window.addEventListener(n, mark, { capture: true, passive: true }); });
+    function wait() {
+      timer = setTimeout(function () {
+        if (done) return;
+        if (document.visibilityState === 'visible' && (!document.hasFocus || document.hasFocus())) mark(); else wait();
+      }, 6000);
+    }
+    wait();
   }
 
   // Finger signature on a canvas, kept as strokes (an SVG path) so it prints sharp
@@ -249,17 +377,29 @@
 
   function load() {
     if (!/^[a-f0-9]{20,}$/i.test(token)) { message('Link not found', 'Check that the whole link was copied, or ask for a new one.'); return; }
-    rpc('get_quote_link', { p_token: token }).then(function (res) {
+    // open_quote_link only reads; the page says when someone is really looking (watchForReader).
+    // A server without it yet (quote-responses.sql not run) answers 404: use the older call.
+    rpc('open_quote_link', { p_token: token }).catch(function (e) {
+      if (!/HTTP 404/.test(String(e && e.message))) throw e;
+      canRespond = false;
+      return rpc('get_quote_link', { p_token: token });
+    }).then(function (res) {
       info = res || {};
       if (info.status === 'missing') { message('This link is no longer active', 'The quote may have been updated and sent again. Check for a newer link, or contact the business that sent it.'); return; }
-      if (info.status === 'expired') { message('This link has expired', 'Contact ' + esc(biz()) + ' for a new link.'); return; }
+      if (info.status === 'expired') {
+        if (info.quote_expired) message('This quote has expired', 'Contact ' + esc(biz()) + ' for an updated quote.');
+        else message('This link has expired', 'Contact ' + esc(biz()) + ' for a new link.');
+        return;
+      }
       var get = info.html_path
         ? fetch(API + '/storage/v1/object/public/quote-pages/' + info.html_path.split('/').map(encodeURIComponent).join('/')).then(function (r) { if (!r.ok) throw new Error('page'); return r.text(); })
         : Promise.reject(new Error('page'));
       return get.then(function (h) { quoteHtml = h; }, function () { quoteHtml = ''; }).then(function () {
         if (info.status === 'signed') { showSigned({ name: info.signed_name, signedAt: info.signed_at, total: info.accepted_total, option: info.accepted_option, sig: info.signature }); return; }
+        if (info.status === 'declined') { showDeclined(); return; }
         if (!quoteHtml) { message('This quote can\'t be shown right now', 'Try again in a minute, or contact ' + esc(biz()) + '.'); return; }
         showSignForm();
+        watchForReader();
       });
     }).catch(function () {
       message('Couldn\'t load the quote', 'Check your connection and reload this page.');
