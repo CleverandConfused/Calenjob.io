@@ -286,3 +286,4 @@ table.compare td .when { display: block; font-size: 13px; line-height: 18px; fon
   .phones .device:nth-child(2) { margin-top: 24px; }
   .phones-sm .device:nth-child(2) { margin-top: 0; }
 }
+.pricing .claim { text-align: center; font-size: 15px; line-height: 20px; margin: 0 0 8px; color: var(--sub); }
