@@ -109,12 +109,12 @@ a.chip:hover { border-color: var(--navy); text-decoration: none; }
 a.chip.on { border-color: var(--navy); background: var(--navy-tint); }
 
 /* ---------- Device frame for app screenshots ---------- */
-/* Generic phone frame: thick black bezel, no Apple-specific details (no notch, island or buttons), per Apple's marketing guidelines. */
+/* Generic phone frame: plain black bezel. No camera, Dynamic Island, notch or side buttons (Apple-specific features). */
 .device { display: block; position: relative; container-type: inline-size; }
 .device img {
   display: block; box-sizing: content-box; height: auto;
-  width: calc(100% - 20px); border: 10px solid #111; border-radius: 44px; padding: 24px 0 13px;
-  width: 92.8cqw; border-width: 3.6cqw; border-radius: 15cqw; padding: 8cqw 0 4.5cqw;
+  width: calc(100% - 16px); border: 8px solid #111; border-radius: 42px; padding: 24px 0 12px;
+  width: 94.8cqw; border-width: 2.6cqw; border-radius: 14cqw; padding: 8cqw 0 4cqw;
   aspect-ratio: 600 / 1197; object-fit: cover; object-position: top center;
   background: linear-gradient(var(--st, #fff) 50%, var(--sb, #fff) 50%);
   box-shadow: 0 0 0 1px #3a3a3c, 0 14px 32px rgba(23, 32, 51, .16);
