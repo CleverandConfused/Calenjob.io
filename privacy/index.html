@@ -34,7 +34,7 @@
 <div class="card">
 <a class="brand" href="/">CalenJob</a>
 <h1>Privacy Policy</h1>
-<p class="updated">Last updated November 30, 2026</p>
+<p class="updated">Last updated December 4, 2026</p>
 
 <div class="summary">
 <p><b>The short version.</b> CalenJob keeps your schedule, customers, quotes and invoices in your account so they're on every device you sign in on. We use your information to run the app, never to advertise. We don't sell it, we don't track you across other apps or websites, and the app has no advertising tools. To improve the app, it counts how features are used, anonymously, and you can turn that off.</p>
@@ -74,7 +74,7 @@
 <p>The app does not track your location in the background and does not keep a history of where you've been. A place only becomes part of your account if you save it: to a job, a task or a saved location, or as a route's start or end.</p>
 
 <h3>Notifications</h3>
-<p>Job and reminder alerts are scheduled on your iPhone. If you send quotes for signing, we store a notification token for your iPhone so we can tell you when a customer signs. It's removed when you sign out.</p>
+<p>Job and reminder alerts are scheduled on your iPhone. If you send quotes for signing, we store a notification token for your iPhone so we can tell you when a customer opens, answers or signs one. It's removed when you sign out.</p>
 
 <h3>Subscriptions</h3>
 <p>Apple handles subscription payments. We never receive your card or bank details.</p>
@@ -91,7 +91,7 @@
 <p>If you join the waitlist at calenjob.com, we keep the email address you give us to tell you when CalenJob is ready and about beta access. We don't share it. Email us to be taken off the list.</p>
 
 <h3>Referrals</h3>
-<p>Every CalenJob account has its own referral link. The link carries a code that stands for that account, so we know who shared it. If you open someone's link and ask for the offer, the page asks for your email address and sends a code to it to confirm it's yours. We don't keep that address from the page. We keep a scrambled fingerprint of it that can't be turned back into the address, the part after the @ (such as gmail.com), a scrambled fingerprint of your internet address, and whether an offer code was given. This is how we give the offer once per person and stop abuse.</p>
+<p>Every CalenJob account has its own referral link. The link carries a code that stands for that account, so we know who shared it. If you open someone's link, the page asks for the email address you'll sign up with, so we can tell who sent you. Giving it is optional, and we don't email you because of it. We don't keep that address from the page. We keep a scrambled fingerprint of it that can't be turned back into the address, the part after the @ (such as gmail.com), and a scrambled fingerprint of your internet address. This is how we credit the right person and stop abuse.</p>
 <p>If you then create a CalenJob account with that email, we link it to the account that referred you, and we note when your first payment goes through and whether it was refunded, so that person can be sent their reward. We don't tell them your email address or anything in your account.</p>
 
 <h2>Your customers' information</h2>
@@ -99,20 +99,23 @@
 <h3>Invoices you send</h3>
 <p>Invoices go to your customer as a PDF file that you send from your phone (by text, email or another app you choose). CalenJob doesn't upload invoices for your customers or see when they're opened. If you added an online payment link, it's printed on the invoice as a link and a QR code; it takes your customer to that company's page, and what they enter there goes to that company, not to CalenJob.</p>
 
-<h3>When your customer signs a quote</h3>
-<p>Your customer opens the quote on a calenjob.com page. When they accept, we record:</p>
+<h3>When your customer opens, answers or signs a quote</h3>
+<p>Your customer opens the quote on a calenjob.com page. The page doesn't use cookies or follow them anywhere else.</p>
+<p>We record when the quote is first opened and tell you, the business that sent it. You can turn that alert off in the app's Settings.</p>
+<p>If your customer asks for changes or declines, we record that answer, when they gave it, and any note they typed, and pass it to you.</p>
+<p>When they accept, we record:</p>
 <ul>
 <li>the name they type and their drawn signature</li>
 <li>which option they accepted and the total</li>
 <li>the date and time, the consent statement they agreed to, and when they first opened the page</li>
 <li>a fingerprint of the quote page they saw, so it can be shown later that the page wasn't changed</li>
 </ul>
-<p>This is a record of the signature, and you, the business that sent the quote, can see it. We don't use it for anything else.</p>
+<p>These are records of what happened with the quote, and you, the business that sent it, can see them. We don't use them for anything else.</p>
 
 <h2>How we use information</h2>
 <ul>
 <li>To run the app: calculate drive times, show maps, schedule alerts, back up your data and keep your devices in sync.</li>
-<li>To send quotes for signing and tell you when they're signed, and to make the invoice PDFs you send.</li>
+<li>To send quotes for signing and tell you when they're opened, answered or signed, and to make the invoice PDFs you send.</li>
 <li>To sign you in and keep your account secure.</li>
 <li>To answer you when you contact us, and to email you about your account and the service: support, important changes, outages, billing and beta news. We don't send marketing emails unless you choose to get them, and any we send have an unsubscribe link.</li>
 <li>To understand, anonymously, which features get used and what goes wrong, so we can improve the app.</li>
@@ -129,9 +132,9 @@
 <tr><td>Google Maps Platform</td><td>Address search, drive times, routes, and the maps in the app</td><td>Addresses and search text you type, stop locations, and your location or Home Base to rank nearby search results, and your location when you pick it as a route's start or end. Address and drive-time requests pass through our server, so Google doesn't see your iPhone's internet address for those. The maps in the app come straight from Google's map software, which also collects device and usage information (such as crash reports, performance data and a device identifier) to run and improve its service.</td></tr>
 <tr><td>Apple</td><td>Sign in with Apple, push notification delivery, subscription payments, and finding addresses and time zones for locations</td><td>Your Apple sign-in, notification content, purchase details, and locations being looked up</td></tr>
 <tr><td>RevenueCat</td><td>Keeps track of subscriptions bought through Apple</td><td>Your CalenJob account ID and account email, your purchases through Apple (plan, trial, renewals, refunds), and device details such as app version, iOS version and country</td></tr>
-<tr><td>Expo</td><td>Delivers the "Quote signed" notification to your iPhone, and delivers app updates</td><td>Your notification token and the notification text (customer name and quote number). For updates: standard request details, such as IP address, and the app version</td></tr>
+<tr><td>Expo</td><td>Delivers quote notifications to your iPhone (opened, changes requested, declined, signed), and delivers app updates</td><td>Your notification token and the notification text (customer name, quote number, and the start of a customer's note when they ask for changes or decline). For updates: standard request details, such as IP address, and the app version</td></tr>
 <tr><td>Apple Weather (WeatherKit)</td><td>Weather on your Dashboard</td><td>Your Home Base location, rounded to about half a mile, through our server, with no name or account</td></tr>
-<tr><td>Resend</td><td>Sends sign-in and password reset codes, and referral confirmation and reward emails</td><td>Your email address and the email's text</td></tr>
+<tr><td>Resend</td><td>Sends sign-in and password reset codes, and referral reward emails</td><td>Your email address and the email's text</td></tr>
 <tr><td>calenjob.com web host</td><td>Serves this website and the quote signing pages</td><td>Standard web request details, such as IP address and browser type</td></tr>
 </tbody>
 </table>
@@ -141,11 +144,11 @@
 <h2>How long we keep it</h2>
 <ul>
 <li><b>Your account data:</b> while your account is open.</li>
-<li><b>After you delete your account:</b> your data is kept for 30 days in case you change your mind (sign back in to restore it), then permanently deleted. Quote signing pages are taken off the web right away. Two things stay: the scrambled fingerprint of your email described under Referrals (not the address), so a new-customer offer can't be claimed twice, and the purchase records described below.</li>
+<li><b>After you delete your account:</b> your data is kept for 30 days in case you change your mind (sign back in to restore it), then permanently deleted. Quote signing pages are taken off the web right away. Two things stay: the scrambled fingerprint of your email described under Referrals (not the address), so the same person can't be counted as a new referral twice, and the purchase records described below.</li>
 <li><b>Purchase records:</b> Apple and RevenueCat keep a history of your purchases under their own policies. Email us and we'll have your email address removed from the RevenueCat record.</li>
 <li><b>Referral records:</b> kept while the referral program runs.</li>
 <li><b>Waitlist emails:</b> until you ask to be removed, or until the waitlist is closed after launch.</li>
-<li><b>Quote signing pages:</b> a link expires 60 days after it's sent. If it wasn't signed, the page is deleted 30 days after that. Signed quotes stay with your account. Photos on quote pages older than 6 months are stored at a smaller size.</li>
+<li><b>Quote signing pages:</b> a link stops working after the quote's Valid Until date (two years at most), or 60 days after it's sent if the quote has no date. If it wasn't signed, the page is deleted 30 days after that. Signed quotes stay with your account. Photos on quote pages older than 6 months are stored at a smaller size.</li>
 <li><b>Map locations from Google</b> (the map points found for addresses, and saved route lines): 30 days at most, then looked up again when they're needed or deleted. The addresses themselves stay with your data.</li>
 <li><b>Backed-up photos and files:</b> while the job, customer or quote they belong to exists, then removed within about a week.</li>
 <li><b>Anonymous usage numbers:</b> about 13 months.</li>
