@@ -13,6 +13,8 @@
   p { font-size: 16px; line-height: 24px; color: #57534E; }
   a.btn { display: inline-block; margin-top: 20px; background: #1F3A5C; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px 22px; border-radius: 12px; }
   a.btn[hidden] { display: none; }
+  a.lnk { display: block; margin-top: 16px; color: #1F3A5C; font-weight: 600; font-size: 15px; }
+  a.lnk[hidden] { display: none; }
   footer { margin-top: 24px; font-size: 13px; color: #78716C; }
   footer a { color: #1F3A5C; }
 </style>
@@ -22,6 +24,7 @@
   <h1 id="h">One moment</h1>
   <p id="p">Opening the secure payment page.</p>
   <a id="b" class="btn" href="#" hidden>Pay Now</a>
+  <a id="b2" class="lnk" href="calenjob://card-paid" hidden>Back to CalenJob</a>
   <footer>Payments are handled by Stripe. Sent with CalenJob. <a href="/privacy">Privacy</a></footer>
 </main>
 <script>
@@ -33,13 +36,28 @@
   var s = q.get('s');
   var say = function (h, p) { document.getElementById('h').textContent = h; document.getElementById('p').textContent = p; };
   var payUrl = FN + '?pay=' + t;
-  if (s === 'paid') say('Payment received', 'Thank you. You can close this page.');
-  else if (s === 'gone') say('This link is not active', 'The invoice may already be paid, or the link was switched off. Ask the business that sent it for a new one.');
-  else if (s === 'error') say('The payment page could not open', 'Try the link again in a minute, or ask the business that sent it.');
-  else if (s === 'setup-done') say('You are back from Stripe', 'Open CalenJob to see whether card payments are ready.');
-  else if (s === 'setup-again') say('That set-up link expired', 'Open CalenJob, go to Settings, then Card Payments, and continue from there.');
-  else if (s === 'back' && t) { say('Not paid yet', 'You left the payment page before paying.'); var b = document.getElementById('b'); b.href = payUrl; b.hidden = false; }
-  else if (t) location.replace(payUrl);
+  // Enter Card on This Phone: the app opens the link with &here=1, because the customer is
+  // typing their card on the seller's phone. Remembered in this browser for half an hour so the
+  // page Stripe comes back to can offer a way into the app. A customer's own link never has it.
+  var HERE = 'cjPayHere';
+  var markHere = function () { try { localStorage.setItem(HERE, String(Date.now())); } catch (e) {} };
+  var clearHere = function () { try { localStorage.removeItem(HERE); } catch (e) {} };
+  var wasHere = function () { try { var v = Number(localStorage.getItem(HERE)); return v > 0 && Date.now() - v < 1800000; } catch (e) { return false; } };
+  var openApp = function () { var b = document.getElementById('b'); b.textContent = 'Open CalenJob'; b.href = 'calenjob://card-setup'; b.hidden = false; };
+  // On the seller's phone: a plain link back into the app, under whatever else the page says
+  var backLink = function () { if (wasHere()) document.getElementById('b2').hidden = false; };
+  if (s === 'paid') {
+    if (wasHere()) { say('Payment received', 'Thank you. It is recorded in CalenJob.'); openApp(); clearHere(); }
+    else say('Payment received', 'Thank you. You can close this page.');
+  }
+  else if (s === 'gone') { say('This link is not active', 'The invoice may already be paid, or the link was switched off. Ask the business that sent it for a new one.'); backLink(); }
+  else if (s === 'error') { say('The payment page could not open', 'Try the link again in a minute, or ask the business that sent it.'); backLink(); }
+  // Back from Stripe's sign-up pages. The person is still in the browser here, so the page sends
+  // them to the app (calenjob:// opens it where they left it; the app then checks with Stripe).
+  else if (s === 'setup-done') { say('Return to CalenJob', 'Card Payments in the app shows when you are ready to take cards.'); openApp(); }
+  else if (s === 'setup-again') { say('That set-up link expired', 'Go back to CalenJob and tap Continue with Stripe.'); openApp(); }
+  else if (s === 'back' && t) { say('Not paid yet', 'You left the payment page before paying.'); var b = document.getElementById('b'); b.href = payUrl; b.hidden = false; backLink(); }
+  else if (t) { if (q.get('here') === '1') markHere(); else clearHere(); location.replace(payUrl); }
   else say('Pay Online', 'Open the payment link from your invoice to pay.');
 </script>
 </body>
