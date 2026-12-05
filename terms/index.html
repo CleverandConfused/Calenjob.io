@@ -17,16 +17,25 @@
   h2 { font-size: 18px; margin: 28px 0 8px; color: var(--navy); }
   h3 { font-size: 15px; margin: 18px 0 6px; }
   p, li { font-size: 15.5px; line-height: 1.6; color: var(--sub); }
-  ul { padding-left: 20px; margin: 6px 0 10px; }
-  li { margin: 4px 0; }
+  .notice { border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 8px; padding: 10px 14px; margin: 0 0 6px; }
+  .notice p { margin: 4px 0; color: var(--ink); font-size: 14.5px; }
   .summary { background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 10px; padding: 12px 14px; }
   .summary p { margin: 4px 0; color: var(--ink); }
-  table { width: 100%; border-collapse: collapse; margin: 8px 0 4px; font-size: 14.5px; }
+  ol.toc { columns: 2; column-gap: 28px; padding-left: 26px; margin: 8px 0 4px; }
+  ol.toc li { font-size: 14.5px; line-height: 1.5; margin: 2px 0; break-inside: avoid; }
+  ol.toc a { text-decoration: none; }
+  ol.toc li.sched { list-style: none; margin-left: -26px; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 14.5px; }
   th, td { text-align: left; vertical-align: top; padding: 9px 8px; border-bottom: 1px solid var(--line); color: var(--sub); }
   th { color: var(--ink); font-size: 13px; text-transform: uppercase; letter-spacing: .3px; }
   a { color: var(--navy); }
+  p.cl { position: relative; padding-left: 46px; margin: 8px 0; }
+  p.cl .cn { position: absolute; left: 0; top: 0; color: var(--ink); font-weight: 600; }
+  p.cl b { color: var(--ink); }
+  p.cl.sub { padding-left: 66px; margin: 4px 0; }
+  p.cl.cont { margin: 4px 0 8px; }
   footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 22px; }
-  @media (max-width: 560px) { table, thead, tbody, tr, th, td { display: block; } thead { display: none; } tr { border-bottom: 1px solid var(--line); padding: 6px 0; } td { border: 0; padding: 3px 0; } td:first-child { font-weight: 700; color: var(--ink); } }
+  @media (max-width: 560px) { ol.toc { columns: 1; } table, thead, tbody, tr, th, td { display: block; } thead { display: none; } tr { border-bottom: 1px solid var(--line); padding: 6px 0; } td { border: 0; padding: 3px 0; } td:first-child { font-weight: 700; color: var(--ink); } }
 </style>
 </head>
 <body>
@@ -34,139 +43,275 @@
 <div class="card">
 <a class="brand" href="/">CalenJob</a>
 <h1>Terms of Service</h1>
-<p class="updated">Last updated December 4, 2026</p>
+<p class="updated">Effective December 4, 2026</p>
+<div class="notice"><p><b>PLEASE READ THESE TERMS CAREFULLY.</b> THEY INCLUDE A DISCLAIMER OF WARRANTIES (SECTION 17), A LIMITATION OF LIABILITY (SECTION 18), AN OBLIGATION TO INDEMNIFY CALENJOB (SECTION 19), AND, IN SECTION 22, A WAIVER OF JURY TRIAL, A WAIVER OF CLASS PROCEEDINGS, AND A ONE-YEAR LIMIT ON BRINGING CLAIMS.</p></div>
+<ol class="toc">
+<li><a href="#s1">Agreement to These Terms</a></li>
+<li><a href="#s2">The Service</a></li>
+<li><a href="#s3">License and Ownership</a></li>
+<li><a href="#s4">Drive Times and Routes</a></li>
+<li><a href="#s5">Google Maps</a></li>
+<li><a href="#s6">Weather</a></li>
+<li><a href="#s7">Your Data, Backup, and Loss</a></li>
+<li><a href="#s8">Your Customers' Information and Messages</a></li>
+<li><a href="#s9">Quotes, Invoices, and Signatures</a></li>
+<li><a href="#s10">Taking Payments</a></li>
+<li><a href="#s11">Mileage and Financial Figures</a></li>
+<li><a href="#s12">Subscriptions, Free Trial, and Billing</a></li>
+<li><a href="#s13">Referrals</a></li>
+<li><a href="#s14">Beta Access</a></li>
+<li><a href="#s15">Account Security and Acceptable Use</a></li>
+<li><a href="#s16">Termination</a></li>
+<li><a href="#s17">No Warranties</a></li>
+<li><a href="#s18">Limitation of Liability</a></li>
+<li><a href="#s19">Indemnification</a></li>
+<li><a href="#s20">Apple</a></li>
+<li><a href="#s21">Changes to These Terms</a></li>
+<li><a href="#s22">Governing Law and Courts</a></li>
+<li><a href="#s23">General</a></li>
+<li><a href="#s24">Contact</a></li>
+<li class="sched"><a href="#payment-terms">Schedule A: CalenJob Payment Terms</a></li>
+</ol>
 
-<h2>1. Agreeing to these terms</h2>
-<p>These Terms of Service are an agreement between you and CalenJob LLC ("CalenJob", "we", "us"). By creating an account, signing in, or using the CalenJob app ("the App"), you agree to these terms and to our <a href="/privacy">Privacy Policy</a>. If you don't agree, don't use the App. If you use the App for a business, you agree on behalf of that business and confirm you're allowed to.</p>
-<p>You must be 18 or older to have a CalenJob account.</p>
+<h2 id="s1">1. Agreement to These Terms</h2>
+<p class="cl"><span class="cn">1.1</span>These Terms of Service (the "Terms") are a binding agreement between you and CalenJob LLC, a Colorado limited liability company ("CalenJob"), and govern your access to and use of the CalenJob application and its related pages and services (together, the "App").</p>
+<p class="cl"><span class="cn">1.2</span>By creating an account, signing in, or otherwise using the App, you agree to these Terms and to the CalenJob <a href="/privacy">Privacy Policy</a>.</p>
+<p class="cl"><span class="cn">1.3</span>If you do not agree to these Terms, you must not use the App.</p>
+<p class="cl"><span class="cn">1.4</span>If you use the App on behalf of a business, you accept these Terms on behalf of that business and represent that you have the authority to do so.</p>
+<p class="cl"><span class="cn">1.5</span>You must be at least 18 years of age to hold a CalenJob account.</p>
+<p class="cl"><span class="cn">1.6</span>The App is provided for use in a trade or business, and not for personal, family, or household purposes.</p>
+<h2 id="s2">2. The Service</h2>
+<p class="cl"><span class="cn">2.1</span>The App is a scheduling, route-planning, quoting, and invoicing tool for independent tradespeople. Its features include job scheduling, estimated drive times, route suggestions, mileage tracking, a customer book, follow-up reminders, messages that you send to your customers from your own telephone, quotes that your customers may view and sign online, invoices and receipts that you send to your customers as PDF files, and the means to request, accept, and record payments from your customers.</p>
+<p class="cl"><span class="cn">2.2</span>Certain features depend on services operated by third parties, including Google Maps Platform, Apple Weather, and Stripe. Your use of a third-party service is subject to the terms of that service. CalenJob does not control, and is not responsible for, any third-party service.</p>
+<p class="cl"><span class="cn">2.3</span>CalenJob may add, modify, suspend, or remove any feature of the App at any time, including for maintenance.</p>
+<p class="cl"><span class="cn">2.4</span><b>Fair Use.</b> Certain features are subject to usage limits, including limits on the number of route optimizations, address searches, and map requests that an account may make in a given period. CalenJob may set and change those limits.</p>
+<p class="cl"><span class="cn">2.5</span><b>Updates.</b> The App may download and install updates automatically. You may need to install the current version of the App to continue using it.</p>
+<p class="cl"><span class="cn">2.6</span><b>Support.</b> CalenJob provides support by email at <a href="mailto:support@calenjob.com">support@calenjob.com</a>. CalenJob does not guarantee any response time or level of availability.</p>
+<h2 id="s3">3. License and Ownership</h2>
+<p class="cl"><span class="cn">3.1</span>You obtain the App through the Apple App Store. Your license to install and use the App is granted under Apple's standard <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Licensed Application End User License Agreement</a> (the "Apple EULA").</p>
+<p class="cl"><span class="cn">3.2</span>These Terms supplement the Apple EULA and govern the CalenJob service, including your account, your subscription, and the information that you keep in the App. If these Terms and the Apple EULA conflict with respect to the service, these Terms control.</p>
+<p class="cl"><span class="cn">3.3</span>The App, its design, and the CalenJob name and logo are the property of CalenJob LLC.</p>
+<p class="cl"><span class="cn">3.4</span>You retain ownership of the information that you enter into the App ("Your Content"). You grant CalenJob permission to store and process Your Content solely to the extent necessary to provide the App to you, as described in the Privacy Policy.</p>
+<p class="cl"><span class="cn">3.5</span>If you submit ideas or feedback to CalenJob, CalenJob may use them without restriction and without compensation to you.</p>
+<p class="cl"><span class="cn">3.6</span>CalenJob may compile and use statistics about how the App is used that do not identify you or your customers, as described in the Privacy Policy.</p>
+<h2 id="s4">4. Drive Times and Routes</h2>
+<p class="cl"><span class="cn">4.1</span>Drive times, distances, routes, and traffic estimates are approximations supplied by third-party services and are not guaranteed to be accurate. Actual drive times vary with traffic, road conditions, closures, weather, construction, and other factors.</p>
+<p class="cl"><span class="cn">4.2</span>You are solely responsible for allowing sufficient travel time and for driving safely.</p>
+<p class="cl"><span class="cn">4.3</span>CalenJob is not liable for any late arrival, missed appointment, accident, or other consequence of reliance on the estimates shown in the App.</p>
+<h2 id="s5">5. Google Maps</h2>
+<p class="cl"><span class="cn">5.1</span>The App uses Google Maps for address search, drive times, routes, and maps. By using those features, you agree to be bound by the <a href="https://maps.google.com/help/terms_maps/">Google Maps/Google Earth Additional Terms of Service</a>.</p>
+<p class="cl"><span class="cn">5.2</span>Google's use of information is governed by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+<h2 id="s6">6. Weather</h2>
+<p class="cl"><span class="cn">6.1</span>Weather data is supplied by Apple Weather and is provided for information only. Forecasts may be inaccurate.</p>
+<p class="cl"><span class="cn">6.2</span>CalenJob is not responsible for any decision made in reliance on weather information shown in the App.</p>
+<h2 id="s7">7. Your Data, Backup, and Loss</h2>
+<p class="cl"><span class="cn">7.1</span>Your jobs, customers, quotes, invoices, reminders, and settings are stored on your device and backed up to your CalenJob account.</p>
+<p class="cl"><span class="cn">7.2</span>The backup retains a reduced-size copy of each photograph. Full-size photographs are stored only on your device.</p>
+<p class="cl"><span class="cn">7.3</span>Videos are not backed up by CalenJob and are stored only on the device on which they were added. A video will be lost if that device is lost, replaced, or reset, unless your own device backup (such as iCloud) includes it.</p>
+<p class="cl"><span class="cn">7.4</span>The backup is provided "as is", without any guarantee that it will be available or complete at all times.</p>
+<p class="cl"><span class="cn">7.5</span>CalenJob is not responsible for data lost through device failure, deletion of the App, software updates, operating system changes, or any other cause. You are responsible for keeping your own records of anything that you cannot afford to lose.</p>
+<h2 id="s8">8. Your Customers' Information and Messages</h2>
+<p class="cl"><span class="cn">8.1</span>You determine what information about your customers you enter into the App and what you send from it.</p>
+<p class="cl"><span class="cn">8.2</span>You are responsible for:</p>
+<p class="cl sub">(a) having your customers' permission to keep their details and to send them quotes, invoices, and messages; and</p>
+<p class="cl sub">(b) complying with the laws that apply to your business.</p>
+<p class="cl"><span class="cn">8.3</span>You are the sender of every message, quote, invoice, receipt, and review request that you send using the App. You are responsible for complying with the laws that govern text messages, telephone calls, and email, including any requirement to obtain the recipient's consent and to honor a request to stop.</p>
+<p class="cl"><span class="cn">8.4</span>You represent that you have the right to enter and use the information that you put into the App, and that it does not infringe the rights of any person.</p>
+<p class="cl"><span class="cn">8.5</span>CalenJob does not contact your customers, except to deliver the quotes, invoices, and payment pages that you send.</p>
+<h2 id="s9">9. Quotes, Invoices, and Signatures</h2>
+<p class="cl"><span class="cn">9.1</span>Quotes and invoices created in the App are tools to assist you in operating your business.</p>
+<p class="cl"><span class="cn">9.2</span>The agreement set out in a quote, and the amount owed under an invoice, are solely between you and your customer. CalenJob is not a party to either.</p>
+<p class="cl"><span class="cn">9.3</span>CalenJob makes no representation or warranty as to the legal enforceability of any quote, the accuracy of the calculations in any quote or invoice, or the fitness of any quote or invoice for any purpose. You are responsible for reviewing each quote and invoice before you send it.</p>
+<p class="cl"><span class="cn">9.4</span>You are responsible for your invoices, the sales tax on them, your payment terms, and any late fees, each of which must comply with the laws of the place where you work.</p>
+<p class="cl"><span class="cn">9.5</span>CalenJob has no obligation to take part in any dispute between you and your customer.</p>
+<p class="cl"><span class="cn">9.6</span>Payments are addressed in section 10.</p>
+<h2 id="s10">10. Taking Payments</h2>
+<p class="cl"><span class="cn">10.1</span>The App includes features that allow you to request, accept, and record payments from your customers. Your use of those features is governed by the <a href="#payment-terms">CalenJob Payment Terms set out in Schedule A</a>, which form part of these Terms.</p>
+<p class="cl"><span class="cn">10.2</span>The App displays the Payment Terms in full and requires your acceptance before you set up or take a card, bank, or payment application payment. CalenJob keeps a record that your account accepted the Payment Terms, the date of acceptance, and the version accepted.</p>
+<p class="cl"><span class="cn">10.3</span>In summary:</p>
+<p class="cl sub">(a) each payment is between you and your customer;</p>
+<p class="cl sub">(b) CalenJob never holds your funds;</p>
+<p class="cl sub">(c) card and bank payments are processed by Stripe under Stripe's own agreements;</p>
+<p class="cl sub">(d) a payment made through a payment application takes place within that application;</p>
+<p class="cl sub">(e) you are responsible for the accuracy of your payment details; and</p>
+<p class="cl sub">(f) a payment recorded in the App is a record, and not proof that funds were received.</p>
+<p class="cl"><span class="cn">10.4</span>The summary in clause 10.3 is provided for convenience only. If it differs from the Payment Terms, the Payment Terms control.</p>
+<h2 id="s11">11. Mileage and Financial Figures</h2>
+<p class="cl"><span class="cn">11.1</span>Mileage records and deduction figures are estimates provided for information only. They are not tax, legal, or financial advice.</p>
+<p class="cl"><span class="cn">11.2</span>You are responsible for verifying your records, and you should consult a qualified tax professional before claiming any deduction.</p>
+<h2 id="s12">12. Subscriptions, Free Trial, and Billing</h2>
+<p class="cl"><span class="cn">12.1</span><b>Subscription Required.</b> Use of the App requires a paid subscription, billed monthly or yearly. The price of each plan is shown in the App before you subscribe. Apple charges your Apple ID and processes the payment. CalenJob does not process subscription payments.</p>
+<p class="cl"><span class="cn">12.2</span><b>Free Trial.</b> Any free trial is available to new subscribers only, and Apple determines eligibility. When the trial ends, your plan begins and Apple charges you its price, unless you cancel at least 24 hours before the trial ends.</p>
+<p class="cl"><span class="cn">12.3</span><b>Automatic Renewal.</b> Your subscription renews automatically for successive periods of the same length, at the price then in effect, until you cancel. To prevent renewal, you must cancel at least 24 hours before the end of the current period.</p>
+<p class="cl"><span class="cn">12.4</span><b>Cancellation.</b> You may cancel in your Apple ID settings: on your iPhone, open Settings, tap your name, then tap Subscriptions. Deleting the App or deleting your CalenJob account does not cancel a subscription. After you cancel, you retain access until the end of the period for which you have paid.</p>
+<p class="cl"><span class="cn">12.5</span><b>Refunds.</b> Apple handles refunds for App Store purchases under its own policies. CalenJob cannot issue them. CalenJob does not provide refunds or credits for any part of a subscription period, except where the law requires it.</p>
+<p class="cl"><span class="cn">12.6</span><b>Price Changes.</b> CalenJob may change subscription prices. Apple will notify you before a new price applies to you and, where the law or Apple's rules require it, will ask for your consent. If you do not consent, your subscription ends at the end of the period for which you have paid.</p>
+<p class="cl"><span class="cn">12.7</span><b>Expiry.</b> Without an active subscription or trial, the App opens only to the subscription page, where you may subscribe, restore a purchase, sign out, or delete your account. What you saved remains in your account, as described in the Privacy Policy, and is available again when you subscribe.</p>
+<p class="cl"><span class="cn">12.8</span><b>Complimentary Access.</b> CalenJob may grant an account complimentary access for a period of time. CalenJob may end complimentary access when that period expires or if these Terms are breached.</p>
+<h2 id="s13">13. Referrals</h2>
+<p class="cl"><span class="cn">13.1</span>CalenJob may operate a referral program. While the program is in operation, you may share your personal referral link.</p>
+<p class="cl"><span class="cn">13.2</span>A person whom you refer receives the same free trial as any other new subscriber and no additional benefit.</p>
+<p class="cl"><span class="cn">13.3</span>CalenJob will email you a reward code for free subscription time when the person whom you refer:</p>
+<p class="cl sub">(a) provides their email address on the referral page;</p>
+<p class="cl sub">(b) creates an account in the App using that same email address; and</p>
+<p class="cl sub">(c) pays their first subscription charge, and that charge is not refunded.</p>
+<p class="cl"><span class="cn">13.4</span>Rewards are Apple offer codes. They have no cash value, may not be sold or exchanged, and expire. Apple's rules determine whether an Apple ID may redeem a code.</p>
+<p class="cl"><span class="cn">13.5</span>A referral qualifies only if the person referred has never held a CalenJob subscription or trial and used your link before creating an account. If that person used more than one link, the last link used before the account was created is credited. You may not refer yourself.</p>
+<p class="cl"><span class="cn">13.6</span>CalenJob sends the reward approximately two weeks after the first paid charge. CalenJob limits the number of rewards that one person may earn.</p>
+<p class="cl"><span class="cn">13.7</span>You may share your link only with people you know who would want it. You must not distribute it as spam or advertise it as a coupon.</p>
+<p class="cl"><span class="cn">13.8</span>CalenJob may refuse or revoke any reward earned in breach of this section, and may change or end the program at any time.</p>
+<h2 id="s14">14. Beta Access</h2>
+<p class="cl"><span class="cn">14.1</span>CalenJob may offer pre-release versions of the App for testing through Apple's TestFlight (the "Beta").</p>
+<p class="cl"><span class="cn">14.2</span>Beta access is free of charge, by invitation only, and temporary. It ends on the date that CalenJob communicates to testers, or earlier if CalenJob ends the Beta. Each Beta version ceases to function when Apple's TestFlight period for that version expires.</p>
+<p class="cl"><span class="cn">14.3</span>A Beta version may contain defects, lack features, or include changes that do not appear in the released App. You should not rely on a Beta version alone for anything important.</p>
+<p class="cl"><span class="cn">14.4</span>Your account and data carry over to the App Store version when it is released.</p>
+<p class="cl"><span class="cn">14.5</span>Any free time or offer for Beta testers after the Beta is limited to what CalenJob states in writing.</p>
+<p class="cl"><span class="cn">14.6</span>The remainder of these Terms applies to the Beta as it applies to the App.</p>
+<h2 id="s15">15. Account Security and Acceptable Use</h2>
+<p class="cl"><span class="cn">15.1</span>You are responsible for keeping your sign-in details confidential and for all activity that takes place under your account. You must notify CalenJob promptly at <a href="mailto:support@calenjob.com">support@calenjob.com</a> if you become aware of any unauthorized use of your account.</p>
+<p class="cl"><span class="cn">15.2</span>You must not use the App to:</p>
+<p class="cl sub">(a) violate any law;</p>
+<p class="cl sub">(b) send spam or harassing messages;</p>
+<p class="cl sub">(c) store information that you have no right to keep; or</p>
+<p class="cl sub">(d) interfere with the App or its services, including by accessing the App through automated means.</p>
+<p class="cl"><span class="cn">15.3</span>You must not copy, resell, or reverse engineer the App, circumvent its limits, or share one account among separate businesses.</p>
+<p class="cl"><span class="cn">15.4</span>CalenJob may suspend or close any account that breaches this section.</p>
+<h2 id="s16">16. Termination</h2>
+<p class="cl"><span class="cn">16.1</span>You may delete your account at any time in the App under Profile &gt; Subscription &gt; Delete Account. You must also cancel your subscription with Apple, as described in section 12.</p>
+<p class="cl"><span class="cn">16.2</span>CalenJob may suspend or close any account that breaches these Terms.</p>
+<p class="cl"><span class="cn">16.3</span>If CalenJob ceases to offer the App, CalenJob will give you at least 30 days' notice in the App or by email so that you may save your records.</p>
+<p class="cl"><span class="cn">16.4</span>Sections 9, 10 (including Schedule A), 17, 18, 19, 22, and 23 continue to apply after an account is closed.</p>
+<h2 id="s17">17. No Warranties</h2>
+<p class="cl"><span class="cn">17.1</span>THE APP IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.</p>
+<p class="cl"><span class="cn">17.2</span>CALENJOB DOES NOT WARRANT THAT THE APP WILL BE AVAILABLE AT ALL TIMES OR FREE OF ERRORS, OR THAT ITS ESTIMATES AND CALCULATIONS WILL BE CORRECT.</p>
+<p class="cl"><span class="cn">17.3</span>CALENJOB DOES NOT WARRANT THAT ANY PAYMENT, PAYMENT LINK, CODE, RECEIPT, OR PAYMENT RECORD WILL WORK, BE ACCURATE, OR BE TIMELY, OR THAT ANY PAYMENT SERVICE OR OTHER THIRD-PARTY SERVICE WILL BE AVAILABLE.</p>
+<h2 id="s18">18. Limitation of Liability</h2>
+<p class="cl"><span class="cn">18.1</span>TO THE MAXIMUM EXTENT PERMITTED BY LAW, CALENJOB LLC AND ITS AFFILIATES SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING LOSS OF PROFITS, DATA, BUSINESS OPPORTUNITIES, OR GOODWILL, ARISING FROM YOUR USE OF THE APP, WHATEVER THE CAUSE OF ACTION OR THEORY OF LIABILITY.</p>
+<p class="cl"><span class="cn">18.2</span>TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE TOTAL LIABILITY OF CALENJOB FOR ALL CLAIMS RELATING TO THE APP OR THESE TERMS IS LIMITED TO THE GREATER OF:</p>
+<p class="cl sub">(a) THE AMOUNT THAT YOU PAID FOR CALENJOB IN THE 12 MONTHS BEFORE THE CLAIM AROSE; AND</p>
+<p class="cl sub">(b) US$100.</p>
+<p class="cl"><span class="cn">18.3</span>THE LIMITATIONS IN THIS SECTION APPLY TO, AMONG OTHER THINGS, ANY LOSS ARISING FROM:</p>
+<p class="cl sub">(a) A PAYMENT THAT IS LOST, LATE, FAILED, REVERSED, DISPUTED, OR SENT TO THE WRONG PERSON OR ACCOUNT;</p>
+<p class="cl sub">(b) PAYMENT DETAILS OR AMOUNTS THAT YOU ENTERED;</p>
+<p class="cl sub">(c) A LOST CONNECTION, AN OUTAGE, A DELAY, OR AN ERROR IN THE APP; AND</p>
+<p class="cl sub">(d) ANY ACT OR OMISSION OF A PAYMENT SERVICE OR OTHER THIRD PARTY.</p>
+<p class="cl"><span class="cn">18.4</span>Nothing in these Terms limits any liability that cannot be limited under applicable law, including liability for fraud or intentional misconduct.</p>
+<p class="cl"><span class="cn">18.5</span>Some jurisdictions do not permit certain of these limitations. In those jurisdictions, sections 17 and 18 apply to the fullest extent that the law permits.</p>
+<h2 id="s19">19. Indemnification</h2>
+<p class="cl"><span class="cn">19.1</span>You shall indemnify, defend, and hold harmless CalenJob LLC and its members, officers, employees, and agents from and against all claims, damages, losses, and expenses (including reasonable legal fees) arising from:</p>
+<p class="cl sub">(a) your use of the App;</p>
+<p class="cl sub">(b) your breach of these Terms; or</p>
+<p class="cl sub">(c) your infringement of the rights of any other person.</p>
+<p class="cl"><span class="cn">19.2</span>The obligation in clause 19.1 extends to any claim by your customer, a payment service, a bank, or a tax authority concerning a payment that you took or recorded, a refund, a dispute or chargeback, a tax or fee, a message that you sent, or payment details that you entered.</p>
+<h2 id="s20">20. Apple</h2>
+<p class="cl"><span class="cn">20.1</span>These Terms are between you and CalenJob LLC only, and not Apple.</p>
+<p class="cl"><span class="cn">20.2</span>Apple is not responsible for the App or its content, has no obligation to provide maintenance or support for the App, and is not responsible for addressing any claim relating to the App.</p>
+<p class="cl"><span class="cn">20.3</span>Apple and its subsidiaries are third-party beneficiaries of these Terms and may enforce them against you.</p>
+<h2 id="s21">21. Changes to These Terms</h2>
+<p class="cl"><span class="cn">21.1</span>CalenJob may amend these Terms. If CalenJob makes a material amendment, CalenJob will notify you in the App before the amendment takes effect.</p>
+<p class="cl"><span class="cn">21.2</span>Your continued use of the App after an amendment takes effect constitutes your acceptance of the amended Terms.</p>
+<p class="cl"><span class="cn">21.3</span>A dated copy of each version of these Terms that the App has presented for acceptance is retained at calenjob.com/terms/ followed by its date, for example calenjob.com/terms/2026-12-04/.</p>
+<h2 id="s22">22. Governing Law and Courts</h2>
+<p class="cl"><span class="cn">22.1</span>These Terms are governed by the laws of the State of Colorado, without regard to its conflict of law principles.</p>
+<p class="cl"><span class="cn">22.2</span>Any dispute relating to the App or these Terms shall be brought exclusively in the state or federal courts located in Colorado, and you and CalenJob each consent to the jurisdiction of those courts.</p>
+<p class="cl"><span class="cn">22.3</span>To the extent permitted by law:</p>
+<p class="cl sub">(a) any claim relating to the App or these Terms must be brought within one year after it arose, failing which it is barred;</p>
+<p class="cl sub">(b) you and CalenJob each waive the right to a trial by jury; and</p>
+<p class="cl sub">(c) a claim may be brought only on an individual basis, and not as part of any class or collective proceeding.</p>
+<h2 id="s23">23. General</h2>
+<p class="cl"><span class="cn">23.1</span><b>Entire Agreement.</b> These Terms (including Schedule A), the Privacy Policy, and the Apple EULA constitute the entire agreement between you and CalenJob concerning the App.</p>
+<p class="cl"><span class="cn">23.2</span><b>Severability.</b> If a court holds any provision of these Terms to be unenforceable, the remaining provisions continue in effect.</p>
+<p class="cl"><span class="cn">23.3</span><b>No Waiver.</b> A failure by CalenJob to enforce any provision of these Terms is not a waiver of that provision.</p>
+<p class="cl"><span class="cn">23.4</span><b>Assignment.</b> You may not assign or transfer these Terms. CalenJob may assign them in connection with a sale or merger of its business.</p>
+<p class="cl"><span class="cn">23.5</span><b>Events Beyond Our Control.</b> CalenJob is not responsible for any failure or delay caused by circumstances beyond its reasonable control, including outages or failures of the internet, telephone networks, Apple, Google, Stripe, CalenJob's hosting providers, or any other third party, power failures, and natural events.</p>
+<p class="cl"><span class="cn">23.6</span><b>Notices.</b> CalenJob may give you notice in the App or by email to the address on your account, and you consent to receiving notices in that form. You may give notice to CalenJob by email to <a href="mailto:support@calenjob.com">support@calenjob.com</a>.</p>
+<p class="cl"><span class="cn">23.7</span><b>Third Parties.</b> Except as stated in section 20, these Terms do not give rights to any person other than you and CalenJob.</p>
+<p class="cl"><span class="cn">23.8</span><b>Interpretation.</b> Headings are for convenience only and do not affect the meaning of these Terms. The word "including" means "including without limitation".</p>
+<h2 id="s24">24. Contact</h2>
+<p class="cl"><span class="cn">24.1</span>CalenJob LLC. Questions about these Terms may be sent to <a href="mailto:support@calenjob.com">support@calenjob.com</a>.</p>
 
-<h2>2. What CalenJob does</h2>
-<p>CalenJob is a scheduling, route-planning, quoting and invoicing tool for independent tradespeople. It provides job scheduling, estimated drive times, route suggestions, mileage tracking, a customer book, follow-up reminders, messages you send to your customers from your own phone, quotes your customers can view and sign online, invoices and receipts you send to your customers as PDF files, and ways to take and record payments from your customers. Some features rely on third-party services, including Google Maps Platform, Apple Weather and Stripe. We may add, change or remove features over time.</p>
-
-<h2>3. Your license to use the App</h2>
-<p>You get the App from Apple's App Store. Your license to install and use it is Apple's standard <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Licensed Application End User License Agreement</a>. These terms add to that license and cover the CalenJob service: your account, your subscription, and the information you keep in the App. Where the two disagree about the service, these terms apply.</p>
-<p>The App, its design and the CalenJob name and logo belong to CalenJob LLC. What you put in the App stays yours. You give us permission to store and process it only to run the App for you, as the Privacy Policy describes. If you send us ideas or feedback, we may use them without owing you anything.</p>
-
-<h2>4. Drive times and routes</h2>
-<p>Drive times, distances, routes and traffic estimates are approximations from third-party services. They are not guaranteed to be accurate. Actual drive times vary with traffic, road conditions, closures, weather, construction and other factors. You are responsible for allowing enough travel time and for driving safely. CalenJob is not liable for late arrivals, missed appointments, accidents, or anything else that results from relying on the App's estimates.</p>
-
-<h2>5. Google Maps</h2>
-<p>CalenJob uses Google Maps for address search, drive times, routes and maps. By using those features you also agree to the <a href="https://maps.google.com/help/terms_maps/">Google Maps/Google Earth Additional Terms of Service</a>, and Google's use of information is covered by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
-
-<h2>6. Weather</h2>
-<p>Weather data comes from Apple Weather and is for information only. Forecasts can be wrong. CalenJob is not responsible for decisions made based on weather shown in the App.</p>
-
-<h2>7. Your data, backup and loss</h2>
-<p>Your jobs, customers, quotes, invoices, reminders and settings are kept on your device and backed up to your CalenJob account. Backup keeps a smaller copy of each photo; full-size photos stay only on your device. Videos are never backed up by CalenJob and stay only on the device they were added on, so a video is lost if that device is lost, replaced or reset, unless your own device backup (such as iCloud) includes it.</p>
-<p>Backup is provided as is, without a guarantee that it will always be available or complete. CalenJob is not responsible for data lost through device failure, deleting the App, software updates, operating system changes, or any other cause. Keep your own records of anything you can't afford to lose.</p>
-
-<h2>8. Your customers' information</h2>
-<p>You decide what information about your customers you enter and send. You are responsible for having their permission to keep their details and to send them quotes, invoices and messages, and for following the laws that apply to your business. We don't contact your customers ourselves, except to deliver quotes and invoices you send.</p>
-
-<h2>9. Quotes, invoices and signatures</h2>
-<p>Quotes and invoices made in the App are tools to help run your business. The agreement in a quote, and the amount owed on an invoice, are between you and your customer; CalenJob is not a party to either. We make no promises about a quote's legal enforceability, the accuracy of a quote's or invoice's calculations, or their fit for any purpose. Review every quote and invoice before you send it.</p>
-<p>You are responsible for your invoices, the sales tax on them, your payment terms, and any late fees, which must follow the laws where you work. How payments work is covered in section 10.</p>
-
-<h2>10. Taking payments</h2>
-<p>The App gives you ways to take and record payments from your customers. Every payment is between you and your customer. CalenJob is not a bank, a payment processor or a money transmitter. We never hold your money, and we are not a party to the sale.</p>
-
-<h3>Card and bank transfer payments</h3>
-<p>Card and bank transfer payments are processed by Stripe, not by CalenJob. To take them, you open your own Stripe account from the App. Stripe's services are covered by the <a href="https://stripe.com/legal/connect-account">Stripe Connected Account Agreement</a>, which includes the <a href="https://stripe.com/legal/ssa">Stripe Services Agreement</a>. By turning on Card Payments, you agree to those agreements, as Stripe changes them over time. You agree to give Stripe and CalenJob accurate and complete information about you and your business. You allow CalenJob to share that information, and details of the payments you take through the App, with Stripe.</p>
-<ul>
-<li><b>Fees.</b> Stripe charges a fee on each payment and takes it out before paying you. Stripe sets its fees and can change them. The fees shown in the App are for information and may not match what Stripe charges you. CalenJob does not add a fee of its own today. If that changes, we'll tell you in the App before it applies.</li>
-<li><b>Your Stripe account.</b> Stripe decides whether to approve your account, when to pay you, and whether to hold money, limit your account or close it. We don't control those decisions and can't reverse them.</li>
-<li><b>Refunds, disputes and chargebacks.</b> These are yours to handle with your customer and with Stripe. Stripe may take refunded or disputed amounts, and its own fees, from your Stripe balance or your bank account. Stripe generally keeps its fee when a payment is refunded.</li>
-<li><b>Bank transfers.</b> A bank transfer is recorded in the App when your customer confirms the payment, not when the money arrives. Transfers usually take about four business days and can fail or be returned after that. A payment recorded in the App does not mean the money reached your account, and CalenJob does not guarantee that it will. Check your Stripe account to confirm that money has arrived.</li>
-<li><b>Payment links and codes.</b> A payment link or QR code asks for the amount the App had for that invoice or payment when the link was last updated. Check the amount before you share it.</li>
-</ul>
-
-<h3>Payment apps</h3>
-<p>If you add your Venmo, Cash App, PayPal or Zelle details, the App can show your customer a code or your details so they can pay you directly through that service. That payment happens entirely in the other service, under its terms, including any limits or fees it sets for business use. CalenJob is not affiliated with or endorsed by those services, and their names belong to their owners. The App can't see whether such a payment arrived. You are responsible for confirming that you were paid before you mark a payment as received.</p>
-
-<h3>Getting your payment details right</h3>
-<p>You enter your own Venmo, Cash App, PayPal and Zelle details and your own payment links. None of those services will confirm a name to us, so CalenJob can't verify what you enter. Before a new or changed detail is saved, the App opens the page for the name you typed, or reads your Zelle details back to you, and asks you to confirm it is yours. That step is there to help you check. It is not a check by CalenJob, and saving a detail means you have confirmed it is correct.</p>
-<p>If a detail is wrong, your customer's money can go to someone else. CalenJob can't cancel, trace or recover a payment, and you are responsible for every payment made using details you saved.</p>
-
-<h3>Payments you record</h3>
-<p>Cash, checks and any other payment you record in the App, including a Quick Payment taken without an invoice, are your own records. Receipts are made from what you entered. Review a receipt before you send it. An invoice or payment shown as paid in the App is a record. It is not proof that money reached you.</p>
-
-<h3>Your responsibilities</h3>
-<p>You are responsible for charging the right amount, for the taxes on what you sell, and for following the laws and card network rules that apply to you, including any rules about adding a fee for paying by card. Take payments only for real goods and services you provide.</p>
-<p>The payment features are for business use, to collect money your own customers owe you.</p>
-
-<h3>What CalenJob is not responsible for</h3>
-<p>CalenJob does not hold, move, cancel, reverse, trace or recover money. To the fullest extent the law allows, CalenJob is not responsible for:</p>
-<ul>
-<li>a payment that is late, failed, returned, refunded, reversed, disputed, charged back, or sent to the wrong person or account;</li>
-<li>payment details, amounts, taxes or fees that you entered or chose;</li>
-<li>a lost connection, an outage, a delay or an error, in the App or anywhere else, that stops a payment, a payment link, a code, a receipt or a payment record from working, arriving or updating;</li>
-<li>a payment recorded in the App that did not arrive, or a payment that arrived and was not recorded;</li>
-<li>fraud or a mistake by your customer or by anyone else;</li>
-<li>anything Stripe, Venmo, Cash App, PayPal, Zelle, a bank or any other payment service does or fails to do, including holding money, limiting or closing an account, or changing its fees or rules.</li>
-</ul>
-<p>Payment features depend on other companies and on your phone's connection, and may not always be available. Keep another way to take payment for when they are not.</p>
-
-<h2>11. Mileage and financial figures</h2>
-<p>Mileage records and deduction figures are estimates for information only. They are not tax, legal or financial advice. Check your records and talk with a qualified tax professional before claiming deductions.</p>
-
-<h2>12. Subscriptions, free trial and billing</h2>
-<p><b>A subscription is needed.</b> Using the App needs a paid subscription, monthly or yearly. The price of each plan is shown in the App before you subscribe. Apple charges your Apple ID and handles the payment. CalenJob does not process payments directly.</p>
-<p><b>Free trial.</b> If you're offered a free trial, it's for new subscribers and Apple decides who is eligible. When the trial ends, your plan starts and Apple charges you its price, unless you cancel at least 24 hours before the trial ends.</p>
-<p><b>Automatic renewal.</b> Your subscription renews automatically for the same period, at the price then in effect, until you cancel. To stop it renewing, cancel at least 24 hours before the current period ends.</p>
-<p><b>How to cancel.</b> Cancel in your Apple ID settings: on your iPhone, open Settings, tap your name, then Subscriptions. Deleting the App or deleting your CalenJob account does not cancel a subscription. After you cancel, you keep access until the end of the period you've paid for.</p>
-<p><b>Refunds.</b> Apple handles refunds for App Store purchases, under its own rules. We can't issue them ourselves. We don't give refunds or credits for part of a subscription period, except where the law requires it.</p>
-<p><b>Price changes.</b> We may change subscription prices. Apple will tell you before a new price applies to you and, where the law or Apple's rules require it, will ask you to agree first. If you don't agree, your subscription ends at the end of the period you've paid for.</p>
-<p><b>When a subscription ends.</b> Without an active subscription or trial, the App opens only to the subscribe page, where you can subscribe, restore a purchase, sign out or delete your account. What you saved stays in your account, as the Privacy Policy describes, and is there again when you subscribe.</p>
-<p><b>Free access.</b> We may give an account free access for a time. We can end free access when that time is up or if these terms are broken.</p>
-
-<h2>13. Referrals</h2>
-<p>We may run a referral program. When it's running, you can share your personal link. The person you refer gets the same free trial as everyone else and nothing extra. When they give their email on the referral page, sign up in the App with that same email, and their first paid charge goes through and isn't refunded, we email you a reward code for free time.</p>
-<ul>
-<li>Rewards are Apple offer codes. They have no cash value, can't be sold or exchanged, and expire. Apple's own rules decide whether an Apple ID can use one.</li>
-<li>A referral counts only for someone who has never had a CalenJob subscription or trial and who used your link before signing up. If that person used more than one link, the last one used before they signed up counts. You can't refer yourself.</li>
-<li>We send the reward about two weeks after the first paid charge. There is a limit on how many rewards one person can earn.</li>
-<li>Share your link only with people you know who would want it. Don't post it as spam or advertise it as a coupon.</li>
-<li>We may refuse or take back a reward that was earned by breaking these rules, and we may change or end the program at any time.</li>
-</ul>
-
-<h2>14. Beta access</h2>
-<p>We may offer early versions of the App for testing through Apple's TestFlight ("the beta"). Beta access is free, by invitation, and temporary. It ends on the date we tell testers, or earlier if we end the beta, and each beta version stops working when Apple's TestFlight period for it runs out. A beta version may have bugs, missing features or changes that aren't in the final App, so don't rely on it alone for anything important. Your account and data carry over to the App Store version when it's released. Any free time or offer for beta testers after the beta is only what we state in writing, and the rest of these terms apply to the beta as they do to the App.</p>
-
-<h2>15. Acceptable use</h2>
-<p>Don't use the App to break the law, to send spam or harassing messages, to store information you have no right to keep, or to interfere with the App or its services. Don't copy, resell or reverse engineer the App, get around its limits, or share one account between separate businesses. We may suspend or close an account that does.</p>
-
-<h2>16. Ending your account</h2>
-<p>You can delete your account at any time in the App: Profile &gt; Subscription &gt; Delete Account. Cancel your subscription with Apple too, as section 12 explains. We may suspend or close an account that breaks these terms. If we ever stop offering the App, we'll give you at least 30 days' notice in the App or by email so you can save your records. Sections 9, 10, 17, 18, 19 and 22 continue to apply after an account ends.</p>
-
-<h2>17. No warranties</h2>
-<p>THE APP IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. WE DON'T PROMISE THAT THE APP WILL ALWAYS BE AVAILABLE, FREE OF ERRORS, OR THAT ITS ESTIMATES AND CALCULATIONS WILL BE CORRECT. WE DON'T PROMISE THAT A PAYMENT, A PAYMENT LINK, A CODE, A RECEIPT OR A PAYMENT RECORD WILL WORK, BE ACCURATE OR BE ON TIME, OR THAT ANY PAYMENT SERVICE OR OTHER THIRD-PARTY SERVICE WILL BE AVAILABLE.</p>
-
-<h2>18. Limitation of liability</h2>
-<p>TO THE MAXIMUM EXTENT PERMITTED BY LAW, CALENJOB LLC AND ITS AFFILIATES ARE NOT LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, INCLUDING LOSS OF PROFITS, DATA, BUSINESS OPPORTUNITIES OR GOODWILL, ARISING FROM YOUR USE OF THE APP, WHATEVER THE CAUSE OF ACTION OR THEORY OF LIABILITY.</p>
-<p>TO THE MAXIMUM EXTENT PERMITTED BY LAW, OUR TOTAL LIABILITY FOR ALL CLAIMS ABOUT THE APP OR THESE TERMS IS LIMITED TO THE GREATER OF (A) WHAT YOU PAID FOR CALENJOB IN THE 12 MONTHS BEFORE THE CLAIM AROSE, OR (B) US$100.</p>
-<p>THE LIMITS IN THIS SECTION COVER, AMONG OTHER THINGS, ANY LOSS FROM A PAYMENT THAT IS LOST, LATE, FAILED, REVERSED, DISPUTED OR SENT TO THE WRONG PERSON OR ACCOUNT; FROM PAYMENT DETAILS OR AMOUNTS YOU ENTERED; FROM A LOST CONNECTION, AN OUTAGE, A DELAY OR AN ERROR IN THE APP; AND FROM ANYTHING A PAYMENT SERVICE OR OTHER THIRD PARTY DOES OR FAILS TO DO.</p>
-<p>Nothing in these terms limits liability that the law does not allow to be limited, such as liability for fraud or intentional misconduct.</p>
-<p>Some places don't allow some of these limits, so parts of sections 17 and 18 may not apply to you. They apply as far as your law allows.</p>
-
-<h2>19. Indemnification</h2>
-<p>You agree to indemnify, defend and hold harmless CalenJob LLC and its officers, employees and agents from any claims, damages, losses or expenses (including reasonable legal fees) arising from your use of the App, your violation of these terms, or your infringement of anyone else's rights. This includes any claim by your customer, a payment service, a bank or a tax authority about a payment you took or recorded, a refund, a dispute or chargeback, a tax or fee, or payment details you entered.</p>
-
-<h2>20. Apple</h2>
-<p>These terms are between you and CalenJob LLC, not Apple. Apple is not responsible for the App or what's in it, has no duty to provide support or maintenance for it, and is not responsible for any claim about it. Apple and its subsidiaries are third-party beneficiaries of these terms and may enforce them against you.</p>
-
-<h2>21. Changes to these terms</h2>
-<p>We may update these terms. When we make an important change, we'll let you know in the App before it takes effect. Continuing to use the App after a change means you accept the updated terms.</p>
-
-<h2>22. Governing law and courts</h2>
-<p>These terms are governed by the laws of the State of Colorado, without regard to conflict of law principles. Any dispute about the App or these terms will be brought only in the state or federal courts located in Colorado, and you and CalenJob agree to those courts.</p>
-<p>As far as the law allows: any claim about the App or these terms must be brought within one year after it arose, or it can no longer be brought; you and CalenJob each give up the right to a jury trial; and claims may be brought only on an individual basis, not as part of a class or group action.</p>
-
-<h2>23. General</h2>
-<p>These terms, the Privacy Policy and Apple's license in section 3 are the whole agreement between you and CalenJob about the App. If a court finds part of these terms can't be enforced, the rest still applies. If we don't enforce a part of these terms, we haven't given it up. You can't transfer these terms to someone else. We may transfer them as part of a sale or merger of the business.</p>
-<p>We are not responsible for a failure or delay caused by something outside our reasonable control, including outages or failures of the internet, phone networks, Apple, Google, Stripe, our hosting providers or any other third party, power failures, and natural events.</p>
-
-<h2>24. Contact</h2>
-<p>CalenJob LLC. Questions about these terms: <a href="mailto:support@calenjob.com">support@calenjob.com</a></p>
+<h2 id="payment-terms">Schedule A: CalenJob Payment Terms</h2>
+<p class="updated">Effective December 4, 2026. This is the text the App shows you and asks you to agree to.</p>
+<h3>1. Scope and Acceptance</h3>
+<p class="cl"><span class="cn">1.1</span>These Payment Terms govern your use of the features of the CalenJob application (the "App") that allow you to request, accept, or record payments from your customers (the "Payment Features").</p>
+<p class="cl"><span class="cn">1.2</span>These Payment Terms form part of, and are incorporated into, the CalenJob Terms of Service (the "Terms"). Capitalized terms not defined in these Payment Terms have the meanings given in the Terms. If these Payment Terms conflict with any other provision of the Terms with respect to the Payment Features, these Payment Terms control.</p>
+<p class="cl"><span class="cn">1.3</span>By selecting "Agree", you accept these Payment Terms on your own behalf and on behalf of the business for which you use the App, and you represent that you have the authority to do so.</p>
+<p class="cl"><span class="cn">1.4</span>The Payment Features are made available for business use only.</p>
+<h3>2. Definitions</h3>
+<p class="cl"><span class="cn">2.1</span>"Customer" means any person or entity from whom you request or accept payment.</p>
+<p class="cl"><span class="cn">2.2</span>"Payment Service" means Stripe and any other third-party payment application, network, processor, or financial institution, including Venmo, Cash App, PayPal, and Zelle.</p>
+<p class="cl"><span class="cn">2.3</span>"Payment Details" means any username, handle, telephone number, email address, link, or other information that you enter into the App to direct a Customer to pay you.</p>
+<p class="cl"><span class="cn">2.4</span>"Payment Record" means any entry in the App reflecting a payment requested, received, refunded, or otherwise recorded, including any Quick Payment.</p>
+<h3>3. Role of CalenJob</h3>
+<p class="cl"><span class="cn">3.1</span>CalenJob provides software only. CalenJob is not a bank, money transmitter, payment processor, payment facilitator, escrow agent, or money services business, and does not at any time receive, hold, transmit, or control funds.</p>
+<p class="cl"><span class="cn">3.2</span>Each payment is a transaction solely between you and your Customer. CalenJob is not a party to that transaction and does not act as your agent or as the agent of any Customer for any purpose.</p>
+<p class="cl"><span class="cn">3.3</span>CalenJob does not guarantee payment by any Customer.</p>
+<p class="cl"><span class="cn">3.4</span>You are solely responsible for your dealings with your Customers, including customer service, refunds, and the resolution of any dispute concerning a payment. CalenJob has no obligation to take part in any dispute between you and a Customer.</p>
+<h3>4. Card and Bank Payments</h3>
+<p class="cl"><span class="cn">4.1</span>Card and bank transfer payments are processed by Stripe, Inc. and its affiliates ("Stripe") through a Stripe account that you open and hold in your own name. Your use of Stripe is governed by the Stripe Connected Account Agreement, which includes the Stripe Services Agreement (together, the "Stripe Agreements"), as amended by Stripe from time to time. By enabling card and bank payments, you agree to be bound by the Stripe Agreements.</p>
+<p class="cl"><span class="cn">4.2</span>You authorize CalenJob to share with Stripe, and to receive from Stripe, information concerning you, your business, your Stripe account, and your transactions, to the extent necessary to provide the Payment Features.</p>
+<p class="cl"><span class="cn">4.3</span>You shall provide accurate and complete information to Stripe and to CalenJob and shall keep that information current.</p>
+<p class="cl"><span class="cn">4.4</span>Stripe determines, in its sole discretion, whether to approve, suspend, limit, or close your Stripe account, when to pay out funds, and whether to hold or reserve funds. CalenJob has no control over, and no responsibility for, any such determination.</p>
+<p class="cl"><span class="cn">4.5</span><b>Fees.</b> Stripe charges fees for its services and deducts them from amounts payable to you. Stripe sets its fees and may change them. Fee information displayed in the App is provided for convenience only and may differ from the fees Stripe charges. CalenJob does not currently charge a fee for the Payment Features. Any such fee will be disclosed to you in the App before it applies.</p>
+<p class="cl"><span class="cn">4.6</span><b>Refunds, Disputes, and Chargebacks.</b> You are solely responsible for all refunds, disputes, and chargebacks. Stripe may recover refunded or disputed amounts, together with its fees, from your Stripe balance or your bank account, and may retain its fees on refunded payments.</p>
+<p class="cl"><span class="cn">4.7</span><b>Bank Transfers.</b> A bank transfer is recorded in the App when the Customer authorizes it, not when the funds settle. A bank transfer may fail, be returned, or be reversed after it has been recorded. A Payment Record does not constitute confirmation that funds have settled.</p>
+<p class="cl"><span class="cn">4.8</span><b>Payment Links and Codes.</b> A payment link or code requests the amount most recently recorded by the App for the relevant invoice or payment. You are responsible for verifying the amount before presenting or sending a payment link or code.</p>
+<p class="cl"><span class="cn">4.9</span><b>Tax Reporting.</b> A Payment Service may be required to report amounts paid to you to tax authorities and to issue tax forms to you. CalenJob does not prepare, issue, or file any tax form on your behalf.</p>
+<p class="cl"><span class="cn">4.10</span><b>Your Stripe Account.</b> Your Stripe account belongs to you. Closing your CalenJob account or ending your subscription does not close your Stripe account, and any balance in it is paid out by Stripe in accordance with the Stripe Agreements. A payment link may cease to function when your CalenJob account is closed.</p>
+<h3>5. Third-Party Payment Applications</h3>
+<p class="cl"><span class="cn">5.1</span>If you enter Payment Details for Venmo, Cash App, PayPal, Zelle, or any other service, the App may display those Payment Details, or a link or code derived from them, to your Customers, including on invoices and in messages that you send.</p>
+<p class="cl"><span class="cn">5.2</span>Any resulting payment occurs entirely within the third-party service and is governed by the terms of that service, including any restriction on or fee for commercial use. You are solely responsible for your compliance with those terms.</p>
+<p class="cl"><span class="cn">5.3</span>CalenJob is not affiliated with, endorsed by, or sponsored by any such service. All names and marks are the property of their respective owners.</p>
+<p class="cl"><span class="cn">5.4</span>CalenJob receives no notice of, and cannot confirm, any payment made through a third-party service. You are solely responsible for confirming receipt before recording a payment as received.</p>
+<h3>6. Accuracy of Payment Details</h3>
+<p class="cl"><span class="cn">6.1</span>You are solely responsible for the accuracy of all Payment Details.</p>
+<p class="cl"><span class="cn">6.2</span>CalenJob does not and cannot verify Payment Details. Any step in the App that displays, opens, or reads back Payment Details for your confirmation is provided for your convenience only and does not constitute verification by CalenJob.</p>
+<p class="cl"><span class="cn">6.3</span>By saving Payment Details, you represent and warrant that they are correct and that they identify an account that you own or are authorized to use.</p>
+<p class="cl"><span class="cn">6.4</span>You acknowledge that inaccurate Payment Details may cause a Customer's payment to be delivered to a third party, and that CalenJob cannot cancel, reverse, trace, or recover any payment.</p>
+<h3>7. Payment Records and Receipts</h3>
+<p class="cl"><span class="cn">7.1</span>Payment Records are created from information supplied by you or by a Payment Service and are your records.</p>
+<p class="cl"><span class="cn">7.2</span>A Payment Record, including any indication that an invoice or payment is "paid", is not confirmation that funds have been received or have settled.</p>
+<p class="cl"><span class="cn">7.3</span>Receipts are generated from Payment Records. You are responsible for reviewing each receipt before sending it.</p>
+<h3>8. Your Obligations</h3>
+<p class="cl"><span class="cn">8.1</span>You shall:</p>
+<p class="cl sub">(a) use the Payment Features solely to collect amounts owed to you for bona fide goods or services that you have provided or will provide;</p>
+<p class="cl sub">(b) charge the correct amount;</p>
+<p class="cl sub">(c) determine, collect, report, and remit all applicable taxes;</p>
+<p class="cl sub">(d) comply with all applicable laws, regulations, and payment network rules, including those governing surcharges and convenience fees; and</p>
+<p class="cl sub">(e) maintain an alternative means of accepting payment.</p>
+<p class="cl"><span class="cn">8.2</span>You shall not use the Payment Features for any unlawful, fraudulent, or deceptive purpose, for transfers unrelated to your business, or for any business or activity that a Payment Service prohibits.</p>
+<h3>9. Availability</h3>
+<p class="cl"><span class="cn">9.1</span>The Payment Features depend on Payment Services, telecommunications networks, your device, and other systems outside CalenJob's control, and may be interrupted, delayed, unavailable, or subject to error.</p>
+<p class="cl"><span class="cn">9.2</span>CalenJob may modify, suspend, or discontinue any Payment Feature at any time.</p>
+<h3>10. Disclaimer of Warranties</h3>
+<p class="cl"><span class="cn">10.1</span>THE PAYMENT FEATURES ARE PROVIDED "AS IS" AND "AS AVAILABLE". WITHOUT LIMITING SECTION 17 OF THE TERMS, CALENJOB DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, WITH RESPECT TO THE PAYMENT FEATURES, AND DOES NOT WARRANT THAT ANY PAYMENT, PAYMENT LINK, CODE, RECEIPT, OR PAYMENT RECORD WILL BE COMPLETED, ACCURATE, TIMELY, OR UNINTERRUPTED.</p>
+<h3>11. Limitation of Liability</h3>
+<p class="cl"><span class="cn">11.1</span>TO THE FULLEST EXTENT PERMITTED BY LAW, CALENJOB SHALL NOT BE LIABLE FOR ANY LOSS ARISING OUT OF OR RELATING TO:</p>
+<p class="cl sub">(a) ANY PAYMENT THAT IS DELAYED, FAILED, RETURNED, REFUNDED, REVERSED, DISPUTED, CHARGED BACK, OR MISDIRECTED;</p>
+<p class="cl sub">(b) ANY PAYMENT DETAILS, AMOUNTS, TAXES, OR FEES ENTERED OR SELECTED BY YOU;</p>
+<p class="cl sub">(c) ANY LOSS OF CONNECTIVITY, OUTAGE, DELAY, OR ERROR, WHETHER IN THE APP OR ELSEWHERE;</p>
+<p class="cl sub">(d) ANY PAYMENT RECORD THAT DOES NOT REFLECT THE ACTUAL RECEIPT OR NON-RECEIPT OF FUNDS;</p>
+<p class="cl sub">(e) ANY FRAUD, ERROR, OR MISCONDUCT OF A CUSTOMER OR ANY THIRD PARTY; OR</p>
+<p class="cl sub">(f) ANY ACT OR OMISSION OF A PAYMENT SERVICE.</p>
+<p class="cl"><span class="cn">11.2</span>THE EXCLUSIONS AND LIMITATIONS IN SECTION 18 OF THE TERMS, INCLUDING THE LIMIT ON CALENJOB'S AGGREGATE LIABILITY, APPLY TO THE PAYMENT FEATURES.</p>
+<p class="cl"><span class="cn">11.3</span>Nothing in these Payment Terms excludes or limits any liability that cannot be excluded or limited under applicable law, including liability for fraud or intentional misconduct.</p>
+<h3>12. Indemnification</h3>
+<p class="cl"><span class="cn">12.1</span>In addition to your obligations under section 19 of the Terms, you shall indemnify, defend, and hold harmless CalenJob LLC and its members, officers, employees, and agents from and against all claims, liabilities, damages, losses, costs, and expenses (including reasonable attorneys' fees) arising out of or relating to:</p>
+<p class="cl sub">(a) any payment that you request, accept, or record;</p>
+<p class="cl sub">(b) any refund, dispute, or chargeback;</p>
+<p class="cl sub">(c) your Payment Details;</p>
+<p class="cl sub">(d) any tax or fee;</p>
+<p class="cl sub">(e) your breach of these Payment Terms or of the terms of any Payment Service; or</p>
+<p class="cl sub">(f) any claim by a Customer or a Payment Service.</p>
+<h3>13. Record of Acceptance</h3>
+<p class="cl"><span class="cn">13.1</span>CalenJob records your acceptance of these Payment Terms, including the date and time of acceptance and the version accepted.</p>
+<p class="cl"><span class="cn">13.2</span>Until you accept the current version of these Payment Terms, the App will retain any Payment Details you have saved but will not display your card payment link or your third-party Payment Details on invoices or in messages, and certain Payment Features will be unavailable.</p>
+<h3>14. Amendments</h3>
+<p class="cl"><span class="cn">14.1</span>CalenJob may amend these Payment Terms. If CalenJob makes a material amendment, the App will request your acceptance of the amended version before you next use the affected Payment Features.</p>
+<p class="cl"><span class="cn">14.2</span>A copy of each version of these Payment Terms presented for acceptance is retained at calenjob.com/terms/ followed by the date of that version.</p>
+<h3>15. General</h3>
+<p class="cl"><span class="cn">15.1</span>Sections 22 (Governing Law and Courts) and 23 (General) of the Terms apply to these Payment Terms, including the provisions on governing law, venue, the period within which a claim must be brought, waiver of jury trial, and waiver of class proceedings.</p>
+<p class="cl"><span class="cn">15.2</span>Questions about these Payment Terms may be sent to support@calenjob.com.</p>
 
 </div>
 <footer>&copy; 2026 CalenJob LLC &middot; <a href="/privacy">Privacy Policy</a></footer>
