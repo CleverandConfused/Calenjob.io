@@ -20,7 +20,6 @@
   .field { position: relative; }
   .field input { width: 100%; font-size: 17px; padding: 13px 44px 13px 14px; border: 1.5px solid var(--line); border-radius: 10px; color: var(--ink); background: #fff; }
   .field input:focus { outline: none; border-color: var(--green); }
-  .field input.pin { letter-spacing: 6px; font-size: 22px; text-align: center; padding-right: 14px; }
   .clear { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border: 0; border-radius: 15px; background: #E7E5E4; color: #57534E; font-size: 16px; line-height: 30px; cursor: pointer; }
   .go { display: block; width: 100%; font-size: 17px; font-weight: 700; color: #fff; background: var(--green); border: 0; border-radius: 12px; padding: 15px; margin-top: 14px; cursor: pointer; text-align: center; text-decoration: none; }
   .go:disabled { background: #A7D7B5; cursor: default; }
@@ -29,8 +28,6 @@
   .err { color: #B91C1C; font-size: 14px; line-height: 1.4; margin-top: 10px; min-height: 1px; }
   .links { display: flex; justify-content: center; gap: 18px; margin-top: 14px; flex-wrap: wrap; }
   .link { background: none; border: 0; color: var(--navy); font-weight: 600; font-size: 14px; padding: 4px; cursor: pointer; text-decoration: none; }
-  .code { font-family: ui-monospace, Menlo, monospace; font-size: 18px; letter-spacing: 2px; font-weight: 700; color: var(--navy); }
-  .steps { margin: 12px 0 0; padding-left: 20px; color: var(--sub); font-size: 15px; line-height: 1.55; }
   footer { text-align: center; color: #A8A29E; font-size: 12px; margin-top: 18px; line-height: 1.5; }
   footer a { color: #A8A29E; }
   .spinner { width: 34px; height: 34px; border: 3px solid var(--line); border-top-color: var(--navy); border-radius: 50%; margin: 60px auto; animation: spin 0.8s linear infinite; }
@@ -42,76 +39,52 @@
 <script>
 (function () {
   // Supabase project (the publishable key is meant to be public; referrals.sql decides what
-  // this page can do: show the offer, send a confirmation code, and hand out one Apple code
-  // per confirmed email)
+  // this page can do: show the trial and price, and note which link an email came from).
+  // The new person gets the normal free trial and nothing more. The person who sent the link
+  // is rewarded later, by email, once the new person becomes a paying customer.
   var API = 'https://hiyixanaeulghirlhlfg.supabase.co';
   var KEY = 'sb_publishable_lds_wJqOEalYDiuKwxUSAQ_S6oM5dlt';
-  var SAVE = 'calenjob_referral';
 
   var app = document.getElementById('app');
   var linkCode = (new URLSearchParams(location.search).get('c') || '').trim().toUpperCase();
-  var page = null, claim = null, email = '';
+  var page = null, email = '';
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function rpc(name, body) {
     return fetch(API + '/rest/v1/rpc/' + name, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
   }
-  function save(v) { try { if (v) sessionStorage.setItem(SAVE, JSON.stringify(v)); else sessionStorage.removeItem(SAVE); } catch (e) {} }
-  function load() { try { return JSON.parse(sessionStorage.getItem(SAVE) || 'null'); } catch (e) { return null; } }
   function footer() { return '<footer>CalenJob LLC · <a href="mailto:support@calenjob.com">support@calenjob.com</a> · <a href="/privacy">Privacy</a></footer>'; }
-  function months() { return (page && page.months) || 3; }
+  function trial() { return (page && page.trial) || '7 days'; }
   function terms() {
-    return '<p class="terms">Free for ' + months() + ' months, then ' + esc((page && page.price) || '$18.99 a month') +
-      '. Renews until you cancel in your Apple ID settings. New customers only. For iPhone.</p>';
+    return '<p class="terms">Free for ' + esc(trial()) + ', then ' + esc((page && page.price) || '$19.99 a month') +
+      '. Renews until you cancel in your Apple ID settings. For iPhone.</p>';
   }
   function appButton(text) {
     return page && page.app_url ? '<a class="go" href="' + esc(page.app_url) + '">' + esc(text) + '</a>' : '';
   }
+  var PITCH = 'The calendar for tradespeople that works out the drive between jobs and tells you when to leave.';
 
-  var REASONS = {
-    closed: 'Free months aren\'t available right now.',
-    bad_link: 'This link isn\'t valid. Ask the person who sent it for a new one.',
-    bad_email: 'That doesn\'t look like an email address.',
-    throwaway: 'Use your everyday email, not a temporary one.',
-    own_link: 'This is your own link. Share it with someone new to CalenJob.',
-    had_account: 'This email has been used with CalenJob before, and the free months are for new customers.',
-    already_customer: 'This email has been used with CalenJob before, and the free months are for new customers.',
-    already_claimed: 'This email has already claimed its free months.',
-    no_codes: 'We\'re out of free-month codes for the moment. Try again tomorrow.',
-    slow_down: 'Too many tries. Wait an hour and try again.',
-    busy: 'Too many requests today. Try again tomorrow.',
-    domain_limit: 'We can\'t send more codes to this email\'s domain right now.',
-    not_ready: 'Something isn\'t working on our end. Try again later.',
-    expired: 'That code has expired. Send a new one.',
-    too_many: 'Too many wrong tries. Send a new code.',
-    bad_claim: 'Something went wrong. Start again.'
-  };
-  function why(r) {
-    if (!r) return REASONS.not_ready;
-    if (r.reason === 'wrong_code') return 'That code isn\'t right.' + (r.tries_left != null ? ' ' + r.tries_left + ' tr' + (r.tries_left === 1 ? 'y' : 'ies') + ' left.' : '');
-    return REASONS[r.reason] || REASONS.not_ready;
-  }
-  // These end the flow: nothing to retry on this page
-  var FINAL = { closed: 1, bad_link: 1, own_link: 1, had_account: 1, already_customer: 1, already_claimed: 1, no_codes: 1 };
-
-  function message(title, text, withApp) {
-    app.innerHTML = '<div class="brand">CalenJob</div><h1>' + esc(title) + '</h1><p class="lead">' + text + '</p>' +
-      (withApp ? '<div class="card">' + '<p class="note" style="margin-top:0">You can still try CalenJob free for 7 days from the App Store.</p>' + appButton('Get CalenJob') + '</div>' : '') + footer();
+  // No form: the link is wrong, or referrals are off. The App Store button still works.
+  function plain(title, text) {
+    var store = appButton('Get CalenJob');
+    app.innerHTML = '<div class="brand">CalenJob</div><h1>' + esc(title) + '</h1><p class="lead">' + esc(text) + '</p>' +
+      (store ? '<div class="card">' + store.replace('class="go"', 'class="go" style="margin-top:0"') + '</div>' + terms() : '') + footer();
   }
 
   function stepEmail(err) {
     app.innerHTML =
       '<div class="brand">CalenJob</div>' +
-      '<h1>Try CalenJob free for ' + months() + ' months</h1>' +
-      '<p class="lead">The calendar for tradespeople that works out the drive between jobs and tells you when to leave.</p>' +
+      '<h1>Try CalenJob free for ' + esc(trial()) + '</h1>' +
+      '<p class="lead">' + PITCH + '</p>' +
       '<div class="card">' +
         '<label for="email">Your email</label>' +
         '<div class="field"><input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" value="' + esc(email) + '">' +
         '<button class="clear" id="clr" type="button" aria-label="Clear email"' + (email ? '' : ' hidden') + '>×</button></div>' +
         '<div class="err" id="err">' + esc(err || '') + '</div>' +
-        '<button class="go" id="send" type="button">Send My Code</button>' +
-        '<p class="note">We\'ll email you a 6-digit code. Sign up in CalenJob with this same email so the person who sent you gets the credit. If you sign up with Apple, choose Share My Email.</p>' +
+        '<button class="go" id="send" type="button">Continue to the App Store</button>' +
+        '<p class="note">Your email tells us who sent you. Sign up in CalenJob with this same email. If you sign up with Apple, choose Share My Email.</p>' +
+        '<div class="links"><a class="link" href="' + esc(page.app_url) + '">Skip</a></div>' +
       '</div>' + terms() + footer();
     var input = document.getElementById('email'), clr = document.getElementById('clr'), btn = document.getElementById('send');
     input.addEventListener('input', function () { clr.hidden = !input.value; document.getElementById('err').textContent = ''; });
@@ -119,87 +92,32 @@
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter') btn.click(); });
     btn.addEventListener('click', function () {
       var v = input.value.trim();
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { document.getElementById('err').textContent = REASONS.bad_email; return; }
-      btn.disabled = true; btn.textContent = 'Sending...';
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { document.getElementById('err').textContent = 'That doesn\'t look like an email address.'; return; }
+      btn.disabled = true; btn.textContent = 'One moment...';
       rpc('referral_start', { p_code: linkCode, p_email: v }).then(function (r) {
-        if (r && r.ok) { email = v; claim = r.claim; save({ link: linkCode, claim: claim, email: email }); stepPin(); return; }
-        if (r && FINAL[r.reason]) { message('Free months not available', esc(why(r)), r.reason !== 'own_link' && r.reason !== 'bad_link'); return; }
-        email = v; stepEmail(why(r));
+        email = v;
+        if (r && r.ok) { stepDone(); return; }
+        stepEmail(r && r.reason === 'bad_email' ? 'That doesn\'t look like an email address.' : 'Something isn\'t working on our end. Try again, or tap Skip.');
       }).catch(function () { email = v; stepEmail('No connection. Try again.'); });
     });
   }
 
-  function stepPin(err) {
+  // Shown for a moment before the App Store opens, and again if they come back to this tab
+  function stepDone() {
     app.innerHTML =
       '<div class="brand">CalenJob</div>' +
-      '<h1>Check your email</h1>' +
-      '<p class="lead">We sent a 6-digit code to <b>' + esc(email) + '</b>. It works for 15 minutes.</p>' +
-      '<div class="card">' +
-        '<label for="pin">Code</label>' +
-        '<div class="field"><input id="pin" class="pin" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></div>' +
-        '<div class="err" id="err">' + esc(err || '') + '</div>' +
-        '<button class="go" id="ok" type="button">Get My Free Months</button>' +
-        '<div class="links"><button class="link" id="again" type="button">Send a New Code</button><button class="link" id="other" type="button">Use a Different Email</button></div>' +
-      '</div>' + footer();
-    var input = document.getElementById('pin'), btn = document.getElementById('ok');
-    input.focus();
-    input.addEventListener('input', function () { input.value = input.value.replace(/\D/g, '').slice(0, 6); document.getElementById('err').textContent = ''; });
-    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') btn.click(); });
-    btn.addEventListener('click', function () {
-      if (input.value.length !== 6) { document.getElementById('err').textContent = 'Type the 6 digits from the email.'; return; }
-      btn.disabled = true; btn.textContent = 'Checking...';
-      rpc('referral_confirm', { p_claim: claim, p_pin: input.value }).then(function (r) {
-        if (r && r.ok) { save({ link: linkCode, claim: claim, email: email, done: true }); stepDone(r); return; }
-        if (r && FINAL[r.reason]) { save(null); message('Free months not available', esc(why(r)), true); return; }
-        stepPin(why(r));
-      }).catch(function () { stepPin('No connection. Try again.'); });
-    });
-    document.getElementById('again').addEventListener('click', function () {
-      rpc('referral_start', { p_code: linkCode, p_email: email }).then(function (r) {
-        if (r && r.ok) { claim = r.claim; save({ link: linkCode, claim: claim, email: email }); stepPin('New code sent.'); return; }
-        stepPin(why(r));
-      }).catch(function () { stepPin('No connection. Try again.'); });
-    });
-    document.getElementById('other').addEventListener('click', function () { save(null); claim = null; stepEmail(); });
+      '<h1>Next: get the app</h1>' +
+      '<p class="lead">Sign up in CalenJob with <b>' + esc(email) + '</b>.</p>' +
+      '<div class="card">' + appButton('Get CalenJob').replace('class="go"', 'class="go" style="margin-top:0"') + '</div>' + terms() + footer();
+    if (page.app_url) setTimeout(function () { location.href = page.app_url; }, 600);
   }
 
-  function stepDone(r) {
-    app.innerHTML =
-      '<div class="brand">CalenJob</div>' +
-      '<h1>Your ' + esc(r.months || months()) + ' free months are ready</h1>' +
-      '<div class="card">' +
-        '<a class="go" href="' + esc(r.url) + '" style="margin-top:0">Get ' + esc(r.months || months()) + ' Months Free</a>' +
-        '<ol class="steps">' +
-          '<li>Tap the button. The App Store opens with your code filled in and installs CalenJob.</li>' +
-          '<li>Open CalenJob and sign up with <b>' + esc(email) + '</b>.</li>' +
-        '</ol>' +
-        '<p class="note">Your code, if you\'d rather type it in the App Store: <span class="code">' + esc(r.code) + '</span>. It works once.</p>' +
-      '</div>' +
-      '<p class="terms">Free for ' + esc(r.months || months()) + ' months, then ' + esc(r.price || (page && page.price) || '$18.99 a month') +
-      '. Renews until you cancel in your Apple ID settings. New customers only. For iPhone.</p>' + footer();
-  }
-
-  // Start: a page reload after confirming shows the same code again
-  if (!linkCode) { message('This link isn\'t complete', 'Ask the person who sent it to share it again from CalenJob.', false); return; }
+  if (!linkCode) { page = {}; plain('This link isn\'t complete', 'Ask the person who sent it to share it again from CalenJob.'); return; }
   rpc('referral_page', { p_code: linkCode }).then(function (p) {
     page = p || {};
-    if (!page.link_ok) { message('This link isn\'t valid', 'Ask the person who sent it to share it again from CalenJob.', true); return; }
-    var saved = load();
-    if (saved && saved.link === linkCode && saved.claim) {
-      claim = saved.claim; email = saved.email || '';
-      if (saved.done) {
-        rpc('referral_confirm', { p_claim: claim, p_pin: '' }).then(function (r) { if (r && r.ok) stepDone(r); else { save(null); start(); } }).catch(start);
-        return;
-      }
-      if (page.open) { stepPin(); return; }
-    }
-    start();
-  }).catch(function () { message('Can\'t load this page', 'Check your connection and try again.', false); });
-
-  function start() {
-    if (!page.open) { message('Free months aren\'t available right now', 'Check back soon.', true); return; }
+    if (!page.link_ok || !page.open || !page.app_url) { plain('Try CalenJob free for ' + trial(), PITCH); return; }
     stepEmail();
-  }
+  }).catch(function () { page = {}; plain('Can\'t load this page', 'Check your connection and try again.'); });
 })();
 </script>
 </body>
