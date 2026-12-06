@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Pay Online</title>
+<!-- A plain icon, not CalenJob's: the customer's text preview shows the business's link, not the app (Sam, Dec 5, 2026) -->
+<link rel="apple-touch-icon" href="/pay/link-icon.png">
+<link rel="icon" type="image/png" href="/pay/link-icon.png">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F5F5F4; color: #1C1917; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
@@ -16,16 +19,55 @@
   a.lnk { display: block; margin-top: 16px; color: #1F3A5C; font-weight: 600; font-size: 15px; }
   a.lnk[hidden] { display: none; }
   footer { margin-top: 24px; font-size: 13px; color: #78716C; }
+  /* The CalenJob payment page (a card service fee or tips): lines, tip, card, total */
+  main.form { text-align: left; }
+  .biz { font-size: 22px; line-height: 28px; font-weight: 700; color: #1C1917; }
+  .what { font-size: 15px; color: #57534E; margin: 2px 0 16px; }
+  .lines { border-top: 1px solid #E7E5E4; margin-bottom: 14px; }
+  .ln { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #E7E5E4; font-size: 16px; line-height: 22px; color: #44403C; }
+  .ln.big { font-weight: 700; color: #1C1917; font-size: 17px; }
+  .ln span:last-child { white-space: nowrap; }
+  .sec { font-size: 14px; font-weight: 700; color: #1F3A5C; margin: 16px 0 8px; text-transform: uppercase; letter-spacing: .3px; }
+  .tips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tips button { flex: 1 1 22%; min-height: 48px; border: 1px solid #D6D3D1; background: #FFFFFF; border-radius: 10px; font-size: 15px; font-weight: 600; color: #1C1917; }
+  .tips button.on { border-color: #1F3A5C; background: #1F3A5C; color: #FFFFFF; }
+  .tips button small { display: block; font-weight: 400; font-size: 12px; }
+  #tipOther { display: none; margin-top: 8px; width: 100%; font-size: 17px; padding: 12px; border: 1px solid #D6D3D1; border-radius: 10px; }
+  .fee { background: #F5F5F4; border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 20px; color: #44403C; margin: 12px 0; }
+  #card { margin: 8px 0 4px; }
+  #err { color: #B91C1C; font-size: 15px; margin-top: 10px; min-height: 0; }
+  button.pay { display: block; width: 100%; margin-top: 16px; background: #1F3A5C; color: #FFFFFF; border: 0; font-weight: 700; font-size: 17px; min-height: 52px; border-radius: 12px; }
+  button.pay:disabled { opacity: .5; }
+  a.bank { display: block; text-align: center; margin-top: 14px; color: #1F3A5C; font-weight: 600; font-size: 15px; }
   footer a { color: #1F3A5C; }
 </style>
 </head>
 <body>
-<main>
+<main id="m">
   <h1 id="h">One moment</h1>
   <p id="p">Opening the secure payment page.</p>
   <a id="b" class="btn" href="#" hidden>Pay Now</a>
   <a id="b2" class="lnk" href="calenjob://card-paid" hidden>Back to CalenJob</a>
-  <footer>Payments are handled by Stripe. Sent with CalenJob. <a href="/privacy">Privacy</a></footer>
+  <footer>Payments are handled by Stripe. <a href="/privacy">Privacy</a></footer>
+</main>
+<main id="f" class="form" hidden>
+  <div class="biz" id="fBiz"></div>
+  <div class="what" id="fWhat"></div>
+  <div class="lines" id="fLines"></div>
+  <div id="tipBox" hidden>
+    <div class="sec">Add a Tip</div>
+    <div class="tips" id="tipBtns"></div>
+    <input id="tipOther" type="text" inputmode="decimal" placeholder="Tip amount, $" aria-label="Tip amount in dollars">
+  </div>
+  <div class="fee" id="feeNote" hidden></div>
+  <div class="sec">Card</div>
+  <div id="card"></div>
+  <div class="lines" id="fTotal" style="margin-top:14px"></div>
+  <div id="err" role="alert"></div>
+  <button class="pay" id="payBtn" disabled>Review Total</button>
+  <a class="bank" id="bankLink" href="#">Pay by bank account instead (no card fee)</a>
+  <a id="b3" class="lnk" href="calenjob://card-paid" hidden style="text-align:center">Back to CalenJob</a>
+  <footer style="text-align:center">Payments are handled by Stripe. <a href="/privacy">Privacy</a></footer>
 </main>
 <script>
   // The link on an invoice is calenjob.com/pay/?t=TOKEN. This page hands the customer to the
@@ -57,8 +99,152 @@
   else if (s === 'setup-done') { say('Return to CalenJob', 'Card Payments in the app shows when you are ready to take cards.'); openApp(); }
   else if (s === 'setup-again') { say('That set-up link expired', 'Go back to CalenJob and tap Continue with Stripe.'); openApp(); }
   else if (s === 'back' && t) { say('Not paid yet', 'You left the payment page before paying.'); var b = document.getElementById('b'); b.href = payUrl; b.hidden = false; backLink(); }
-  else if (t) { if (q.get('here') === '1') markHere(); else clearHere(); location.replace(payUrl); }
+  else if (t) { if (q.get('here') === '1') markHere(); else clearHere(); openPage(); }
   else say('Pay Online', 'Open the payment link from your invoice to pay.');
+
+  // ---- The CalenJob payment page (Dec 6, 2026) ----
+  // Used when the business adds a card service fee or takes tips. A card service fee may only be
+  // charged on a credit card, so the card is checked first (Review Total), the fee and the total
+  // are shown, and only then can the customer pay. Otherwise the customer goes straight on to
+  // Stripe's own page, as before.
+  function openPage() {
+    post({ action: 'start', token: t }).then(function (r) {
+      // Anything this page can't use (an older server, no key yet): Stripe's own page, as before,
+      // so the customer can always pay (without a fee or a tip)
+      if (!r || r.error || r.state === 'stripe') { location.replace(payUrl); return; }
+      if (r.state === 'paid') { say('Already paid', 'This invoice is paid. Thank you.'); backLink(); return; }
+      if (r.state !== 'open') { say('This link is not active', 'The invoice may already be paid, or the link was switched off. Ask the business that sent it for a new one.'); backLink(); return; }
+      loadStripe(function () { form(r); }, function () { location.replace(payUrl); });
+    }).catch(function () { location.replace(payUrl); });
+  }
+  function post(body) {
+    return fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function (res) { return res.json(); });
+  }
+  function loadStripe(ok, bad) {
+    var sc = document.createElement('script'); sc.src = 'https://js.stripe.com/v3/'; sc.onload = ok; sc.onerror = bad; document.head.appendChild(sc);
+  }
+  var usd = function (c) { return '$' + (c / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+  var el = function (id) { return document.getElementById(id); };
+  var rows = function (box, list) {
+    box.innerHTML = '';
+    list.forEach(function (x) {
+      var d = document.createElement('div'); d.className = 'ln' + (x[2] ? ' big' : '');
+      var a = document.createElement('span'); a.textContent = x[0];
+      var b = document.createElement('span'); b.textContent = x[1];
+      d.appendChild(a); d.appendChild(b); box.appendChild(d);
+    });
+  };
+
+  function form(r) {
+    el('m').hidden = true; el('f').hidden = false;
+    document.title = r.business ? 'Pay ' + r.business : 'Pay Online';
+    el('fBiz').textContent = r.business || 'Pay Online';
+    el('fWhat').textContent = r.what || '';
+    var due = r.dueCents, bd = r.breakdown;
+    // The bill, line by line
+    var lines = [];
+    if (bd) {
+      lines.push(['Work', usd(bd.work)]);
+      if (bd.discount > 0) lines.push(['Discount', '-' + usd(bd.discount)]);
+      if (bd.tax > 0) lines.push(['Sales tax', usd(bd.tax)]);
+      lines.push(['Invoice total', usd(bd.total), true]);
+      if (bd.paid > 0) lines.push(['Paid before', '-' + usd(bd.paid)]);
+      if (bd.paid > 0 || bd.total !== due) lines.push(['This payment', usd(due), true]);
+    } else lines.push(['Amount due', usd(due), true]);
+    rows(el('fLines'), lines);
+
+    // Tips: a share of the work before tax (or of the payment when the lines aren't known)
+    var tip = 0, tipBasis = bd && bd.total > 0 ? Math.round((bd.work - bd.discount) * due / bd.total) : due;
+    if (r.tips) {
+      el('tipBox').hidden = false;
+      var box = el('tipBtns'), choices = [0].concat(r.tipChoices || [15, 18, 20]);
+      var mark = function (btn) { Array.prototype.forEach.call(box.children, function (c) { c.className = c === btn ? 'on' : ''; }); };
+      choices.forEach(function (pct, i) {
+        var b = document.createElement('button'); b.type = 'button';
+        if (pct === 0) b.textContent = 'No tip';
+        else { b.textContent = pct + '%'; var sm = document.createElement('small'); sm.textContent = usd(Math.round(tipBasis * pct / 100)); b.appendChild(sm); }
+        b.onclick = function () { el('tipOther').style.display = 'none'; tip = Math.round(tipBasis * pct / 100); mark(b); changed(true); };
+        if (i === 0) b.className = 'on';
+        box.appendChild(b);
+      });
+      var other = document.createElement('button'); other.type = 'button'; other.textContent = 'Other';
+      other.onclick = function () { mark(other); el('tipOther').style.display = 'block'; el('tipOther').focus(); };
+      box.appendChild(other);
+      el('tipOther').oninput = function () { var v = Math.round(parseFloat(String(el('tipOther').value).replace(/[^0-9.]/g, '')) * 100); tip = v > 0 ? Math.min(v, due) : 0; changed(true); };
+    }
+    if (r.feeBps > 0) {
+      el('feeNote').hidden = false;
+      el('feeNote').textContent = 'Credit cards have a card service fee of up to ' + (r.feeBps / 100) + '%. The exact amount is shown before you pay. No fee for debit cards, Apple Pay, Google Pay or bank transfers.'
+        // Colorado's required wording, word for word (C.R.S. 5-2-212)
+        + (r.sellerState === 'CO' ? ' To cover the cost of processing a credit or charge card transaction, and pursuant to section 5-2-212, Colorado Revised Statutes, a seller or lessor may impose a processing surcharge in an amount not to exceed 2% of the total payment made for goods or services purchased or leased by use of a credit or charge card.' : '');
+    }
+    el('bankLink').href = FN + '?pay=' + t + '&bank=1';
+    if (wasHere()) el('b3').hidden = false;
+
+    var stripe = Stripe(r.pk, { stripeAccount: r.account });
+    // Deferred mode, so the card can be read (credit or debit) before the payment is confirmed
+    var elements = stripe.elements({ mode: 'payment', amount: due, currency: 'usd', paymentMethodTypes: ['card'], appearance: { theme: 'stripe', variables: { colorPrimary: '#1F3A5C', borderRadius: '10px' } } });
+    // Apple Pay and Google Pay show the total before anyone knows if the card is credit, so
+    // they never carry the fee (the server leaves it off)
+    var pe = elements.create('payment', { layout: 'tabs', wallets: { applePay: 'auto', googlePay: 'auto' } });
+    pe.mount('#card');
+    var priced = null, pmId = null, busy = false, complete = false;
+    var btn = el('payBtn');
+    var showTotal = function () {
+      var list = [['This payment', usd(due)]];
+      if (tip > 0) list.push(['Tip', usd(tip)]);
+      if (priced && priced.feeCents > 0) list.push(['Card service fee (credit card)', usd(priced.feeCents)]);
+      list.push(['Total', usd(priced ? priced.totalCents : due + tip), true]);
+      rows(el('fTotal'), list);
+      btn.textContent = priced ? 'Pay ' + usd(priced.totalCents) : 'Review Total';
+      btn.disabled = busy || !complete;
+    };
+    // Anything that could change the total: the customer looks again before paying
+    function changed(tipOnly) {
+      el('err').textContent = '';
+      try { elements.update({ amount: due + tip }); } catch (e) {}
+      if (tipOnly && priced && pmId) { reprice(); return; }
+      priced = null; showTotal();
+    }
+    function reprice() {
+      busy = true; showTotal();
+      return post({ action: 'price', token: t, pi: r.pi, pm: pmId, tipCents: tip }).then(function (p) {
+        busy = false;
+        if (!p || p.error) { priced = null; el('err').textContent = (p && p.error) || 'Could not check the card. Try again.'; showTotal(); return; }
+        priced = p; showTotal();
+      }).catch(function () { busy = false; priced = null; el('err').textContent = 'Check your connection and try again.'; showTotal(); });
+    }
+    pe.on('change', function (e) { complete = !!e.complete; pmId = null; changed(false); });
+    btn.onclick = function () {
+      if (busy) return;
+      el('err').textContent = '';
+      if (!priced) {
+        // Review Total: Stripe reads the card (credit or debit), then the server adds the fee if any
+        busy = true; showTotal();
+        elements.submit().then(function (sub) {
+          if (sub.error) throw sub.error;
+          return stripe.createPaymentMethod({ elements: elements });
+        }).then(function (res) {
+          if (res.error) throw res.error;
+          pmId = res.paymentMethod.id; busy = false;
+          return reprice();
+        }).catch(function (e) { busy = false; el('err').textContent = (e && e.message) || 'Check the card details.'; showTotal(); });
+        return;
+      }
+      // Pay: exactly the total shown
+      busy = true; showTotal();
+      stripe.confirmCardPayment(r.clientSecret, { payment_method: pmId }).then(function (res) {
+        if (res.error) { busy = false; priced = null; el('err').textContent = res.error.message || 'The payment did not go through.'; showTotal(); return; }
+        return post({ action: 'done', token: t, pi: r.pi }).catch(function () { return null; }).then(function () { paidPage(r, tip, priced); });
+      });
+    };
+    showTotal();
+  }
+  function paidPage(r, tip, priced) {
+    el('f').hidden = true; el('m').hidden = false;
+    say('Payment received', 'Thank you. ' + (r.business || 'The business') + ' has your payment of ' + usd(priced.totalCents) + (priced.feeCents > 0 ? ', including the ' + usd(priced.feeCents) + ' card service fee' : '') + (tip > 0 ? ' and a ' + usd(tip) + ' tip' : '') + '.');
+    if (wasHere()) { openApp(); clearHere(); }
+  }
 </script>
 </body>
 </html>
