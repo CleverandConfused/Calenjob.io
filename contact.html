@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact CalenJob</title>
+    <meta name="description" content="Questions, feedback or a correction to something on the site? Email support@calenjob.com.">
+    <link rel="canonical" href="https://calenjob.com/contact.html">
+    <meta name="theme-color" content="#15803D">
+    <link rel="icon" href="/favicon.ico?v=8" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=8">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=8">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=8">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=7">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://calenjob.com/contact.html">
+    <meta property="og:title" content="Contact CalenJob">
+    <meta property="og:description" content="Questions, feedback or a correction to something on the site? Email support@calenjob.com.">
+    <meta property="og:site_name" content="CalenJob">
+    <meta property="og:image" content="https://calenjob.com/calenjob-icon-1024.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Contact CalenJob">
+    <meta name="twitter:description" content="Questions, feedback or a correction to something on the site? Email support@calenjob.com.">
+    <link rel="stylesheet" href="/site.css?v=5">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/" aria-label="CalenJob home"><img src="/logo-mark-64.png" width="32" height="32" alt="">CalenJob</a>
+        <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><i></i></button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+            <a class="nav-link" href="/#features">Features</a>
+            <a class="nav-link" href="/industries.html">Industries</a>
+            <a class="nav-link" href="/#pricing">Pricing</a>
+            <a class="nav-link" href="/blog.html">Blog</a>
+            <a class="nav-link" href="/about.html">About</a>
+            <a class="btn" href="/#signup">Join the Waitlist</a>
+        </nav>
+    </div>
+</header>
+<main id="main">
+<main id="main">
+<article class="article contact">
+    <h1>Contact</h1>
+    <div class="prose">
+        <p class="lede">Questions about CalenJob, feedback on the app, or something on this site that looks wrong? Email us.</p>
+        <div class="contact-card">
+            <p class="contact-email" id="contactEmail">support@calenjob.com</p>
+            <div class="contact-actions">
+                <button class="btn" type="button" id="copyEmail">Copy email address</button>
+                <a class="btn btn-ghost" href="mailto:support@calenjob.com">Open in your email app</a>
+                <a class="btn btn-ghost" href="https://mail.google.com/mail/?view=cm&amp;to=support@calenjob.com" target="_blank" rel="noopener">Write in Gmail</a>
+            </div>
+            <p class="contact-copied" id="copyDone" role="status"></p>
+        </div>
+        <h2>To get the fastest answer</h2>
+        <ul>
+            <li><strong>App questions:</strong> include your iPhone model and what you were doing when the problem happened. A screenshot helps.</li>
+            <li><strong>A correction to the site:</strong> include the page address and what should change.</li>
+            <li><strong>Billing:</strong> subscriptions are billed and refunded by Apple. You can manage or cancel yours in your iPhone's Settings, under your name, then Subscriptions.</li>
+        </ul>
+    </div>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="wrap">
+        <a class="brand" href="/"><img src="/logo-mark-64.png" width="32" height="32" alt="">CalenJob</a>
+        <nav aria-label="Footer">
+            <a href="/#features">Features</a>
+            <a href="/industries.html">Industries</a>
+            <a href="/#pricing">Pricing</a>
+            <a href="/blog.html">Blog</a>
+            <a href="/about.html">About</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/terms/">Terms</a>
+            <a href="/contact.html">Contact</a>
+        </nav>
+        <p class="copy">&copy; 2026 CalenJob LLC. All rights reserved.</p>
+        <p class="tm">iPhone is a trademark of Apple Inc., registered in the U.S. and other countries and regions. Other product and company names on this site are trademarks of their respective owners. CalenJob LLC isn't affiliated with the companies it compares.</p>
+    </div>
+</footer>
+<script>
+(function () {
+  var btn = document.querySelector('.menu-btn'), nav = document.getElementById('site-nav');
+  if (btn && nav) {
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }); });
+  }
+  var form = document.getElementById('signupForm');
+  if (form) {
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var input = document.getElementById('emailInput'), err = document.getElementById('signupError'), b = document.getElementById('signupBtn');
+      var email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.style.display = 'block'; input.focus(); return; }
+      err.style.display = 'none'; b.disabled = true; b.textContent = 'Joining...';
+      var done = function () { form.style.display = 'none'; document.getElementById('signupDone').style.display = 'flex'; };
+      fetch('https://script.google.com/macros/s/AKfycbxf5xzA49nGNZrs7LXZ69oy_d5Sc_dn94QiJH07Sjj_RyGTTEuQ5f7TBdrU0NHKEMggBg/exec', { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ email: email, source: 'contact' }).toString() }).then(done).catch(done);
+    });
+  }
+
+  var cb = document.getElementById('copyEmail'), done = document.getElementById('copyDone');
+  if (cb) {
+    cb.addEventListener('click', function () {
+      var email = document.getElementById('contactEmail').textContent.trim();
+      var ok = function () { done.textContent = 'Copied ' + email; };
+      var fail = function () {
+        var r = document.createRange(); r.selectNodeContents(document.getElementById('contactEmail'));
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        done.textContent = 'Press Ctrl+C or Cmd+C to copy.';
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(email).then(ok, fail); } else { fail(); }
+    });
+  }
+
+})();
+</script>
+</body>
+</html>
