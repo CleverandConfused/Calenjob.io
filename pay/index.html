@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<!-- The link is the key to this page. Nothing outside calenjob.com is ever told the full address
+     (which holds that key): other sites this page loads from or links to see "calenjob.com" only. -->
+<meta name="referrer" content="strict-origin">
 <title>Pay Online</title>
 <!-- A plain icon, not CalenJob's: the customer's text preview shows the business's link, not the app (Sam, Dec 5, 2026) -->
 <link rel="apple-touch-icon" href="/pay/link-icon.png">
@@ -33,13 +36,20 @@
   .tips button.on { border-color: #1F3A5C; background: #1F3A5C; color: #FFFFFF; }
   .tips button small { display: block; font-weight: 400; font-size: 12px; }
   #tipOther { display: none; margin-top: 8px; width: 100%; font-size: 17px; padding: 12px; border: 1px solid #D6D3D1; border-radius: 10px; }
-  .fee { background: #F5F5F4; border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 20px; color: #44403C; margin: 12px 0; }
+  .fee { font-size: 14px; line-height: 20px; color: #57534E; margin: 4px 0 12px; }
+  .fee[hidden], .fine[hidden] { display: none; }
+  .fine { font-size: 11px; line-height: 15px; color: #78716C; margin-top: 18px; text-align: left; }
   #card { margin: 8px 0 4px; }
   #err { color: #B91C1C; font-size: 15px; margin-top: 10px; min-height: 0; }
   button.pay { display: block; width: 100%; margin-top: 16px; background: #1F3A5C; color: #FFFFFF; border: 0; font-weight: 700; font-size: 17px; min-height: 52px; border-radius: 12px; }
   button.pay:disabled { opacity: .5; }
   a.bank { display: block; text-align: center; margin-top: 14px; color: #1F3A5C; font-weight: 600; font-size: 15px; }
   footer a { color: #1F3A5C; }
+  #waysBox[hidden] { display: none; }
+  .way { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 10px 14px; margin-top: 8px; border: 1px solid #D6D3D1; border-radius: 10px; text-decoration: none; color: #1C1917; font-size: 16px; line-height: 22px; }
+  .way b { font-weight: 600; }
+  .way span { color: #57534E; font-size: 15px; text-align: right; overflow-wrap: anywhere; }
+  a.way span::after { content: ' \203A'; color: #1F3A5C; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -60,13 +70,20 @@
     <input id="tipOther" type="text" inputmode="decimal" placeholder="Tip amount, $" aria-label="Tip amount in dollars">
   </div>
   <div class="fee" id="feeNote" hidden></div>
-  <div class="sec">Card</div>
+  <div class="sec">Pay With</div>
   <div id="card"></div>
   <div class="lines" id="fTotal" style="margin-top:14px"></div>
   <div id="err" role="alert"></div>
   <button class="pay" id="payBtn" disabled>Review Total</button>
   <a class="bank" id="bankLink" href="#">Pay by bank account instead (no card fee)</a>
   <a id="b3" class="lnk" href="calenjob://card-paid" hidden style="text-align:center">Back to CalenJob</a>
+  <!-- Other ways to pay this invoice (Dec 9, 2026): the payment apps the business takes -->
+  <div id="waysBox" hidden>
+    <div class="sec" style="margin-top:22px">Other Ways to Pay</div>
+    <div id="ways"></div>
+    <p class="fine" id="waysNote" style="margin-top:8px"></p>
+  </div>
+  <p class="fine" id="coNote" hidden></p>
   <footer style="text-align:center">Payments are handled by Stripe. <a href="/privacy">Privacy</a></footer>
 </main>
 <script>
@@ -174,11 +191,34 @@
     }
     if (r.feeBps > 0) {
       el('feeNote').hidden = false;
-      el('feeNote').textContent = 'Credit cards have a card service fee of up to ' + (r.feeBps / 100) + '%. The exact amount is shown before you pay. No fee for debit cards, Apple Pay, Google Pay or bank transfers.'
-        // Colorado's required wording, word for word (C.R.S. 5-2-212)
-        + (r.sellerState === 'CO' ? ' To cover the cost of processing a credit or charge card transaction, and pursuant to section 5-2-212, Colorado Revised Statutes, a seller or lessor may impose a processing surcharge in an amount not to exceed 2% of the total payment made for goods or services purchased or leased by use of a credit or charge card.' : '');
+      // One short line (Sam, Dec 9, 2026: "I don't want a wall of text here either")
+      el('feeNote').textContent = 'Credit cards only will have a ' + (r.feeBps / 100) + '% service fee added. You will see the total before you pay.';
+      // Colorado's required wording, word for word (C.R.S. 5-2-212). The statute asks for it to
+      // be displayed before an online customer completes the payment, so it stays on this page,
+      // as fine print under the buttons.
+      if (r.sellerState === 'CO') {
+        el('coNote').hidden = false;
+        el('coNote').textContent = 'To cover the cost of processing a credit or charge card transaction, and pursuant to section 5-2-212, Colorado Revised Statutes, a seller or lessor may impose a processing surcharge in an amount not to exceed 2% of the total payment made for goods or services purchased or leased by use of a credit or charge card.';
+      }
     }
     el('bankLink').href = FN + '?pay=' + t + '&bank=1';
+    // Other ways to pay: each opens that app with the amount filled in (Zelle has no link, so
+    // it shows where to send it). Only links to the apps' own sites are used.
+    var ways = Array.isArray(r.ways) ? r.ways : [];
+    var okUrl = /^https:\/\/(venmo\.com|account\.venmo\.com|cash\.app|(www\.)?paypal\.(me|com))\//i;
+    ways.forEach(function (w) {
+      if (!w || !w.name || !w.text) return;
+      var link = typeof w.url === 'string' && okUrl.test(w.url);
+      var row = document.createElement(link ? 'a' : 'div'); row.className = 'way';
+      if (link) { row.href = w.url; row.target = '_blank'; row.rel = 'noopener noreferrer'; }
+      var n = document.createElement('b'); n.textContent = String(w.name).slice(0, 30);
+      var x = document.createElement('span'); x.textContent = String(w.text).slice(0, 80);
+      row.appendChild(n); row.appendChild(x); el('ways').appendChild(row);
+    });
+    if (el('ways').children.length) {
+      el('waysBox').hidden = false;
+      el('waysNote').textContent = 'Paid one of these ways? ' + (r.business || 'The business') + ' will mark your invoice paid.';
+    }
     if (wasHere()) el('b3').hidden = false;
 
     var stripe = Stripe(r.pk, { stripeAccount: r.account });
