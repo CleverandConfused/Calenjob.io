@@ -22,31 +22,51 @@
   a.lnk { display: block; margin-top: 16px; color: #1F3A5C; font-weight: 600; font-size: 15px; }
   a.lnk[hidden] { display: none; }
   footer { margin-top: 24px; font-size: 13px; color: #78716C; }
-  /* The CalenJob payment page (a card service fee or tips): lines, tip, card, total */
+  /* The CalenJob payment page. Laid out the way people know from other bills (Sam, Dec 9, 2026:
+     "way too busy"): who, how much, pick Card or Bank Account, pay. */
   main.form { text-align: left; }
-  .biz { font-size: 22px; line-height: 28px; font-weight: 700; color: #1C1917; }
-  .what { font-size: 15px; color: #57534E; margin: 2px 0 16px; }
-  .lines { border-top: 1px solid #E7E5E4; margin-bottom: 14px; }
-  .ln { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #E7E5E4; font-size: 16px; line-height: 22px; color: #44403C; }
-  .ln.big { font-weight: 700; color: #1C1917; font-size: 17px; }
+  .biz { font-size: 18px; line-height: 24px; font-weight: 700; color: #1C1917; text-align: center; }
+  .what { font-size: 15px; color: #57534E; margin-top: 2px; text-align: center; }
+  .amt { font-size: 40px; line-height: 48px; font-weight: 700; color: #1C1917; text-align: center; margin: 10px 0 4px; }
+  details { text-align: center; margin-bottom: 18px; }
+  details[hidden] { display: none; }
+  summary { display: inline-block; list-style: none; cursor: pointer; color: #1F3A5C; font-size: 14px; font-weight: 600; padding: 6px 10px; }
+  summary::-webkit-details-marker { display: none; }
+  details.co { margin: 18px 0 0; }
+  details.co summary { font-size: 12px; font-weight: 400; color: #78716C; text-decoration: underline; }
+  details.co .fine { margin-top: 6px; }
+  .lines { border-top: 1px solid #E7E5E4; margin: 8px 0 0; text-align: left; }
+  .lines:empty { display: none; }
+  .ln { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #E7E5E4; font-size: 15px; line-height: 22px; color: #44403C; }
+  .ln.big { font-weight: 700; color: #1C1917; font-size: 16px; }
   .ln span:last-child { white-space: nowrap; }
-  .sec { font-size: 14px; font-weight: 700; color: #1F3A5C; margin: 16px 0 8px; text-transform: uppercase; letter-spacing: .3px; }
+  .sec { font-size: 13px; font-weight: 700; color: #57534E; margin: 18px 0 8px; }
   .tips { display: flex; flex-wrap: wrap; gap: 8px; }
   .tips button { flex: 1 1 22%; min-height: 48px; border: 1px solid #D6D3D1; background: #FFFFFF; border-radius: 10px; font-size: 15px; font-weight: 600; color: #1C1917; }
   .tips button.on { border-color: #1F3A5C; background: #1F3A5C; color: #FFFFFF; }
   .tips button small { display: block; font-weight: 400; font-size: 12px; }
   #tipOther { display: none; margin-top: 8px; width: 100%; font-size: 17px; padding: 12px; border: 1px solid #D6D3D1; border-radius: 10px; }
-  .fee { font-size: 14px; line-height: 20px; color: #57534E; margin: 4px 0 12px; }
+  /* Card or Bank Account: the choice comes first, above anything to type */
+  .seg { display: flex; gap: 8px; margin-top: 18px; }
+  .seg button { flex: 1; min-height: 52px; border: 1.5px solid #D6D3D1; background: #FFFFFF; border-radius: 10px; font-size: 16px; font-weight: 600; color: #44403C; }
+  .seg button.on { border-color: #1F3A5C; color: #1F3A5C; background: #F1F5F9; }
+  .seg button small { display: block; font-weight: 400; font-size: 12px; color: #57534E; }
+  #cardPane[hidden], #bankPane[hidden], #wallet[hidden], .or[hidden] { display: none; }
+  #wallet { margin-top: 18px; }
+  .or { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #78716C; margin-top: 16px; }
+  .or::before, .or::after { content: ''; flex: 1; height: 1px; background: #E7E5E4; }
+  .or + .seg { margin-top: 16px; }
+  #card { margin-top: 14px; border: 1px solid #D6D3D1; border-radius: 10px; padding: 15px 12px; background: #FFFFFF; }
+  .fee { font-size: 13px; line-height: 18px; color: #57534E; margin-top: 8px; }
   .fee[hidden], .fine[hidden] { display: none; }
   .fine { font-size: 11px; line-height: 15px; color: #78716C; margin-top: 18px; text-align: left; }
-  #card { margin: 8px 0 4px; }
   #err { color: #B91C1C; font-size: 15px; margin-top: 10px; min-height: 0; }
-  button.pay { display: block; width: 100%; margin-top: 16px; background: #1F3A5C; color: #FFFFFF; border: 0; font-weight: 700; font-size: 17px; min-height: 52px; border-radius: 12px; }
+  .pay { display: block; width: 100%; margin-top: 14px; background: #1F3A5C; color: #FFFFFF; border: 0; font-weight: 700; font-size: 17px; min-height: 52px; border-radius: 12px; text-align: center; text-decoration: none; }
+  a.pay { line-height: 52px; }
   button.pay:disabled { opacity: .5; }
-  a.bank { display: block; text-align: center; margin-top: 14px; color: #1F3A5C; font-weight: 600; font-size: 15px; }
   footer a { color: #1F3A5C; }
   #waysBox[hidden] { display: none; }
-  .way { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 10px 14px; margin-top: 8px; border: 1px solid #D6D3D1; border-radius: 10px; text-decoration: none; color: #1C1917; font-size: 16px; line-height: 22px; }
+  .way { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 8px 14px; margin-top: 8px; border: 1px solid #D6D3D1; border-radius: 10px; text-decoration: none; color: #1C1917; font-size: 16px; line-height: 22px; }
   .way b { font-weight: 600; }
   .way span { color: #57534E; font-size: 15px; text-align: right; overflow-wrap: anywhere; }
   a.way span::after { content: ' \203A'; color: #1F3A5C; font-weight: 700; }
@@ -63,27 +83,38 @@
 <main id="f" class="form" hidden>
   <div class="biz" id="fBiz"></div>
   <div class="what" id="fWhat"></div>
-  <div class="lines" id="fLines"></div>
+  <div class="amt" id="fAmt"></div>
+  <details id="fDet" hidden><summary>View Details</summary><div class="lines" id="fLines"></div></details>
   <div id="tipBox" hidden>
     <div class="sec">Add a Tip</div>
     <div class="tips" id="tipBtns"></div>
     <input id="tipOther" type="text" inputmode="decimal" placeholder="Tip amount, $" aria-label="Tip amount in dollars">
   </div>
-  <div class="fee" id="feeNote" hidden></div>
-  <div class="sec">Pay With</div>
-  <div id="card"></div>
-  <div class="lines" id="fTotal" style="margin-top:14px"></div>
-  <div id="err" role="alert"></div>
-  <button class="pay" id="payBtn" disabled>Review Total</button>
-  <a class="bank" id="bankLink" href="#">Pay by bank account instead (no card fee)</a>
+  <!-- Apple Pay or Google Pay first, as its own one-tap choice; then "or"; then Card or Bank Account -->
+  <div id="wallet" hidden></div>
+  <div class="or" id="walletOr" hidden><span>or</span></div>
+  <div class="seg">
+    <button type="button" id="segCard" class="on">Card</button>
+    <button type="button" id="segBank">Bank Account<small id="segBankNote" hidden>No fee</small></button>
+  </div>
+  <div id="cardPane">
+    <div id="card"></div>
+    <div class="fee" id="feeNote" hidden></div>
+    <div class="lines" id="fTotal"></div>
+    <div id="err" role="alert"></div>
+    <button class="pay" id="payBtn" disabled>Pay</button>
+  </div>
+  <div id="bankPane" hidden>
+    <a class="pay" id="bankLink" href="#">Continue to Your Bank</a>
+  </div>
   <a id="b3" class="lnk" href="calenjob://card-paid" hidden style="text-align:center">Back to CalenJob</a>
   <!-- Other ways to pay this invoice (Dec 9, 2026): the payment apps the business takes -->
   <div id="waysBox" hidden>
-    <div class="sec" style="margin-top:22px">Other Ways to Pay</div>
+    <div class="sec" style="margin-top:24px">More Ways to Pay</div>
     <div id="ways"></div>
-    <p class="fine" id="waysNote" style="margin-top:8px"></p>
   </div>
-  <p class="fine" id="coNote" hidden></p>
+  <!-- Colorado's required card fee wording: on the page, folded under a small link (Sam, Dec 9, 2026: no word wall) -->
+  <details id="coBox" class="co" hidden><summary>Card Fee Notice</summary><p class="fine" id="coNote"></p></details>
   <footer style="text-align:center">Payments are handled by Stripe. <a href="/privacy">Privacy</a></footer>
 </main>
 <script>
@@ -158,17 +189,18 @@
     el('fBiz').textContent = r.business || 'Pay Online';
     el('fWhat').textContent = r.what || '';
     var due = r.dueCents, bd = r.breakdown;
-    // The bill, line by line
-    var lines = [];
+    el('fAmt').textContent = usd(due);
+    // The bill, line by line, folded away under View Details
     if (bd) {
-      lines.push(['Work', usd(bd.work)]);
+      var lines = [['Work', usd(bd.work)]];
       if (bd.discount > 0) lines.push(['Discount', '-' + usd(bd.discount)]);
       if (bd.tax > 0) lines.push(['Sales tax', usd(bd.tax)]);
       lines.push(['Invoice total', usd(bd.total), true]);
       if (bd.paid > 0) lines.push(['Paid before', '-' + usd(bd.paid)]);
       if (bd.paid > 0 || bd.total !== due) lines.push(['This payment', usd(due), true]);
-    } else lines.push(['Amount due', usd(due), true]);
-    rows(el('fLines'), lines);
+      rows(el('fLines'), lines);
+      el('fDet').hidden = false;
+    }
 
     // Tips: a share of the work before tax (or of the payment when the lines aren't known)
     var tip = 0, tipBasis = bd && bd.total > 0 ? Math.round((bd.work - bd.discount) * due / bd.total) : due;
@@ -189,19 +221,28 @@
       box.appendChild(other);
       el('tipOther').oninput = function () { var v = Math.round(parseFloat(String(el('tipOther').value).replace(/[^0-9.]/g, '')) * 100); tip = v > 0 ? Math.min(v, due) : 0; changed(true); };
     }
-    if (r.feeBps > 0) {
+    var feeBps = r.feeBps > 0 ? r.feeBps : 0;
+    if (feeBps > 0) {
+      // One short line under the card (Sam, Dec 9, 2026: "I don't want a wall of text")
       el('feeNote').hidden = false;
-      // One short line (Sam, Dec 9, 2026: "I don't want a wall of text here either")
-      el('feeNote').textContent = 'Credit cards only will have a ' + (r.feeBps / 100) + '% service fee added. You will see the total before you pay.';
+      el('feeNote').textContent = 'Credit cards only will have a ' + (feeBps / 100) + '% service fee added.';
+      el('segBankNote').hidden = false;
       // Colorado's required wording, word for word (C.R.S. 5-2-212). The statute asks for it to
       // be displayed before an online customer completes the payment, so it stays on this page,
-      // as fine print under the buttons.
+      // folded under the Card Fee Notice link at the bottom.
       if (r.sellerState === 'CO') {
-        el('coNote').hidden = false;
+        el('coBox').hidden = false;
         el('coNote').textContent = 'To cover the cost of processing a credit or charge card transaction, and pursuant to section 5-2-212, Colorado Revised Statutes, a seller or lessor may impose a processing surcharge in an amount not to exceed 2% of the total payment made for goods or services purchased or leased by use of a credit or charge card.';
       }
     }
+    // Card or Bank Account, picked first. Bank Account goes on to the bank page (never a fee).
     el('bankLink').href = FN + '?pay=' + t + '&bank=1';
+    var pick = function (bank) {
+      el('segCard').className = bank ? '' : 'on'; el('segBank').className = bank ? 'on' : '';
+      el('cardPane').hidden = bank; el('bankPane').hidden = !bank;
+    };
+    el('segCard').onclick = function () { pick(false); };
+    el('segBank').onclick = function () { pick(true); };
     // Other ways to pay: each opens that app with the amount filled in (Zelle has no link, so
     // it shows where to send it). Only links to the apps' own sites are used.
     var ways = Array.isArray(r.ways) ? r.ways : [];
@@ -215,42 +256,32 @@
       var x = document.createElement('span'); x.textContent = String(w.text).slice(0, 80);
       row.appendChild(n); row.appendChild(x); el('ways').appendChild(row);
     });
-    if (el('ways').children.length) {
-      el('waysBox').hidden = false;
-      el('waysNote').textContent = 'Paid one of these ways? ' + (r.business || 'The business') + ' will mark your invoice paid.';
-    }
+    if (el('ways').children.length) el('waysBox').hidden = false;
     if (wasHere()) el('b3').hidden = false;
 
     var stripe = Stripe(r.pk, { stripeAccount: r.account });
-    // Deferred mode, so the card can be read (credit or debit) before the payment is confirmed
-    var elements = stripe.elements({ mode: 'payment', amount: due, currency: 'usd', paymentMethodTypes: ['card'], appearance: { theme: 'stripe', variables: { colorPrimary: '#1F3A5C', borderRadius: '10px' } } });
-    // Apple Pay and Google Pay show the total before anyone knows if the card is credit, so
-    // they never carry the fee (the server leaves it off)
-    var pe = elements.create('payment', { layout: 'tabs', wallets: { applePay: 'auto', googlePay: 'auto' } });
-    pe.mount('#card');
-    var priced = null, pmId = null, busy = false, complete = false;
-    // Which way to pay is picked in the form: 'card' until the customer picks another
-    var picked = 'card';
-    var feeBps = r.feeBps > 0 ? r.feeBps : 0;
+    // A plain card box: number, date, code, ZIP. Nothing else can show in it (Sam, Dec 9, 2026:
+    // no Klarna, and no second Bank choice beside the page's own). Those came with Stripe's
+    // Link inside the bigger form this page used before.
+    var cardEl = stripe.elements().create('card', { disableLink: true, style: { base: { fontSize: '17px', color: '#1C1917', '::placeholder': { color: '#A8A29E' } }, invalid: { color: '#B91C1C' } } });
+    cardEl.mount('#card');
+    var priced = null, pmId = null, busy = false, complete = false, payNext = false;
     var btn = el('payBtn');
     var showTotal = function () {
-      var list = [['This payment', usd(due)]];
+      // Only what was added, then the one total. With a fee on, that is once the card is typed,
+      // because only a credit card carries the fee.
+      var list = [];
       if (tip > 0) list.push(['Tip', usd(tip)]);
-      if (priced && priced.feeCents > 0) list.push(['Card service fee (credit card)', usd(priced.feeCents)]);
-      // A card service fee is on and the card isn't known yet: no total is shown, because only
-      // a credit card carries the fee and a total now could be the wrong one. The one right
-      // total comes as soon as the card is typed (Sam, Dec 9, 2026: "just give the total after
-      // the credit card is typed then. I don't want 2 totals").
-      if (!priced && picked === 'card' && feeBps > 0) list.push(['Total', busy ? 'Checking your card' : 'Shown once your card is entered']);
-      else list.push(['Total', usd(priced ? priced.totalCents : due + tip), true]);
+      if (priced && priced.feeCents > 0) list.push(['Card service fee', usd(priced.feeCents)]);
+      if (list.length && (priced || !feeBps)) list.push(['Total', usd(priced ? priced.totalCents : due + tip), true]);
       rows(el('fTotal'), list);
-      btn.textContent = priced ? 'Pay ' + usd(priced.totalCents) : 'Review Total';
+      btn.textContent = busy ? 'One Moment' : priced ? 'Pay ' + usd(priced.totalCents) : feeBps ? 'Pay' : 'Pay ' + usd(due + tip);
       btn.disabled = busy || !complete;
     };
     // Anything that could change the total: the customer looks again before paying
     function changed(tipOnly) {
       el('err').textContent = '';
-      try { elements.update({ amount: due + tip }); } catch (e) {}
+      if (wEls) { try { wEls.update({ amount: due + tip }); } catch (e) {} }
       if (tipOnly && priced && pmId) { reprice(); return; }
       priced = null; showTotal();
     }
@@ -258,47 +289,84 @@
       busy = true; showTotal();
       return post({ action: 'price', token: t, pi: r.pi, pm: pmId, tipCents: tip }).then(function (p) {
         busy = false;
-        if (!p || p.error) { priced = null; el('err').textContent = (p && p.error) || 'Could not check the card. Try again.'; showTotal(); return; }
+        if (!p || p.error) { priced = null; payNext = false; el('err').textContent = (p && p.error) || 'Could not check the card. Try again.'; showTotal(); return; }
         priced = p; showTotal();
-      }).catch(function () { busy = false; priced = null; el('err').textContent = 'Check your connection and try again.'; showTotal(); });
+        if (payNext) { payNext = false; pay(); }
+      }).catch(function () { busy = false; priced = null; payNext = false; el('err').textContent = 'Check your connection and try again.'; showTotal(); });
     }
     // Stripe reads the card (credit or debit), then the server adds the fee if any
     function review() {
       if (busy || priced) return;
       el('err').textContent = '';
       busy = true; showTotal();
-      elements.submit().then(function (sub) {
-        if (sub.error) throw sub.error;
-        return stripe.createPaymentMethod({ elements: elements });
-      }).then(function (res) {
+      stripe.createPaymentMethod({ type: 'card', card: cardEl }).then(function (res) {
         if (res.error) throw res.error;
         pmId = res.paymentMethod.id; busy = false;
         return reprice();
-      }).catch(function (e) { busy = false; el('err').textContent = (e && e.message) || 'Check the card details.'; showTotal(); });
+      }).catch(function (e) { busy = false; payNext = false; el('err').textContent = (e && e.message) || 'Check the card details.'; showTotal(); });
     }
-    // With a fee on, the card is checked by itself the moment it is fully typed, so the total
-    // appears without a tap. Once per filled-in card: it runs again only after the card has
-    // been changed to something unfinished and filled in again. The button still does it by hand.
-    var autoDone = false, autoTimer = null;
-    pe.on('change', function (e) {
-      complete = !!e.complete; pmId = null;
-      if (e && e.value && e.value.type) picked = e.value.type;
-      changed(false);
-      clearTimeout(autoTimer);
-      if (!complete) { autoDone = false; return; }
-      if (feeBps > 0 && picked === 'card' && !autoDone) autoTimer = setTimeout(function () { if (complete && !busy && !priced && picked === 'card') { autoDone = true; review(); } }, 700);
-    });
-    btn.onclick = function () {
-      if (busy) return;
-      el('err').textContent = '';
-      if (!priced) { review(); return; }
-      // Pay: exactly the total shown
+    // Pay: exactly the total shown
+    function pay() {
+      if (busy || !priced || !pmId) return;
       busy = true; showTotal();
       stripe.confirmCardPayment(r.clientSecret, { payment_method: pmId }).then(function (res) {
         if (res.error) { busy = false; priced = null; el('err').textContent = res.error.message || 'The payment did not go through.'; showTotal(); return; }
         return post({ action: 'done', token: t, pi: r.pi }).catch(function () { return null; }).then(function () { paidPage(r, tip, priced); });
-      });
+      }).catch(function () { busy = false; priced = null; el('err').textContent = 'Check your connection and try again.'; showTotal(); });
+    }
+    // With a fee on, the card is checked by itself the moment it is fully typed, so the total
+    // is on the button without a tap. Once per filled-in card.
+    var autoDone = false, autoTimer = null;
+    cardEl.on('change', function (e) {
+      complete = !!e.complete; pmId = null; priced = null; payNext = false;
+      el('err').textContent = e.error ? e.error.message : '';
+      showTotal();
+      clearTimeout(autoTimer);
+      if (!complete) { autoDone = false; return; }
+      if (feeBps > 0 && !autoDone) autoTimer = setTimeout(function () { if (complete && !busy && !priced) { autoDone = true; review(); } }, 700);
+    });
+    btn.onclick = function () {
+      if (busy) return;
+      el('err').textContent = '';
+      if (priced) { pay(); return; }
+      // No fee: the total is already on the button, so one tap checks the card and pays.
+      // With a fee, the first tap only shows the total; the customer taps again to pay it.
+      payNext = !feeBps;
+      review();
     };
+
+    // Apple Pay and Google Pay, as a button at the top (above Card and Bank Account), only on a phone or browser that
+    // has one set up. They show their own total before anyone knows if the card is credit, so
+    // they never carry the fee (the server leaves it off). If this part can't load, the card
+    // box still works.
+    var wEls = null;
+    try {
+      wEls = stripe.elements({ mode: 'payment', amount: due, currency: 'usd', paymentMethodTypes: ['card'] });
+      var ece = wEls.create('expressCheckout', { buttonHeight: 50, paymentMethods: { applePay: 'auto', googlePay: 'auto', link: 'never' } });
+      ece.on('ready', function (ev) {
+        var av = ev && ev.availablePaymentMethods;
+        if (av && (av.applePay || av.googlePay)) { el('wallet').hidden = false; el('walletOr').hidden = false; }
+      });
+      ece.on('confirm', function (ev) {
+        var fail = function (msg) { try { ev.paymentFailed({ reason: 'fail' }); } catch (e) {} pick(false); el('err').textContent = msg || 'The payment did not go through.'; };
+        wEls.submit().then(function (sub) {
+          if (sub.error) throw sub.error;
+          return stripe.createPaymentMethod({ elements: wEls });
+        }).then(function (res) {
+          if (res.error) throw res.error;
+          var id = res.paymentMethod.id;
+          return post({ action: 'price', token: t, pi: r.pi, pm: id, tipCents: tip }).then(function (p) {
+            // The sheet showed the amount without a fee: pay only if the server agrees
+            if (!p || p.error || p.totalCents !== due + tip) throw new Error((p && p.error) || 'That could not be used here. Enter the card below.');
+            return stripe.confirmCardPayment(r.clientSecret, { payment_method: id }).then(function (done) {
+              if (done.error) throw done.error;
+              return post({ action: 'done', token: t, pi: r.pi }).catch(function () { return null; }).then(function () { paidPage(r, tip, p); });
+            });
+          });
+        }).catch(function (e) { fail(e && e.message); });
+      });
+      ece.mount('#wallet');
+    } catch (e) { wEls = null; }
     showTotal();
   }
   function paidPage(r, tip, priced) {
