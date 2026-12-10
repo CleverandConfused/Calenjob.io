@@ -229,12 +229,20 @@
     var pe = elements.create('payment', { layout: 'tabs', wallets: { applePay: 'auto', googlePay: 'auto' } });
     pe.mount('#card');
     var priced = null, pmId = null, busy = false, complete = false;
+    // Which way to pay is picked in the form: 'card' until the customer picks another
+    var picked = 'card';
+    var feeBps = r.feeBps > 0 ? r.feeBps : 0;
     var btn = el('payBtn');
     var showTotal = function () {
       var list = [['This payment', usd(due)]];
       if (tip > 0) list.push(['Tip', usd(tip)]);
       if (priced && priced.feeCents > 0) list.push(['Card service fee (credit card)', usd(priced.feeCents)]);
-      list.push(['Total', usd(priced ? priced.totalCents : due + tip), true]);
+      // A card service fee is on and the card isn't known yet: no total is shown, because only
+      // a credit card carries the fee and a total now could be the wrong one. The one right
+      // total comes as soon as the card is typed (Sam, Dec 9, 2026: "just give the total after
+      // the credit card is typed then. I don't want 2 totals").
+      if (!priced && picked === 'card' && feeBps > 0) list.push(['Total', busy ? 'Checking your card' : 'Shown once your card is entered']);
+      else list.push(['Total', usd(priced ? priced.totalCents : due + tip), true]);
       rows(el('fTotal'), list);
       btn.textContent = priced ? 'Pay ' + usd(priced.totalCents) : 'Review Total';
       btn.disabled = busy || !complete;
@@ -254,23 +262,36 @@
         priced = p; showTotal();
       }).catch(function () { busy = false; priced = null; el('err').textContent = 'Check your connection and try again.'; showTotal(); });
     }
-    pe.on('change', function (e) { complete = !!e.complete; pmId = null; changed(false); });
+    // Stripe reads the card (credit or debit), then the server adds the fee if any
+    function review() {
+      if (busy || priced) return;
+      el('err').textContent = '';
+      busy = true; showTotal();
+      elements.submit().then(function (sub) {
+        if (sub.error) throw sub.error;
+        return stripe.createPaymentMethod({ elements: elements });
+      }).then(function (res) {
+        if (res.error) throw res.error;
+        pmId = res.paymentMethod.id; busy = false;
+        return reprice();
+      }).catch(function (e) { busy = false; el('err').textContent = (e && e.message) || 'Check the card details.'; showTotal(); });
+    }
+    // With a fee on, the card is checked by itself the moment it is fully typed, so the total
+    // appears without a tap. Once per filled-in card: it runs again only after the card has
+    // been changed to something unfinished and filled in again. The button still does it by hand.
+    var autoDone = false, autoTimer = null;
+    pe.on('change', function (e) {
+      complete = !!e.complete; pmId = null;
+      if (e && e.value && e.value.type) picked = e.value.type;
+      changed(false);
+      clearTimeout(autoTimer);
+      if (!complete) { autoDone = false; return; }
+      if (feeBps > 0 && picked === 'card' && !autoDone) autoTimer = setTimeout(function () { if (complete && !busy && !priced && picked === 'card') { autoDone = true; review(); } }, 700);
+    });
     btn.onclick = function () {
       if (busy) return;
       el('err').textContent = '';
-      if (!priced) {
-        // Review Total: Stripe reads the card (credit or debit), then the server adds the fee if any
-        busy = true; showTotal();
-        elements.submit().then(function (sub) {
-          if (sub.error) throw sub.error;
-          return stripe.createPaymentMethod({ elements: elements });
-        }).then(function (res) {
-          if (res.error) throw res.error;
-          pmId = res.paymentMethod.id; busy = false;
-          return reprice();
-        }).catch(function (e) { busy = false; el('err').textContent = (e && e.message) || 'Check the card details.'; showTotal(); });
-        return;
-      }
+      if (!priced) { review(); return; }
       // Pay: exactly the total shown
       busy = true; showTotal();
       stripe.confirmCardPayment(r.clientSecret, { payment_method: pmId }).then(function (res) {
